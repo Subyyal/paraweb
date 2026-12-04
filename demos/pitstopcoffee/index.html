@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PitStop 63 | Cars &amp; Coffee — DHA Phase 6, Lahore</title>
+<meta name="description" content="PitStop 63 — Cars & Coffee in DHA Phase 6, Lahore. Open daily 9 AM – 3 AM at 182 CCA-1, DHA Phase 6. Full menu, car meets and events. Lake City coming soon.">
+<link rel="canonical" href="https://paraweb.us/demos/pitstopcoffee/">
+<meta property="og:title" content="PitStop 63 | Cars & Coffee — Lahore">
+<meta property="og:description" content="The original vision, rebrewed! Open daily 9 AM – 3 AM, DHA Phase 6, Lahore.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,500;0,600;0,700;1,600;1,700&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"CafeOrCoffeeShop","name":"PitStop 63","slogan":"The original vision, rebrewed!","address":{"@type":"PostalAddress","streetAddress":"182 CCA-1, DHA Phase 6","addressLocality":"Lahore","addressCountry":"PK"},"openingHours":"Mo-Su 09:00-03:00","sameAs":["https://www.instagram.com/pitstopcoffeee"]}
+</script>
+<style>
+:root{
+  --bg:#12100D; --panel:#1B1712; --panel2:#221C15;
+  --taupe:#B7A693; --taupe-dim:#8D7E6C; --coffee:#4B3626;
+  --cream:#F3EDE4; --muted:#B9AC9C; --line:#33291D;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--cream);font-family:'Barlow',sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+h1,h2,h3,.cond{font-family:'Barlow Condensed',sans-serif;text-transform:uppercase}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1140px;margin:0 auto;padding:0 20px}
+
+/* checkered flag strip */
+.checker{height:14px;background:repeating-conic-gradient(#E8DFD2 0% 25%, #14110D 0% 50%) 0 0/28px 28px;border-bottom:2px solid var(--coffee)}
+
+/* three racing stripes */
+.stripes{display:inline-flex;gap:5px;transform:skewX(-24deg)}
+.stripes i{display:block;width:26px;height:7px;background:var(--taupe)}
+.stripes i:nth-child(2){width:19px}
+.stripes i:nth-child(3){width:12px}
+
+/* header */
+header{position:sticky;top:0;z-index:50;background:rgba(18,16,13,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.hbar{display:flex;align-items:center;justify-content:space-between;padding:13px 0}
+.logo{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-style:italic;font-size:30px;letter-spacing:.5px;line-height:1}
+.logo span{color:var(--taupe)}
+.logo small{display:block;font-style:normal;font-weight:600;font-size:10px;letter-spacing:4px;color:var(--muted);margin-top:3px}
+.btn{display:inline-block;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-style:italic;text-transform:uppercase;letter-spacing:1.5px;font-size:17px;padding:12px 26px;background:var(--taupe);color:#171310;clip-path:polygon(10px 0,100% 0,calc(100% - 10px) 100%,0 100%);transition:background .15s,transform .15s}
+.btn:hover{background:var(--cream);transform:translateX(2px)}
+.btn.ghost{background:transparent;color:var(--cream);border:1px solid var(--taupe);clip-path:none}
+.btn.ghost:hover{border-color:var(--cream);background:rgba(183,166,147,.08)}
+
+/* hero */
+.hero{position:relative;padding:74px 0 64px;background:
+  repeating-linear-gradient(115deg,transparent 0 46px,rgba(183,166,147,.045) 46px 48px),
+  radial-gradient(900px 420px at 85% -10%,rgba(75,54,38,.55),transparent 60%),
+  var(--bg)}
+.hero .num{position:absolute;right:-10px;top:6px;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-style:italic;font-size:clamp(180px,34vw,340px);line-height:.8;color:transparent;-webkit-text-stroke:2px rgba(183,166,147,.20);pointer-events:none;user-select:none}
+.kicker{font-family:'Barlow Condensed',sans-serif;font-weight:600;letter-spacing:5px;font-size:15px;color:var(--taupe);text-transform:uppercase}
+.hero h1{font-size:clamp(64px,13vw,132px);font-weight:700;font-style:italic;line-height:.92;margin:10px 0 4px}
+.hero h1 span{color:var(--taupe)}
+.tagline{font-family:'Barlow Condensed',sans-serif;font-size:clamp(22px,4.4vw,34px);font-weight:600;letter-spacing:1px;color:var(--cream);text-transform:none;font-style:italic}
+.hero p.sub{color:var(--muted);font-size:17px;max-width:520px;margin:16px 0 26px;line-height:1.55}
+.cta-row{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+.open-line{margin-top:20px;font-family:'Barlow Condensed',sans-serif;letter-spacing:3px;font-size:15px;color:var(--taupe);text-transform:uppercase}
+.open-line b{color:var(--cream)}
+
+/* marquee */
+.marquee{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--panel);overflow:hidden;white-space:nowrap;padding:10px 0}
+.marquee .track{display:inline-block;animation:slide 22s linear infinite;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-style:italic;font-size:19px;letter-spacing:3px;text-transform:uppercase;color:var(--taupe)}
+.marquee .track b{color:var(--cream)}
+@keyframes slide{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* sections */
+section{padding:64px 0}
+.sec-head{display:flex;align-items:flex-end;gap:18px;margin-bottom:30px;flex-wrap:wrap}
+.sec-head h2{font-size:clamp(40px,7vw,58px);font-weight:700;font-style:italic;line-height:.95}
+.sec-head h2 span{color:var(--taupe)}
+.sec-head p{color:var(--muted);max-width:430px;font-size:15.5px;line-height:1.5;padding-bottom:6px}
+
+/* menu */
+.menu-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.drink{background:linear-gradient(160deg,var(--panel2),var(--panel));border:1px solid var(--line);padding:22px 20px 18px;position:relative;overflow:hidden}
+.drink:before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--taupe);transform:skewY(-0deg)}
+.drink .cat{font-family:'Barlow Condensed',sans-serif;font-size:12.5px;font-weight:600;letter-spacing:3.5px;color:var(--taupe-dim);text-transform:uppercase}
+.drink h3{font-size:26px;font-weight:600;font-style:italic;margin:6px 0 6px;line-height:1.05}
+.drink p{color:var(--muted);font-size:14.5px;line-height:1.45}
+.drink .hot{position:absolute;top:14px;right:16px;font-family:'Barlow Condensed',sans-serif;font-size:11.5px;font-weight:700;letter-spacing:2px;color:#171310;background:var(--taupe);padding:3px 8px;transform:skewX(-12deg)}
+.menu-note{margin-top:18px;color:var(--muted);font-size:14px}
+.menu-note b{color:var(--taupe)}
+
+/* cars & coffee */
+.race{background:linear-gradient(180deg,var(--panel) 0%,var(--bg) 100%);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.race-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:34px;align-items:center}
+@media(max-width:760px){.race-grid{grid-template-columns:1fr}}
+.race-grid p{color:var(--muted);line-height:1.6;font-size:16.5px;margin-bottom:14px}
+.race-grid p b{color:var(--cream)}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.stat{background:var(--panel2);border:1px solid var(--line);padding:20px 18px;transform:skewX(-4deg)}
+.stat .v{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-style:italic;font-size:40px;line-height:1;color:var(--taupe)}
+.stat .l{font-size:13px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-top:5px;font-weight:600}
+
+/* gallery */
+.gal{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px}
+.tile{aspect-ratio:4/5;display:flex;align-items:flex-end;padding:14px;font-family:'Barlow Condensed',sans-serif;font-weight:600;font-style:italic;letter-spacing:2px;font-size:16px;text-transform:uppercase;border:1px solid var(--line);color:var(--cream)}
+.t1{background:linear-gradient(165deg,#3A2C1E,#191410 70%)}
+.t2{background:linear-gradient(200deg,#2A211A,#12100D 75%)}
+.t3{background:linear-gradient(150deg,#4B3626,#1B1712 72%)}
+.t4{background:linear-gradient(210deg,#33291D,#14110D 70%)}
+.t5{background:linear-gradient(160deg,#241C14,#0F0D0A 75%)}
+.t6{background:linear-gradient(195deg,#3E2F22,#171310 70%)}
+
+/* locations */
+.loc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+.loc{background:var(--panel);border:1px solid var(--line);padding:26px 24px}
+.loc h3{font-size:30px;font-weight:700;font-style:italic}
+.loc h3 span{color:var(--taupe)}
+.loc p{color:var(--muted);line-height:1.55;margin:8px 0 18px;font-size:15.5px}
+.badge{display:inline-block;font-family:'Barlow Condensed',sans-serif;font-weight:700;letter-spacing:2.5px;font-size:13px;padding:5px 12px;transform:skewX(-12deg)}
+.badge.open{background:var(--taupe);color:#171310}
+.badge.soon{background:transparent;color:var(--taupe);border:1px solid var(--taupe)}
+
+/* footer */
+footer{border-top:1px solid var(--line);background:#0D0B09;padding:52px 0 34px}
+.f-grid{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap}
+.f-grid .col p{color:var(--muted);line-height:1.6;font-size:15px;margin-top:8px}
+.f-grid .col h4{font-family:'Barlow Condensed',sans-serif;letter-spacing:3px;font-size:15px;color:var(--taupe);text-transform:uppercase;margin-bottom:6px}
+.credit{margin-top:36px;padding-top:18px;border-top:1px solid var(--line);color:var(--taupe-dim);font-size:13.5px;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.credit a{color:var(--taupe);font-weight:600}
+</style>
+</head>
+<body>
+
+<div class="checker"></div>
+
+<header>
+  <div class="wrap hbar">
+    <a class="logo" href="#">PITSTOP <span>63</span><small>CARS &amp; COFFEE</small></a>
+    <a class="btn" href="https://maps.app.goo.gl/9dK5ZLhEMji6xAi7?g_st=ic" target="_blank" rel="noopener">Get Directions</a>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="num">63</div>
+  <div class="wrap">
+    <div class="kicker">DHA Phase 6 &mdash; Lahore</div>
+    <h1>PITSTOP <span>63</span></h1>
+    <div class="tagline">&ldquo;The original vision, rebrewed!&rdquo;</div>
+    <p class="sub">A coffee house built around car culture. Pull in for the Winter Drinks menu, stay for the machines, the meets and the late-night crowd.</p>
+    <div class="cta-row">
+      <a class="btn" href="#menu">See the Menu</a>
+      <a class="btn ghost" href="https://www.instagram.com/pitstopcoffeee" target="_blank" rel="noopener">Instagram</a>
+    </div>
+    <div class="open-line">Open Daily <b>9 AM &ndash; 3 AM</b> &nbsp;///&nbsp; 182 CCA-1, DHA Phase 6</div>
+  </div>
+</div>
+
+<div class="marquee" aria-hidden="true">
+  <div class="track">Cars &amp; Coffee <b>///</b> PitStop 63 <b>///</b> Open Till 3 AM <b>///</b> DHA Phase 6 <b>///</b> Lake City Coming Soon <b>///</b> Cars &amp; Coffee <b>///</b> PitStop 63 <b>///</b> Open Till 3 AM <b>///</b> DHA Phase 6 <b>///</b> Lake City Coming Soon <b>///</b>&nbsp;</div>
+</div>
+
+<section id="menu">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <h2>The <span>Menu</span></h2>
+        <span class="stripes"><i></i><i></i><i></i></span>
+      </div>
+      <p>The full line-up, straight from the PitStop board. No scrolling through posts &mdash; it all lives here.</p>
+    </div>
+    <div class="menu-grid">
+      <div class="drink"><div class="cat">Winter Drinks</div><h3>Sea Salt Vanilla Latte</h3><p>Espresso and steamed milk with vanilla and a sea salt finish.</p></div>
+      <div class="drink"><div class="cat">Winter Drinks</div><h3>Cold Foam Americano</h3><p>Bold Americano topped with a smooth layer of cold foam.</p></div>
+      <div class="drink"><div class="cat">Winter Drinks</div><h3>Salted Caramel Latte</h3><p>Caramel, espresso and milk with a salted edge.</p></div>
+      <div class="drink"><span class="hot">Crowd Favourite</span><div class="cat">Hot Chocolate</div><h3>Peanut Butter Hot Chocolate</h3><p>Rich hot chocolate blended with peanut butter.</p></div>
+      <div class="drink"><div class="cat">Hot Chocolate</div><h3>Biscoff Hot Chocolate</h3><p>Hot chocolate with the caramelised Biscoff hit.</p></div>
+      <div class="drink"><div class="cat">Hot Chocolate</div><h3>Pistachio White Chocolate</h3><p>White chocolate and pistachio, smooth and warm.</p></div>
+    </div>
+    <p class="menu-note"><b>Full menu in the cafe</b> &mdash; signatures, classics and seasonal specials rotate through the board.</p>
+  </div>
+</section>
+
+<section class="race" id="events">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <h2>Cars <span>&amp;</span> Coffee</h2>
+        <span class="stripes"><i></i><i></i><i></i></span>
+      </div>
+    </div>
+    <div class="race-grid">
+      <div>
+        <p>PitStop 63 is not a cafe with a car theme. It is a <b>pit lane that serves coffee</b> &mdash; built by car people, for car people, in the middle of DHA.</p>
+        <p>Meets, events and late nights run on the same fuel: good machines outside, serious coffee inside, and a crowd that stays till close. Follow the Instagram for the next event drop.</p>
+        <a class="btn" href="https://www.instagram.com/pitstopcoffeee" target="_blank" rel="noopener">See Events on Instagram</a>
+      </div>
+      <div class="stats">
+        <div class="stat"><div class="v">3 AM</div><div class="l">Open Every Night Till</div></div>
+        <div class="stat"><div class="v">16.7K</div><div class="l">Instagram Community</div></div>
+        <div class="stat"><div class="v">18 HRS</div><div class="l">On The Clock Daily</div></div>
+        <div class="stat"><div class="v">02</div><div class="l">Locations &mdash; Lake City Next</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="inside">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <h2>Inside <span>Pit Stop</span></h2>
+        <span class="stripes"><i></i><i></i><i></i></span>
+      </div>
+      <p>Dark, warm and built for the night crowd. Photo panels below are placeholders for the cafe&rsquo;s own shots.</p>
+    </div>
+    <div class="gal">
+      <div class="tile t1">The Counter</div>
+      <div class="tile t2">Night View</div>
+      <div class="tile t3">Coffee, Close Up</div>
+      <div class="tile t4">Cars Outside</div>
+      <div class="tile t5">The Place</div>
+      <div class="tile t6">Events</div>
+    </div>
+  </div>
+</section>
+
+<section id="visit" style="padding-top:10px">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <h2>Find <span>The Pit</span></h2>
+        <span class="stripes"><i></i><i></i><i></i></span>
+      </div>
+    </div>
+    <div class="loc-grid">
+      <div class="loc">
+        <span class="badge open">Open Now</span>
+        <h3>DHA <span>Phase 6</span></h3>
+        <p>182 CCA-1, DHA Phase 6, Lahore, Pakistan<br>Open daily 9 AM &ndash; 3 AM</p>
+        <a class="btn" href="https://maps.app.goo.gl/9dK5ZLhEMji6xAi7?g_st=ic" target="_blank" rel="noopener">Get Directions</a>
+      </div>
+      <div class="loc">
+        <span class="badge soon">Coming Soon</span>
+        <h3>Lake <span>City</span></h3>
+        <p>The second PitStop 63 is on its way. Follow along for the launch date and opening night.</p>
+        <a class="btn ghost" href="https://www.instagram.com/pitstopcoffeee" target="_blank" rel="noopener">Follow For Updates</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="f-grid">
+      <div class="col">
+        <a class="logo" href="#">PITSTOP <span>63</span><small>CARS &amp; COFFEE</small></a>
+        <p>The original vision, rebrewed!</p>
+      </div>
+      <div class="col">
+        <h4>Visit</h4>
+        <p>182 CCA-1, DHA Phase 6<br>Lahore, Pakistan</p>
+      </div>
+      <div class="col">
+        <h4>Hours</h4>
+        <p>Open daily<br>9 AM &ndash; 3 AM</p>
+      </div>
+      <div class="col">
+        <h4>Follow</h4>
+        <p><a href="https://www.instagram.com/pitstopcoffeee" target="_blank" rel="noopener">instagram.com/pitstopcoffeee</a></p>
+      </div>
+    </div>
+    <div class="credit">
+      <span>PitStop 63 &mdash; Cars &amp; Coffee, Lahore</span>
+      <span>Concept demo built by <a href="https://paraweb.us" target="_blank" rel="noopener">Paraweb</a></span>
+    </div>
+  </div>
+</footer>
+
+<div class="checker"></div>
+
+</body>
+</html>
