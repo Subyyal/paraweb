@@ -130,6 +130,21 @@ header{position:sticky;top:0;background:rgba(255,255,255,.88);backdrop-filter:bl
 .strip .track{display:flex;gap:52px;white-space:nowrap;width:max-content;animation:scroll 30s linear infinite;color:var(--mut);font-weight:600;font-size:15px;letter-spacing:.02em}
 .strip .track span b{color:var(--brand);font-weight:600}
 @keyframes scroll{to{transform:translateX(-50%)}}
+/* horizontal client navigation */
+.clients-nav{position:sticky;top:70px;z-index:40;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.clients-bar{display:flex;align-items:center;gap:14px;padding:12px 0}
+.clients-label{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--mut);white-space:nowrap}
+.clients-row{display:flex;gap:10px;overflow-x:auto;scroll-behavior:smooth;scrollbar-width:none;padding:2px}
+.clients-row::-webkit-scrollbar{display:none}
+.clients-row a{white-space:nowrap;font-size:14.5px;font-weight:600;color:var(--ink2);border:1px solid var(--line);border-radius:999px;padding:8px 18px;background:#fff;transition:.2s}
+.clients-row a:hover{border-color:var(--brand);color:var(--brand)}
+.clients-row a.active{background:var(--brand);border-color:var(--brand);color:#fff}
+.clients-arrow{flex:none;width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--ink2);font-size:17px;cursor:pointer;line-height:1;transition:.2s}
+.clients-arrow:hover{border-color:var(--brand);color:var(--brand)}
+@media(max-width:760px){.clients-label{display:none}.clients-arrow{display:none}}
+.work{scroll-margin-top:150px}
+.work .visit{display:inline-block;margin-top:14px;font-weight:600;font-size:15px;color:var(--brand)}
+.work .visit:hover{text-decoration:underline}
 /* services */
 .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
 @media(max-width:900px){.grid3{grid-template-columns:1fr 1fr}}
@@ -226,6 +241,7 @@ footer{padding:36px 0;border-top:1px solid var(--line);color:var(--mut);font-siz
     <a class="logo" href="#">Paraweb<span>.</span></a>
     <nav>
       <a href="#services">Services</a>
+      <a href="#clients">Clients</a>
       <a href="#work">Work</a>
       <a href="#results">Results</a>
       <a href="#process">Process</a>
@@ -257,6 +273,25 @@ footer{padding:36px 0;border-top:1px solid var(--line);color:var(--mut);font-siz
   <div class="track">
     <span>Web Design <b>·</b></span><span>Development <b>·</b></span><span>E-Commerce <b>·</b></span><span>Client Portals <b>·</b></span><span>Booking Systems <b>·</b></span><span>SEO Architecture <b>·</b></span><span>Copywriting <b>·</b></span><span>Care &amp; Support <b>·</b></span>
     <span>Web Design <b>·</b></span><span>Development <b>·</b></span><span>E-Commerce <b>·</b></span><span>Client Portals <b>·</b></span><span>Booking Systems <b>·</b></span><span>SEO Architecture <b>·</b></span><span>Copywriting <b>·</b></span><span>Care &amp; Support <b>·</b></span>
+  </div>
+</div>
+
+<div class="clients-nav" id="clients">
+  <div class="wrap clients-bar">
+    <span class="clients-label">Our Clients</span>
+    <button class="clients-arrow" id="clientsPrev" aria-label="Scroll clients back">&#8249;</button>
+    <div class="clients-row" id="clientsRow">
+      <a href="#client-rocket">Rocket Estimation USA</a>
+      <a href="#client-jameel">Jameel&rsquo;s Clothing</a>
+      <a href="#client-lms">Enterprise LMS</a>
+      <a href="#client-teams">MS Teams Export</a>
+      <a href="#client-carex">Carex Clinic</a>
+      <a href="#client-hzemaar">HZ-Emaar Travels</a>
+      <a href="#client-alrayyan">Al Rayyan Legal</a>
+      <a href="#client-bringobunny">Bringobunny</a>
+      <a href="#client-mianmobiles">MianMobiles</a>
+    </div>
+    <button class="clients-arrow" id="clientsNext" aria-label="Scroll clients forward">&#8250;</button>
   </div>
 </div>
 
@@ -339,56 +374,63 @@ footer{padding:36px 0;border-top:1px solid var(--line);color:var(--mut);font-siz
       <p>From a US estimating platform to enterprise internal systems and high-conversion stores.</p>
     </div>
     <div class="work-grid">
-      <div class="work">
+      <div class="work" id="client-rocket">
         <span class="tag">B2B Platform · USA</span>
         <h3>Rocket Estimation USA</h3>
         <p>Web platform for a US construction estimating firm — service breakdowns, plan intake and fast quote paths that turn contractor traffic into estimate requests.</p>
         <div class="outcome">Live in production, generating estimating enquiries across North America.</div>
       </div>
-      <div class="work">
+      <div class="work" id="client-jameel">
+        <span class="tag">E-Commerce · Fashion</span>
+        <h3>Jameel&rsquo;s Clothing</h3>
+        <p>Full online clothing store for Jamil Fabrics — product catalogue, cart and checkout, customer accounts and a complete admin panel for products and orders, plus a ready API for future frontends.</p>
+        <div class="outcome">Live store selling unstitched and ready-to-wear clothing online.</div>
+        <a class="visit" href="https://jameelsclothing.com" target="_blank" rel="noopener">Visit jameelsclothing.com →</a>
+      </div>
+      <div class="work" id="client-lms">
         <span class="tag">Enterprise System</span>
         <h3>Enterprise LMS Platform</h3>
         <p>Internal employee learning platform with automated quiz engines, encrypted credentials and automatic PDF certificate generation on course completion.</p>
         <div class="outcome">Training assessment and certification automated end-to-end.</div>
       </div>
-      <div class="work">
+      <div class="work" id="client-teams">
         <span class="tag">Enterprise Tooling</span>
         <h3>MS Teams Chat Export System</h3>
         <p>Full export tool for Microsoft Teams — org-wide chat search, chronological message streaming with full pagination, SharePoint/OneDrive attachments, packaged as ZIP with live progress.</p>
         <div class="outcome">Enterprise-grade archiving for compliance and data governance.</div>
       </div>
-      <div class="work">
+      <div class="work" id="client-carex">
         <span class="tag">Healthcare Platform</span>
         <h3>Carex Clinic Management</h3>
         <p>Custom clinic management system: electronic patient records, practitioner scheduling and staff workflows, engineered end-to-end.</p>
         <div class="outcome">Daily healthcare operations and patient intake modernised.</div>
       </div>
-      <div class="work">
+      <div class="work" id="client-hzemaar">
         <span class="tag">Booking · Saudi Arabia</span>
         <h3>HZ-Emaar Travels &amp; Transport</h3>
         <p>Secure transport booking site for Hajj/Umrah routes with dynamic rate management, customer account portals, reservations and star ratings.</p>
         <div class="outcome">"Bookings jumped within the first two weeks of going live." — Hamza Z., Director</div>
       </div>
-      <div class="work">
+      <div class="work" id="client-alrayyan">
         <span class="tag">Client Portal · Legal</span>
         <h3>Al Rayyan Legal Portal</h3>
         <p>Bespoke portal for legal inquiries, practice-area directories, case scheduling and confidential client communication.</p>
         <div class="outcome">"Understood our vision instantly and delivered far beyond expectations." — Al Rayyan Law Firm</div>
       </div>
-      <div class="work">
+      <div class="work" id="client-bringobunny">
         <span class="tag">E-Commerce</span>
         <h3>Bringobunny Grocery E-Commerce</h3>
         <p>High-performance grocery store with complex cart aggregation, direct WhatsApp ordering, inventory tracking and a mobile-optimised UI.</p>
         <div class="outcome">Neighbourhood shoppers turned into repeat customers.</div>
       </div>
-      <div class="work">
+      <div class="work" id="client-mianmobiles">
         <span class="tag">E-Commerce · Retail</span>
         <h3>MianMobiles</h3>
         <p>Full e-commerce platform for a consumer electronics retailer — search indexing, saved addresses and instant checkout flows.</p>
         <div class="outcome">"Online orders started coming in the very first day the site went live." — Bilal M., Owner</div>
       </div>
     </div>
-    <p class="more-work"><b style="color:var(--ink2)">Also shipped:</b> Jameel's Clothing (fashion storefront), luxury salon sites for Bandits of Fashion &amp; Saif, ProCV Builder (career SaaS), Freshdesk ticket automation, an automated incident-management system, and the VibeCodeTimes blog &amp; learning platform.</p>
+    <p class="more-work"><b style="color:var(--ink2)">Also shipped:</b> luxury salon sites for Bandits of Fashion &amp; Saif, ProCV Builder (career SaaS), Freshdesk ticket automation, an automated incident-management system, and the VibeCodeTimes blog &amp; learning platform.</p>
   </div>
 </section>
 
@@ -512,6 +554,30 @@ footer{padding:36px 0;border-top:1px solid var(--line);color:var(--mut);font-siz
     <div>© 2026 Paraweb. All rights reserved.</div>
   </div>
 </footer>
+
+<script>
+(function(){
+  var row=document.getElementById('clientsRow');
+  if(!row) return;
+  var prev=document.getElementById('clientsPrev'), next=document.getElementById('clientsNext');
+  if(prev) prev.addEventListener('click',function(){row.scrollBy({left:-320,behavior:'smooth'});});
+  if(next) next.addEventListener('click',function(){row.scrollBy({left:320,behavior:'smooth'});});
+  var links={};
+  row.querySelectorAll('a').forEach(function(a){links[a.getAttribute('href').slice(1)]=a;});
+  if('IntersectionObserver' in window){
+    var obs=new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if(e.isIntersecting){
+          row.querySelectorAll('a').forEach(function(a){a.classList.remove('active');});
+          var a=links[e.target.id];
+          if(a){a.classList.add('active');a.scrollIntoView({block:'nearest',inline:'center',behavior:'smooth'});}
+        }
+      });
+    },{rootMargin:'-40% 0px -50% 0px'});
+    Object.keys(links).forEach(function(id){var el=document.getElementById(id);if(el)obs.observe(el);});
+  }
+})();
+</script>
 
 </body>
 </html>
