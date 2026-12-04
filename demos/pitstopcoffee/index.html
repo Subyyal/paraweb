@@ -49,10 +49,10 @@ header{position:sticky;top:0;z-index:50;background:rgba(18,16,13,.92);backdrop-f
 .btn.ghost:hover{border-color:var(--cream);background:rgba(183,166,147,.08)}
 
 /* hero */
-.hero{position:relative;padding:74px 0 64px;background:
-  repeating-linear-gradient(115deg,transparent 0 46px,rgba(183,166,147,.045) 46px 48px),
-  radial-gradient(900px 420px at 85% -10%,rgba(75,54,38,.55),transparent 60%),
-  var(--bg)}
+.hero{position:relative;padding:74px 0 64px;background:var(--bg)}
+.hero-photo{position:absolute;inset:0;background:url('https://images.pexels.com/photos/30237930/pexels-photo-30237930.jpeg?auto=compress&cs=tinysrgb&w=1600') center 62%/cover no-repeat;opacity:.34}
+.hero-photo:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(18,16,13,.88) 30%,rgba(18,16,13,.35)),linear-gradient(0deg,var(--bg),transparent 45%)}
+.hero .wrap{position:relative;z-index:2}
 .hero .num{position:absolute;right:-10px;top:6px;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-style:italic;font-size:clamp(180px,34vw,340px);line-height:.8;color:transparent;-webkit-text-stroke:2px rgba(183,166,147,.20);pointer-events:none;user-select:none}
 .kicker{font-family:'Barlow Condensed',sans-serif;font-weight:600;letter-spacing:5px;font-size:15px;color:var(--taupe);text-transform:uppercase}
 .hero h1{font-size:clamp(64px,13vw,132px);font-weight:700;font-style:italic;line-height:.92;margin:10px 0 4px}
@@ -100,13 +100,30 @@ section{padding:64px 0}
 
 /* gallery */
 .gal{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px}
-.tile{aspect-ratio:4/5;display:flex;align-items:flex-end;padding:14px;font-family:'Barlow Condensed',sans-serif;font-weight:600;font-style:italic;letter-spacing:2px;font-size:16px;text-transform:uppercase;border:1px solid var(--line);color:var(--cream)}
-.t1{background:linear-gradient(165deg,#3A2C1E,#191410 70%)}
-.t2{background:linear-gradient(200deg,#2A211A,#12100D 75%)}
-.t3{background:linear-gradient(150deg,#4B3626,#1B1712 72%)}
-.t4{background:linear-gradient(210deg,#33291D,#14110D 70%)}
-.t5{background:linear-gradient(160deg,#241C14,#0F0D0A 75%)}
-.t6{background:linear-gradient(195deg,#3E2F22,#171310 70%)}
+.tile{aspect-ratio:4/5;position:relative;overflow:hidden;display:flex;align-items:flex-end;padding:14px;font-family:'Barlow Condensed',sans-serif;font-weight:600;font-style:italic;letter-spacing:2px;font-size:16px;text-transform:uppercase;border:1px solid var(--line);color:var(--cream)}
+.tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .4s}
+.tile:hover img{transform:scale(1.06)}
+.tile span{position:relative;z-index:2;text-shadow:0 2px 10px rgba(0,0,0,.8)}
+.tile:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(10,8,6,.72),transparent 55%)}
+.gal-note{margin-top:14px;color:var(--muted);font-size:13.5px}
+.race-banner{margin:0 0 34px;border:1px solid var(--line);overflow:hidden;position:relative}
+.race-banner img{width:100%;height:330px;object-fit:cover;display:block}
+.race-banner figcaption{position:absolute;left:18px;bottom:14px;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-style:italic;letter-spacing:2.5px;font-size:17px;text-transform:uppercase;color:var(--cream);text-shadow:0 2px 12px rgba(0,0,0,.85)}
+
+/* reviews */
+.rev-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:14px;align-items:stretch}
+@media(max-width:760px){.rev-grid{grid-template-columns:1fr}}
+.rev-score{background:linear-gradient(160deg,var(--panel2),var(--panel));border:1px solid var(--line);padding:28px 24px;text-align:left}
+.rev-score .big{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-style:italic;font-size:84px;line-height:.9;color:var(--cream)}
+.rev-score .big span{color:var(--taupe);font-size:38px}
+.rev-score .stars{color:var(--taupe);font-size:22px;letter-spacing:5px;margin:8px 0 6px}
+.rev-score p{color:var(--muted);font-size:15px;line-height:1.5}
+.rev-cards{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:560px){.rev-cards{grid-template-columns:1fr}}
+.rev-card{background:var(--panel);border:1px solid var(--line);padding:20px}
+.rev-card h3{font-size:21px;font-weight:600;font-style:italic;color:var(--taupe);margin-bottom:6px}
+.rev-card p{color:var(--muted);font-size:14.5px;line-height:1.5}
+.rev-src{margin-top:16px;color:var(--taupe-dim);font-size:13px}
 
 /* locations */
 .loc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
@@ -139,6 +156,7 @@ footer{border-top:1px solid var(--line);background:#0D0B09;padding:52px 0 34px}
 </header>
 
 <div class="hero">
+  <div class="hero-photo"></div>
   <div class="num">63</div>
   <div class="wrap">
     <div class="kicker">DHA Phase 6 &mdash; Lahore</div>
@@ -186,6 +204,10 @@ footer{border-top:1px solid var(--line);background:#0D0B09;padding:52px 0 34px}
         <span class="stripes"><i></i><i></i><i></i></span>
       </div>
     </div>
+    <figure class="race-banner">
+      <img src="https://images.pexels.com/photos/14085019/pexels-photo-14085019.jpeg?auto=compress&cs=tinysrgb&w=1400" alt="Porsche front, low angle, dark" loading="lazy">
+      <figcaption>Built Around The Machine</figcaption>
+    </figure>
     <div class="race-grid">
       <div>
         <p>PitStop 63 is not a cafe with a car theme. It is a <b>pit lane that serves coffee</b> &mdash; built by car people, for car people, in the middle of DHA.</p>
@@ -209,16 +231,44 @@ footer{border-top:1px solid var(--line);background:#0D0B09;padding:52px 0 34px}
         <h2>Inside <span>Pit Stop</span></h2>
         <span class="stripes"><i></i><i></i><i></i></span>
       </div>
-      <p>Dark, warm and built for the night crowd. Photo panels below are placeholders for the cafe&rsquo;s own shots.</p>
+      <p>Dark, warm and built for the night crowd &mdash; espresso at the counter, machines outside.</p>
     </div>
     <div class="gal">
-      <div class="tile t1">The Counter</div>
-      <div class="tile t2">Night View</div>
-      <div class="tile t3">Coffee, Close Up</div>
-      <div class="tile t4">Cars Outside</div>
-      <div class="tile t5">The Place</div>
-      <div class="tile t6">Events</div>
+      <div class="tile"><img src="https://images.pexels.com/photos/9050509/pexels-photo-9050509.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Barista pouring espresso" loading="lazy"><span>The Counter</span></div>
+      <div class="tile"><img src="https://images.pexels.com/photos/9661438/pexels-photo-9661438.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Sports car rear at night" loading="lazy"><span>Night Runs</span></div>
+      <div class="tile"><img src="https://images.pexels.com/photos/12285421/pexels-photo-12285421.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Iced coffee in a glass" loading="lazy"><span>Iced, PitStop Style</span></div>
+      <div class="tile"><img src="https://images.pexels.com/photos/682503/pexels-photo-682503.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Latte art from above" loading="lazy"><span>Latte Art</span></div>
+      <div class="tile"><img src="https://images.pexels.com/photos/34277064/pexels-photo-34277064.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Red sports car rear at night" loading="lazy"><span>Cars Outside</span></div>
+      <div class="tile"><img src="https://images.pexels.com/photos/28337397/pexels-photo-28337397.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Porsche 911 Gulf badge close up" loading="lazy"><span>The Details</span></div>
     </div>
+    <p class="gal-note">Concept demo photos (Pexels) &mdash; the cafe&rsquo;s own shots drop straight into these panels at launch.</p>
+  </div>
+</section>
+
+<section id="reviews" style="padding-top:10px">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <h2>Word From <span>The Pit Lane</span></h2>
+        <span class="stripes"><i></i><i></i><i></i></span>
+      </div>
+      <p>What customers actually say on Google &mdash; the rating, and the things they mention most.</p>
+    </div>
+    <div class="rev-grid">
+      <div class="rev-score">
+        <div class="big">4.3<span> / 5</span></div>
+        <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9734;</div>
+        <p><b style="color:var(--cream)">230 Google reviews</b> for Pitstop 63 Specialty Coffee, DHA Phase 6 &mdash; and 82% of those ratings are 4 stars or more.</p>
+        <p style="margin-top:14px"><a class="btn" href="https://maps.app.goo.gl/9dK5ZLhEMji6xAi7?g_st=ic" target="_blank" rel="noopener">Reviews on Google</a></p>
+      </div>
+      <div class="rev-cards">
+        <div class="rev-card"><h3>The Ambiance</h3><p>The most-mentioned theme in recent Google reviews. The car-culture interior is what people talk about first.</p></div>
+        <div class="rev-card"><h3>Open Till 3 AM</h3><p>Reviewers single out the late hours &mdash; a proper coffee stop long after the rest of DHA closes.</p></div>
+        <div class="rev-card"><h3>Known For Cake</h3><p>Cake is the item customers recommend by name, alongside the drinks menu.</p></div>
+        <div class="rev-card"><h3>Specialty Coffee</h3><p>Listed on Google as Pitstop 63 Specialty Coffee &mdash; a proper coffee shop, not a theme cafe with a machine in the corner.</p></div>
+      </div>
+    </div>
+    <p class="rev-src">Rating and themes taken from Google reviews for Pitstop 63 Specialty Coffee, checked December 2026.</p>
   </div>
 </section>
 
