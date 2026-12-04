@@ -50,7 +50,17 @@ header{position:sticky;top:0;z-index:50;background:rgba(18,16,13,.92);backdrop-f
 
 /* hero */
 .hero{position:relative;padding:74px 0 64px;background:var(--bg)}
-.hero-photo{position:absolute;inset:0;background:url('https://images.pexels.com/photos/30237930/pexels-photo-30237930.jpeg?auto=compress&cs=tinysrgb&w=1600') center 62%/cover no-repeat;opacity:.34}
+.hero-photo{position:absolute;inset:0;background:url('https://images.pexels.com/photos/30237930/pexels-photo-30237930.jpeg?auto=compress&cs=tinysrgb&w=1600') center 62%/cover no-repeat;opacity:.34;animation:kenburns 22s ease-in-out infinite alternate}
+@keyframes kenburns{from{transform:scale(1)}to{transform:scale(1.13) translateX(-1.5%)}}
+.hero h1{animation:slidein .8s cubic-bezier(.2,.8,.25,1) both}
+@keyframes slidein{from{opacity:0;transform:translateX(-34px) skewX(-6deg)}to{opacity:1;transform:none}}
+.drink{transition:transform .25s,border-color .25s}
+.drink:hover{transform:translateY(-5px);border-color:var(--taupe)}
+.rev-card,.loc{transition:transform .25s,border-color .25s}
+.rev-card:hover,.loc:hover{transform:translateY(-4px);border-color:var(--taupe)}
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .6s ease,transform .6s ease}
+.reveal.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.hero-photo,.hero h1,.marquee .track{animation:none}.reveal{opacity:1;transform:none;transition:none}}
 .hero-photo:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(18,16,13,.88) 30%,rgba(18,16,13,.35)),linear-gradient(0deg,var(--bg),transparent 45%)}
 .hero .wrap{position:relative;z-index:2}
 .hero .num{position:absolute;right:-10px;top:6px;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-style:italic;font-size:clamp(180px,34vw,340px);line-height:.8;color:transparent;-webkit-text-stroke:2px rgba(183,166,147,.20);pointer-events:none;user-select:none}
@@ -115,7 +125,7 @@ section{padding:64px 0}
 @media(max-width:760px){.rev-grid{grid-template-columns:1fr}}
 .rev-score{background:linear-gradient(160deg,var(--panel2),var(--panel));border:1px solid var(--line);padding:28px 24px;text-align:left}
 .rev-score .big{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-style:italic;font-size:84px;line-height:.9;color:var(--cream)}
-.rev-score .big span{color:var(--taupe);font-size:38px}
+.rev-score .big .of{color:var(--taupe);font-size:38px}
 .rev-score .stars{color:var(--taupe);font-size:22px;letter-spacing:5px;margin:8px 0 6px}
 .rev-score p{color:var(--muted);font-size:15px;line-height:1.5}
 .rev-cards{display:grid;grid-template-columns:1fr 1fr;gap:12px}
@@ -216,8 +226,8 @@ footer{border-top:1px solid var(--line);background:#0D0B09;padding:52px 0 34px}
       </div>
       <div class="stats">
         <div class="stat"><div class="v">3 AM</div><div class="l">Open Every Night Till</div></div>
-        <div class="stat"><div class="v">16.7K</div><div class="l">Instagram Community</div></div>
-        <div class="stat"><div class="v">18 HRS</div><div class="l">On The Clock Daily</div></div>
+        <div class="stat"><div class="v"><span class="count" data-count="16.7">16.7</span>K</div><div class="l">Instagram Community</div></div>
+        <div class="stat"><div class="v"><span class="count" data-count="18">18</span> HRS</div><div class="l">On The Clock Daily</div></div>
         <div class="stat"><div class="v">02</div><div class="l">Locations &mdash; Lake City Next</div></div>
       </div>
     </div>
@@ -256,9 +266,9 @@ footer{border-top:1px solid var(--line);background:#0D0B09;padding:52px 0 34px}
     </div>
     <div class="rev-grid">
       <div class="rev-score">
-        <div class="big">4.3<span> / 5</span></div>
+        <div class="big"><span class="count" data-count="4.3">4.3</span><span class="of"> / 5</span></div>
         <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9734;</div>
-        <p><b style="color:var(--cream)">230 Google reviews</b> for Pitstop 63 Specialty Coffee, DHA Phase 6 &mdash; and 82% of those ratings are 4 stars or more.</p>
+        <p><b style="color:var(--cream)"><span class="count" data-count="230">230</span> Google reviews</b> for Pitstop 63 Specialty Coffee, DHA Phase 6 &mdash; and 82% of those ratings are 4 stars or more.</p>
         <p style="margin-top:14px"><a class="btn" href="https://maps.app.goo.gl/9dK5ZLhEMji6xAi7?g_st=ic" target="_blank" rel="noopener">Reviews on Google</a></p>
       </div>
       <div class="rev-cards">
@@ -325,6 +335,40 @@ footer{border-top:1px solid var(--line);background:#0D0B09;padding:52px 0 34px}
 </footer>
 
 <div class="checker"></div>
+
+<script>
+(function(){
+  var reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var targets=document.querySelectorAll('.sec-head,.drink,.tile,.loc,.rev-card,.rev-score,.stat,.race-banner');
+  if('IntersectionObserver' in window && !reduced){
+    targets.forEach(function(el){el.classList.add('reveal');});
+    var ro=new IntersectionObserver(function(entries){
+      entries.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');ro.unobserve(e.target);}});
+    },{threshold:.12});
+    targets.forEach(function(el){ro.observe(el);});
+    /* count-up numbers */
+    var counters=document.querySelectorAll('.count');
+    var co=new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if(!e.isIntersecting) return;
+        co.unobserve(e.target);
+        var end=parseFloat(e.target.getAttribute('data-count'));
+        var dec=(e.target.getAttribute('data-count').indexOf('.')>-1)?1:0;
+        var t0=null;
+        function step(ts){
+          if(!t0) t0=ts;
+          var p=Math.min((ts-t0)/1300,1);
+          var eased=1-Math.pow(1-p,3);
+          e.target.textContent=(end*eased).toFixed(dec);
+          if(p<1) requestAnimationFrame(step); else e.target.textContent=end.toFixed(dec).replace(/\.0$/,'');
+        }
+        requestAnimationFrame(step);
+      });
+    },{threshold:.4});
+    counters.forEach(function(el){co.observe(el);});
+  }
+})();
+</script>
 
 </body>
 </html>
