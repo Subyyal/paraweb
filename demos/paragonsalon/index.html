@@ -2,7 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#131313">
 <title>Paragon Salon &amp; Studio — MM Alam Road &amp; DHA, Lahore</title>
 <meta name="description" content="Paragon Salon & Studio — ladies & gents salon in Lahore. Two branches: MM Alam Road, Gulberg-III and Phase V, DHA. Hair, colour, skin, makeup — book online.">
 <link rel="canonical" href="https://paraweb.us/demos/paragonsalon/">
@@ -48,7 +49,7 @@ tailwind.config={theme:{extend:{
   .btn-ink:hover{background:#000}
   .btn-ghost{background:#fff;color:#131313;border:1.5px solid #f0e6df}
   .btn-ghost:hover{border-color:#ffb59d;box-shadow:0 12px 26px rgba(232,58,20,.10)}
-  .icon-btn{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:12px;
+  .icon-btn{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:12px;
     transition:transform .2s ease,background .2s ease,color .2s ease;cursor:pointer}
   .icon-btn:hover{transform:translateY(-1px)}
   .icon-btn:active{transform:scale(.92)}
@@ -105,7 +106,7 @@ tailwind.config={theme:{extend:{
   .seg button:active{transform:scale(.95)}
 
   /* ---------- forms ---------- */
-  .inp{width:100%;border:1.5px solid #f0e6df;border-radius:14px;padding:.72rem 1rem;font-size:.95rem;background:#fff;
+  .inp{width:100%;border:1.5px solid #f0e6df;border-radius:14px;padding:.72rem 1rem;font-size:16px;min-height:48px;background:#fff;
     transition:border-color .2s ease,box-shadow .2s ease;outline:none}
   .inp:focus{border-color:#ff4b24;box-shadow:0 0 0 4px rgba(255,75,36,.13)}
   .lbl{display:block;font-size:.78rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:#7a7a7a;margin-bottom:.4rem}
@@ -148,10 +149,131 @@ tailwind.config={theme:{extend:{
   .split-b{background:#131313;transition:width .9s cubic-bezier(.2,.8,.25,1)}
 
   .receipt{background:#fffdf9;border:1.5px dashed #e8d9cc;border-radius:18px}
-  .qty-btn{width:32px;height:32px;border-radius:10px;display:inline-flex;align-items:center;justify-content:center;
+  .qty-btn{width:44px;height:44px;border-radius:10px;display:inline-flex;align-items:center;justify-content:center;
     border:1.5px solid #f0e6df;background:#fff;font-weight:800;transition:all .18s ease;cursor:pointer}
   .qty-btn:hover{border-color:#ffb59d;transform:translateY(-1px)}
   .qty-btn:active{transform:scale(.9)}
+
+
+  /* ---------- mobile optimization / touch ergonomics ---------- */
+  html,body{max-width:100%;overflow-x:hidden;overflow-x:clip}
+  body{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+  #frontView,#adminView{max-width:100%;overflow-x:clip}
+  img,svg{max-width:100%}
+  :where(.grid,.flex)>*{min-width:0}
+  button,a,input,select,textarea{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+  .btn{min-height:44px;text-align:center}
+  .icon-btn{width:44px;height:44px;flex:none}
+  .tap-link{display:inline-flex;align-items:center;min-height:44px}
+  .seg{max-width:100%}
+  .seg button{min-height:44px}
+  .opt{min-height:52px}
+  .inp{min-height:48px;font-size:16px}
+  input,select,textarea{font-size:16px!important}
+  #pinInput{font-size:24px!important}
+  .qty-btn{width:44px;height:44px;flex:none}
+  .side-link{min-height:48px}
+  .sheet{--sheet-pad:1.5rem;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;scroll-padding-bottom:112px}
+  .modal-head{position:sticky;top:calc(-1 * var(--sheet-pad));z-index:6;background:rgba(255,255,255,.96);backdrop-filter:blur(10px);margin:calc(-1 * var(--sheet-pad)) calc(-1 * var(--sheet-pad)) 1.5rem;padding:var(--sheet-pad) var(--sheet-pad) 1rem;border-bottom:1px solid #f7ece4}
+  .modal-actions{position:sticky;bottom:calc(-1 * var(--sheet-pad));z-index:6;background:rgba(255,255,255,.97);backdrop-filter:blur(10px);margin:1.75rem calc(-1 * var(--sheet-pad)) calc(-1 * var(--sheet-pad));padding:1rem var(--sheet-pad) calc(1rem + env(safe-area-inset-bottom));border-top:1px solid #f0e6df}
+  .modal-actions .btn{min-height:52px}
+  .date-scroll{scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+  .date-scroll::-webkit-scrollbar{display:none}
+  .date-chip{flex:0 0 64px;min-height:76px;scroll-snap-align:start}
+  .time-slot{min-height:52px}
+  .source-website{background:#ffe4d6;color:#c9340f;border:1px solid #ffc9ae}
+  .source-walkin{background:#eef2ff;color:#4353a6;border:1px solid #dbe2ff}
+  .source-phone{background:#e7f7ee;color:#128c4a;border:1px solid #c9ecd6}
+  .table-scroll{overflow-x:auto;overscroll-behavior-inline:contain;-webkit-overflow-scrolling:touch}
+  .contact-link{display:inline-flex;align-items:center;min-height:44px;color:#fff;text-decoration:none}
+  .contact-link:hover{color:#ffd9c4}
+  #toastRoot{bottom:calc(1.25rem + env(safe-area-inset-bottom))}
+  .toast{max-width:100%;overflow-wrap:anywhere}
+  @media(min-width:640px){.sheet{--sheet-pad:2rem}}
+  @media(max-width:639px){
+    .front-header{top:calc(.65rem + env(safe-area-inset-top));padding-inline:.75rem!important}
+    .front-nav-pill{padding-left:1rem!important}
+    .front-logo{min-height:44px;display:inline-flex;align-items:center;font-size:.98rem!important}
+    .front-admin-link{padding-inline:.35rem}
+    .front-book-btn{padding-inline:1rem!important}
+    .hero-section{padding-top:calc(7.4rem + env(safe-area-inset-top))!important;padding-bottom:3.5rem!important}
+    .hero-section h1{font-size:clamp(2.32rem,11.4vw,2.8rem)!important;max-width:11.5ch!important}
+    .hero-section p{font-size:1.02rem!important;line-height:1.62!important}
+    .hero-badges{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem}
+    .hero-badges .pill{margin-left:0!important}
+    .hero-ctas{display:grid!important;grid-template-columns:1fr;gap:.75rem!important}
+    .hero-ctas .btn{width:100%;justify-content:center;min-height:56px}
+    .hero-chips{gap:.5rem!important;margin-top:1.75rem!important}
+    .hero-chips>span{padding:.55rem .8rem!important;font-size:.82rem!important}
+    .marquee{max-width:100%}
+    #frontView>section:not(.hero-section){padding-bottom:3.5rem!important}
+    .admin-topbar{padding-top:env(safe-area-inset-top)}
+    .backdrop{padding-top:env(safe-area-inset-top)}
+    .sheet{max-height:calc(100dvh - env(safe-area-inset-top) - .75rem)}
+    #services,#book,#branches{padding-block:3.5rem!important}
+    .tile{padding:1.25rem!important;border-radius:22px!important}
+    .service-price-row{gap:1rem}
+    .service-price-row .btn{padding-inline:1rem!important;flex:none}
+    .how-card,.final-card{padding:1.5rem!important;border-radius:28px!important}
+    .branch-card{padding:1.5rem!important;border-radius:26px!important}
+    .branch-actions{display:grid!important;grid-template-columns:1fr;gap:.65rem!important}
+    .branch-actions .btn{width:100%;justify-content:center;min-height:50px}
+    .booking-card{padding:1.5rem!important;border-radius:28px!important}
+    .booking-branch-actions{display:grid!important;grid-template-columns:1fr 1fr;gap:.65rem!important}
+    .booking-branch-actions .btn{width:100%;justify-content:center;padding-inline:.75rem!important}
+    #stickyBar{left:.75rem;right:.75rem;bottom:calc(.75rem + env(safe-area-inset-bottom));padding-left:1rem!important}
+    #stickyBar .btn{min-height:48px;padding-inline:1.15rem!important;flex:none}
+    #frontView footer{padding-bottom:calc(7.75rem + env(safe-area-inset-bottom))!important}
+    #pinScreen{padding:calc(1rem + env(safe-area-inset-top)) 1rem calc(1rem + env(safe-area-inset-bottom))!important}
+    #pinCard{padding:1.5rem!important;border-radius:24px!important}
+    #sidebar{width:min(86vw,300px)!important}
+    .sidebar-head{padding-top:calc(1.5rem + env(safe-area-inset-top))!important}
+    .sidebar-foot{padding-bottom:calc(.875rem + env(safe-area-inset-bottom))!important}
+    .admin-topbar-inner{flex-wrap:wrap;padding:.75rem 1rem!important;row-gap:.65rem}
+    .admin-title-wrap{flex:1 1 auto}
+    .admin-actions{order:3;flex:1 1 100%;margin-left:0!important}
+    .admin-actions .seg{display:flex;width:100%}
+    .admin-actions .seg button{flex:1;padding-inline:.5rem}
+    #adminContent{padding:1rem .875rem 2rem!important}
+    .admin-footer{padding-inline:1rem!important;padding-bottom:calc(2rem + env(safe-area-inset-bottom))!important}
+    .admin-card{padding:1rem!important;border-radius:20px!important}
+    .stat-card{padding:1rem!important;border-radius:20px!important}
+    .stat-value{font-size:1.28rem!important;overflow-wrap:anywhere}
+    .bar-wrap{gap:6px!important;height:132px!important}
+    .bar{max-width:34px}
+    .bar-val{font-size:.66rem}
+    .bar-lbl{font-size:.6rem;letter-spacing:0}
+    .today-row{gap:.65rem!important;padding-inline:.5rem!important}
+    .today-time{width:62px!important;font-size:.8rem!important}
+    .today-row .pill{padding:.25rem .5rem;font-size:.66rem}
+    .section-controls{gap:.65rem!important}
+    .section-controls>.seg{display:flex;width:100%}
+    .section-controls>.seg button{flex:1;padding-inline:.5rem}
+    .section-controls .primary-action{width:100%;justify-content:center;margin-left:0!important;min-height:48px}
+    .section-controls .source-filter{flex:1 1 150px;min-width:0}
+    .customer-search{flex:1 1 100%!important;min-width:0!important;max-width:none!important}
+    .bill-service-row{padding:.75rem!important;gap:.65rem!important}
+    .bill-service-row .qty-count{width:1.25rem!important}
+    .payment-seg{display:flex!important;width:100%}
+    .payment-seg button{flex:1}
+    .receipt{padding:1.1rem!important}
+    .sheet{max-height:96dvh;border-radius:24px 24px 0 0}
+    .bk-label{font-size:.58rem!important;line-height:1.25;min-height:1.45rem}
+    #toastRoot{bottom:calc(6.4rem + env(safe-area-inset-bottom));padding-inline:.75rem!important}
+    .toast{width:100%;justify-content:center;text-align:center}
+    .report-top-row{gap:.75rem}
+    .report-top-row>span:first-child{min-width:0;overflow-wrap:anywhere}
+    .report-top-row>b{flex:none;white-space:nowrap}
+  }
+  @media(max-width:380px){
+    .hero-section h1{font-size:2.28rem!important}
+    .front-nav-pill{padding-left:.85rem!important}
+    .front-book-btn{padding-inline:.85rem!important}
+    .stat-value{font-size:1.16rem!important}
+    .admin-actions .seg button{font-size:.78rem}
+    #stickyBar .sticky-copy{font-size:.82rem!important}
+    .service-price-row{align-items:flex-end!important}
+  }
 
   @media(prefers-reduced-motion:reduce){
     *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
@@ -164,9 +286,9 @@ tailwind.config={theme:{extend:{
 
 <!-- ================= FRONT END ================= -->
 <div id="frontView">
-  <header class="fixed top-3.5 left-0 right-0 z-[60] px-4">
-    <div class="max-w-[1140px] mx-auto bg-ink/95 backdrop-blur rounded-full flex items-center justify-between pl-6 pr-2.5 py-2.5 shadow-pop">
-      <a href="#home" class="disp font-extrabold text-white text-[1.05rem] tracking-wide">PARAGON<span class="text-peach2">.</span></a>
+  <header class="front-header fixed top-3.5 left-0 right-0 z-[60] px-4">
+    <div class="front-nav-pill max-w-[1140px] mx-auto bg-ink/95 backdrop-blur rounded-full flex items-center justify-between pl-6 pr-2.5 py-2.5 shadow-pop">
+      <a href="#home" class="front-logo disp font-extrabold text-white text-[1.05rem] tracking-wide">PARAGON<span class="text-peach2">.</span></a>
       <nav class="hidden md:flex gap-7 text-[#e9e4df] text-sm font-medium">
         <a href="#services" class="hover:text-white transition-colors">Services</a>
         <a href="#branches" class="hover:text-white transition-colors">Branches</a>
@@ -174,17 +296,17 @@ tailwind.config={theme:{extend:{
       </nav>
       <div class="flex items-center gap-2">
         <span class="hidden sm:inline-flex pill bg-white/10 text-peach border border-white/15">DEMO · sample data</span>
-        <a href="#admin" class="md:hidden text-[#e9e4df] text-sm font-semibold px-2">Admin</a>
-        <button onclick="openBooking()" class="btn btn-coral text-sm px-5 py-2.5">Book Now</button>
+        <a href="#admin" class="front-admin-link tap-link md:hidden text-[#e9e4df] text-sm font-semibold px-2">Admin</a>
+        <button onclick="openBooking()" class="front-book-btn btn btn-coral text-sm px-5 py-2.5">Book Now</button>
       </div>
     </div>
   </header>
 
-  <section id="home" class="relative pt-[150px] pb-16 overflow-hidden bg-gradient-to-b from-white to-soft">
+  <section id="home" class="hero-section relative pt-[150px] pb-16 overflow-hidden bg-gradient-to-b from-white to-soft">
     <div class="blob drift w-[480px] h-[480px] bg-peach -top-40 -right-32"></div>
     <div class="blob drift2 w-[340px] h-[340px] bg-[#ffc9b0] -bottom-36 -left-24"></div>
     <div class="relative max-w-[1140px] mx-auto px-5">
-      <div class="rise" style="animation-delay:.05s">
+      <div class="rise hero-badges" style="animation-delay:.05s">
         <span class="inline-flex items-center gap-2 bg-ink text-white text-[.72rem] font-bold tracking-[.14em] uppercase px-4 py-2 rounded-full">
           <span class="w-[7px] h-[7px] rounded-full bg-coral pulse-dot"></span> Ladies &amp; Gents · Lahore
         </span>
@@ -197,14 +319,14 @@ tailwind.config={theme:{extend:{
         Hair, colour, skin and makeup — all under one roof on MM Alam Road and in DHA Phase V.
         Pick your service, choose a time, and your appointment is booked in under a minute.
       </p>
-      <div class="rise flex flex-wrap gap-3.5 mt-8" style="animation-delay:.4s">
+      <div class="rise hero-ctas flex flex-wrap gap-3.5 mt-8" style="animation-delay:.4s">
         <button onclick="openBooking()" class="btn btn-wa px-8 py-4 text-base">
           <span data-icon="calendar" data-icon-cls="w-5 h-5"></span> Book Appointment
           <span data-icon="arrow" data-icon-cls="w-5 h-5 arr"></span>
         </button>
         <a href="#services" class="btn btn-ink px-8 py-4 text-base">See Services</a>
       </div>
-      <div class="rise flex flex-wrap gap-2.5 mt-10" style="animation-delay:.52s">
+      <div class="rise hero-chips flex flex-wrap gap-2.5 mt-10" style="animation-delay:.52s">
         <span class="bg-white border-[1.5px] border-[#f0e6df] rounded-full px-[18px] py-2.5 text-sm font-semibold text-neutral-700 shadow-soft"><b class="text-coral">2</b> Branches</span>
         <span class="bg-white border-[1.5px] border-[#f0e6df] rounded-full px-[18px] py-2.5 text-sm font-semibold text-neutral-700 shadow-soft">Open <b class="text-coral">7 Days</b></span>
         <span class="bg-white border-[1.5px] border-[#f0e6df] rounded-full px-[18px] py-2.5 text-sm font-semibold text-neutral-700 shadow-soft"><b class="text-coral">MM Alam Road</b> &amp; DHA</span>
@@ -238,7 +360,7 @@ tailwind.config={theme:{extend:{
         <div class="disp text-[.75rem] font-bold tracking-[.22em] uppercase text-coral mb-3.5">How It Works</div>
         <h2 class="font-extrabold tracking-tight leading-[1.1] text-[clamp(1.9rem,4.6vw,2.9rem)]">Booked in <span class="text-coral">under a minute</span></h2>
       </div>
-      <div class="rv bg-soft rounded-[38px] p-8 md:p-12 grid md:grid-cols-3 gap-9">
+      <div class="rv how-card bg-soft rounded-[38px] p-8 md:p-12 grid md:grid-cols-3 gap-9">
         <div>
           <div class="w-[52px] h-[52px] rounded-2xl bg-ink text-white disp font-extrabold text-xl flex items-center justify-center -rotate-3">1</div>
           <h3 class="font-bold text-lg mt-5 mb-2">Pick service &amp; branch</h3>
@@ -258,6 +380,42 @@ tailwind.config={theme:{extend:{
     </div>
   </section>
 
+
+  <section id="book" class="pb-[84px] scroll-mt-24">
+    <div class="max-w-[1140px] mx-auto px-5">
+      <div class="rv booking-card relative overflow-hidden rounded-[38px] border-[1.5px] border-peach bg-gradient-to-br from-soft via-white to-peach/50 p-8 md:p-12 shadow-soft">
+        <div class="absolute -right-20 -top-24 w-[300px] h-[300px] rounded-full bg-peach/70 blur-3xl pointer-events-none"></div>
+        <div class="relative grid lg:grid-cols-[1.15fr_.85fr] gap-9 items-center">
+          <div>
+            <div class="disp text-[.75rem] font-bold tracking-[.22em] uppercase text-coral mb-3.5">Website Booking</div>
+            <h2 class="font-extrabold tracking-tight leading-[1.08] text-[clamp(2rem,5vw,3.2rem)]">Book your appointment <span class="text-coral">online</span></h2>
+            <p class="mt-4 text-neutral-600 text-[1.05rem] leading-relaxed max-w-[54ch]">Choose your service, branch and time right here on the website. Your appointment is saved instantly in the salon system, and the branch confirms it with you on WhatsApp.</p>
+            <div class="flex flex-wrap gap-2.5 mt-6">
+              <span class="pill bg-white border border-[#f0e6df] text-neutral-600">Service</span>
+              <span class="pill bg-white border border-[#f0e6df] text-neutral-600">Branch</span>
+              <span class="pill bg-white border border-[#f0e6df] text-neutral-600">Date &amp; time</span>
+              <span class="pill bg-[#e7f7ee] text-wadeep">WhatsApp confirmation</span>
+            </div>
+          </div>
+          <div class="bg-white/85 backdrop-blur border border-white rounded-[28px] p-5 sm:p-6 shadow-lift">
+            <button onclick="openBooking()" class="btn btn-coral w-full justify-center px-7 py-4 text-base">
+              <span data-icon="calendar" data-icon-cls="w-5 h-5"></span> Book Appointment
+              <span data-icon="arrow" data-icon-cls="w-5 h-5 arr"></span>
+            </button>
+            <div class="booking-branch-actions flex gap-3 mt-3">
+              <button onclick="openBooking(null,'gulberg')" class="btn btn-ghost flex-1 justify-center px-5 py-3.5 text-sm">Gulberg Branch</button>
+              <button onclick="openBooking(null,'dha')" class="btn btn-ghost flex-1 justify-center px-5 py-3.5 text-sm">DHA Branch</button>
+            </div>
+            <p class="text-sm text-neutral-500 leading-relaxed mt-4 flex gap-2">
+              <span data-icon="info" data-icon-cls="w-4 h-4 flex-none mt-0.5 text-coral"></span>
+              No account needed. Pick a slot in under a minute — no waiting on a phone call.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section id="branches" class="pb-[84px] scroll-mt-24">
     <div class="max-w-[1140px] mx-auto px-5">
       <div class="rv max-w-[640px] mb-11">
@@ -271,7 +429,7 @@ tailwind.config={theme:{extend:{
 
   <section class="pb-[84px]">
     <div class="max-w-[1140px] mx-auto px-5">
-      <div class="rv rounded-[38px] p-10 md:p-16 text-center text-white relative overflow-hidden bg-gradient-to-br from-coral to-[#ff7a3d]">
+      <div class="rv final-card rounded-[38px] p-10 md:p-16 text-center text-white relative overflow-hidden bg-gradient-to-br from-coral to-[#ff7a3d]">
         <h2 class="font-extrabold tracking-tight text-[clamp(1.9rem,5vw,3rem)]">Your chair is waiting</h2>
         <p class="mt-4 mb-8 mx-auto max-w-[46ch] leading-relaxed text-[#ffe9e2]">Book your slot online in under a minute — we confirm on WhatsApp.</p>
         <button onclick="openBooking()" class="btn bg-white text-wadeep px-8 py-4 text-base shadow-[0_16px_34px_rgba(0,0,0,.18)]">
@@ -286,14 +444,14 @@ tailwind.config={theme:{extend:{
     <div class="max-w-[1140px] mx-auto px-5">
       <div class="flex flex-wrap gap-4 justify-between items-center border-t-[1.5px] border-[#f0e6df] pt-7">
         <div class="disp font-extrabold text-ink">PARAGON SALON <span class="text-coral">&amp; STUDIO</span> · LAHORE</div>
-        <div>Gulberg 042-32294007 · DHA 042-34550585</div>
-        <div>Demo made by Paraweb — <a href="https://paraweb.us" target="_blank" rel="noopener" class="font-semibold text-ink hover:text-coral transition-colors">paraweb.us</a></div>
+        <div><a class="tap-link" href="tel:+924232294007">Gulberg 042-32294007</a> · <a class="tap-link" href="tel:+924234550585">DHA 042-34550585</a></div>
+        <div>Demo made by Paraweb — <a href="https://paraweb.us" target="_blank" rel="noopener" class="tap-link font-semibold text-ink hover:text-coral transition-colors">paraweb.us</a></div>
       </div>
     </div>
   </footer>
 
   <div id="stickyBar" class="fixed left-3.5 right-3.5 bottom-3.5 z-[70] bg-ink rounded-full pl-6 pr-2 py-2 flex items-center justify-between shadow-pop md:hidden transition-transform duration-500 translate-y-[150%]">
-    <div class="text-white font-semibold text-sm leading-tight">Paragon Salon<small class="block text-[#bdb5ac] font-normal text-xs">Book your appointment</small></div>
+    <div class="sticky-copy text-white font-semibold text-sm leading-tight min-w-0">Paragon Salon<small class="block text-[#bdb5ac] font-normal text-xs">Book your appointment</small></div>
     <button onclick="openBooking()" class="btn btn-wa px-6 py-3 text-sm">Book Now</button>
   </div>
 </div>
@@ -319,7 +477,7 @@ tailwind.config={theme:{extend:{
           <span data-icon="arrow" data-icon-cls="w-5 h-5 arr"></span>
         </button>
       </form>
-      <a href="#home" class="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-neutral-500 hover:text-coral transition-colors">
+      <a href="#home" class="tap-link mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-neutral-500 hover:text-coral transition-colors">
         <span data-icon="eye" data-icon-cls="w-4 h-4"></span> Back to website
       </a>
     </div>
@@ -330,7 +488,8 @@ tailwind.config={theme:{extend:{
     <div id="drawerOverlay" class="fixed inset-0 bg-ink/45 backdrop-blur-sm z-[65] hidden lg:hidden" onclick="toggleDrawer(false)"></div>
     <aside id="sidebar" class="fixed z-[70] inset-y-0 left-0 w-[264px] bg-white border-r border-[#f0e6df] flex flex-col
       -translate-x-full lg:translate-x-0 transition-transform duration-300 ease-out">
-      <div class="px-6 pt-7 pb-5">
+      <div class="sidebar-head relative px-6 pt-7 pb-5">
+        <button class="icon-btn lg:hidden absolute right-4 top-5 bg-soft text-neutral-500" onclick="toggleDrawer(false)" aria-label="Close menu"><span data-icon="x" data-icon-cls="w-5 h-5"></span></button>
         <div class="disp font-extrabold text-lg tracking-wide">PARAGON<span class="text-coral">.</span></div>
         <div class="text-xs font-semibold text-neutral-400 tracking-[.14em] uppercase mt-0.5">Salon Management</div>
         <span class="pill bg-peach/70 text-coraldeep mt-3">DEMO · sample data</span>
@@ -339,23 +498,23 @@ tailwind.config={theme:{extend:{
         <div id="sideIndicator"></div>
         <div id="sideLinks" class="relative"></div>
       </nav>
-      <div class="p-3.5 border-t border-[#f0e6df] space-y-1">
+      <div class="sidebar-foot p-3.5 border-t border-[#f0e6df] space-y-1">
         <a href="#home" class="side-link"><span data-icon="eye" data-icon-cls="w-5 h-5"></span>View Website</a>
         <button onclick="logout()" class="side-link"><span data-icon="logout" data-icon-cls="w-5 h-5"></span>Lock Panel</button>
       </div>
     </aside>
 
     <div class="lg:pl-[264px] min-h-dvh flex flex-col">
-      <div class="sticky top-0 z-[55] bg-[#faf6f2]/90 backdrop-blur border-b border-[#f0e6df]">
-        <div class="flex items-center gap-3 px-4 sm:px-7 py-3.5">
+      <div class="admin-topbar sticky top-0 z-[55] bg-[#faf6f2]/90 backdrop-blur border-b border-[#f0e6df]">
+        <div class="admin-topbar-inner flex items-center gap-3 px-4 sm:px-7 py-3.5">
           <button class="icon-btn lg:hidden bg-white border border-[#f0e6df]" onclick="toggleDrawer(true)" aria-label="Open menu">
             <span data-icon="menu" data-icon-cls="w-5 h-5"></span>
           </button>
-          <div class="min-w-0">
+          <div class="admin-title-wrap min-w-0">
             <h2 id="adminTitle" class="font-extrabold text-lg sm:text-xl tracking-tight leading-none truncate">Dashboard</h2>
             <p id="adminSubtitle" class="text-xs text-neutral-400 mt-1 truncate">Paragon Salon &amp; Studio</p>
           </div>
-          <div class="ml-auto flex items-center gap-2.5">
+          <div class="admin-actions ml-auto flex items-center gap-2.5">
             <div class="seg" id="branchSeg">
               <button data-bf="all" onclick="setBranchFilter('all')">All</button>
               <button data-bf="gulberg" onclick="setBranchFilter('gulberg')">Gulberg</button>
@@ -368,7 +527,7 @@ tailwind.config={theme:{extend:{
         </div>
       </div>
       <main id="adminContent" class="flex-1 px-4 sm:px-7 py-6 max-w-[1180px] w-full mx-auto"></main>
-      <footer class="px-7 pb-8 text-xs text-neutral-400 max-w-[1180px] w-full mx-auto">
+      <footer class="admin-footer px-7 pb-8 text-xs text-neutral-400 max-w-[1180px] w-full mx-auto">
         Paragon Salon management demo · Sample data stored in this browser only · Demo by Paraweb
       </footer>
     </div>
@@ -410,7 +569,8 @@ const ICONS={
   sparkle:'<path d="M12 3.5 13.8 9 19.5 12 13.8 15 12 20.5 10.2 15 4.5 12 10.2 9z"/>',
   banknote:'<rect x="2.5" y="6" width="19" height="12" rx="2.5"/><circle cx="12" cy="12" r="3"/><path d="M6 9.5h.01M18 14.5h.01"/>',
   star:'<path d="m12 3.8 2.5 5.2 5.7.8-4.1 4 1 5.6-5.1-2.7-5.1 2.7 1-5.6-4.1-4 5.7-.8z"/>',
-  trash:'<path d="M4 7h16M9.5 7V5a1.5 1.5 0 0 1 1.5-1.5h2A1.5 1.5 0 0 1 14.5 5v2M6.5 7l1 13h9l1-13"/>'
+  trash:'<path d="M4 7h16M9.5 7V5a1.5 1.5 0 0 1 1.5-1.5h2A1.5 1.5 0 0 1 14.5 5v2M6.5 7l1 13h9l1-13"/>',
+  globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9S14.5 18.4 12 21c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3z"/>'
 };
 function icon(name,cls){
   return '<svg class="'+(cls||'w-5 h-5')+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(ICONS[name]||'')+'</svg>';
@@ -457,16 +617,16 @@ function seedDB(){
   ];
   const svc=id=>services.find(s=>s.id===id);
   const appointments=[
-    {id:uid(),customer:'Fatima Noor',phone:'0321 4455667',serviceId:'s4',staffId:'st3',branch:'gulberg',date:dstr(0),time:'12:00',status:'done'},
-    {id:uid(),customer:'Ali Hamza',phone:'0333 7788990',serviceId:'s1',staffId:'st2',branch:'gulberg',date:dstr(0),time:'13:00',status:'done'},
-    {id:uid(),customer:'Hira Shahid',phone:'0300 1234567',serviceId:'s2',staffId:'st1',branch:'gulberg',date:dstr(0),time:'15:00',status:'booked'},
-    {id:uid(),customer:'Areeba Malik',phone:'0345 6677889',serviceId:'s5',staffId:'st5',branch:'dha',date:dstr(0),time:'16:00',status:'booked'},
-    {id:uid(),customer:'Omar Farooq',phone:'0322 9988776',serviceId:'s1',staffId:'st6',branch:'dha',date:dstr(0),time:'17:00',status:'booked'},
-    {id:uid(),customer:'Maryam Aslam',phone:'0301 5566778',serviceId:'s3',staffId:'st1',branch:'gulberg',date:dstr(0),time:'18:00',status:'booked'},
-    {id:uid(),customer:'Daniyal Sheikh',phone:'0311 2233445',serviceId:'s1',staffId:'st4',branch:'dha',date:dstr(1),time:'12:00',status:'booked'},
-    {id:uid(),customer:'Ahmed Nawaz',phone:'0334 8899001',serviceId:'s1',staffId:'st2',branch:'gulberg',date:dstr(1),time:'14:00',status:'booked'},
-    {id:uid(),customer:'Fatima Noor',phone:'0321 4455667',serviceId:'s6',staffId:'st3',branch:'gulberg',date:dstr(2),time:'11:00',status:'booked'},
-    {id:uid(),customer:'Hira Shahid',phone:'0300 1234567',serviceId:'s4',staffId:'st5',branch:'dha',date:dstr(3),time:'15:00',status:'booked'}
+    {id:uid(),customer:'Fatima Noor',phone:'0321 4455667',serviceId:'s4',staffId:'st3',branch:'gulberg',date:dstr(0),time:'12:00',status:'done',source:'website'},
+    {id:uid(),customer:'Ali Hamza',phone:'0333 7788990',serviceId:'s1',staffId:'st2',branch:'gulberg',date:dstr(0),time:'13:00',status:'done',source:'phone'},
+    {id:uid(),customer:'Hira Shahid',phone:'0300 1234567',serviceId:'s2',staffId:'st1',branch:'gulberg',date:dstr(0),time:'15:00',status:'booked',source:'website'},
+    {id:uid(),customer:'Areeba Malik',phone:'0345 6677889',serviceId:'s5',staffId:'st5',branch:'dha',date:dstr(0),time:'16:00',status:'booked',source:'walkin'},
+    {id:uid(),customer:'Omar Farooq',phone:'0322 9988776',serviceId:'s1',staffId:'st6',branch:'dha',date:dstr(0),time:'17:00',status:'booked',source:'phone'},
+    {id:uid(),customer:'Maryam Aslam',phone:'0301 5566778',serviceId:'s3',staffId:'st1',branch:'gulberg',date:dstr(0),time:'18:00',status:'booked',source:'website'},
+    {id:uid(),customer:'Daniyal Sheikh',phone:'0311 2233445',serviceId:'s1',staffId:'st4',branch:'dha',date:dstr(1),time:'12:00',status:'booked',source:'walkin'},
+    {id:uid(),customer:'Ahmed Nawaz',phone:'0334 8899001',serviceId:'s1',staffId:'st2',branch:'gulberg',date:dstr(1),time:'14:00',status:'booked',source:'phone'},
+    {id:uid(),customer:'Fatima Noor',phone:'0321 4455667',serviceId:'s6',staffId:'st3',branch:'gulberg',date:dstr(2),time:'11:00',status:'booked',source:'website'},
+    {id:uid(),customer:'Hira Shahid',phone:'0300 1234567',serviceId:'s4',staffId:'st5',branch:'dha',date:dstr(3),time:'15:00',status:'booked',source:'walkin'}
   ];
   const bills=[];
   const plan=[[-6,3],[-5,4],[-4,3],[-3,5],[-2,4],[-1,6],[0,3]];
@@ -494,7 +654,7 @@ function seedDB(){
 }
 let DB;
 function loadDB(){
-  try{const raw=localStorage.getItem(LS_KEY);if(raw){DB=JSON.parse(raw);return;}}catch(e){}
+  try{const raw=localStorage.getItem(LS_KEY);if(raw){DB=JSON.parse(raw);DB.appointments=(DB.appointments||[]).map(a=>Object.assign({},a,{source:a.source||(a.staffId?'walkin':'website')}));return;}}catch(e){}
   DB=seedDB();saveDB();
 }
 function saveDB(){try{localStorage.setItem(LS_KEY,JSON.stringify(DB));}catch(e){}}
@@ -539,7 +699,7 @@ function openModal(html){
 }
 function closeModal(){$('modalRoot').innerHTML='';document.body.style.overflow='';}
 function modalHead(title,sub){
-  return '<div class="flex items-start justify-between gap-4 mb-6"><div>'+
+  return '<div class="modal-head flex items-start justify-between gap-4 mb-6"><div class="min-w-0">'+
     '<h3 class="font-extrabold text-[1.45rem] tracking-tight leading-tight">'+esc(title)+'</h3>'+
     (sub?'<p class="text-sm text-neutral-500 mt-1">'+esc(sub)+'</p>':'')+
     '</div><button class="icon-btn bg-soft text-neutral-500 hover:text-ink flex-none" onclick="closeModal()" aria-label="Close">'+icon('x','w-5 h-5')+'</button></div>';
@@ -559,22 +719,22 @@ function renderFront(){
       '</div>'+
       '<h3 class="font-bold text-[1.22rem] mt-4 mb-2">'+esc(s.name)+'</h3>'+
       '<p class="text-neutral-500 text-[.96rem] leading-relaxed">'+esc(s.desc||'')+'</p>'+
-      '<div class="flex items-center justify-between mt-6">'+
+      '<div class="service-price-row flex items-center justify-between mt-6">'+
         '<div><div class="disp font-extrabold text-xl">'+rs(s.price)+'</div><div class="text-[.68rem] font-bold tracking-wider uppercase text-neutral-400">sample price</div></div>'+
         '<button onclick="openBooking(\''+s.id+'\')" class="btn btn-coral px-5 py-2.5 text-sm">Book '+icon('arrow','w-4 h-4 arr')+'</button>'+
       '</div>'+
     '</div>').join('');
   $('frontBranches').innerHTML=Object.values(BRANCHES).map((b,i)=>
-    '<div class="rv bg-ink text-white rounded-[32px] p-9 relative overflow-hidden transition-transform duration-300 hover:-translate-y-1.5">'+
+    '<div class="rv branch-card bg-ink text-white rounded-[32px] p-9 relative overflow-hidden transition-transform duration-300 hover:-translate-y-1.5">'+
       '<div class="absolute w-[280px] h-[280px] rounded-full -top-28 -right-24 pointer-events-none" style="background:radial-gradient(circle,rgba(255,75,36,.5),transparent 65%)"></div>'+
       '<div class="text-[.72rem] font-bold tracking-[.2em] uppercase text-peach2">Branch 0'+(i+1)+' — '+esc(b.label)+'</div>'+
       '<h3 class="font-extrabold text-[1.7rem] mt-3 mb-1.5">'+esc(b.area)+'</h3>'+
       '<p class="text-[#cfc9c3] leading-relaxed max-w-[34ch] flex gap-2"><span class="mt-0.5 flex-none text-peach2">'+icon('pin','w-4.5 h-4.5 w-[18px] h-[18px]')+'</span>'+esc(b.address)+'</p>'+
       '<div class="grid gap-2 my-6 text-[.97rem] relative">'+
-        '<div><span class="text-[#a49c94] text-xs uppercase tracking-wider mr-2">Phone</span><b>'+esc(b.phone)+'</b></div>'+
-        '<div><span class="text-[#a49c94] text-xs uppercase tracking-wider mr-2">WhatsApp</span><b>'+esc(b.waLabel)+'</b></div>'+
+        '<div><span class="text-[#a49c94] text-xs uppercase tracking-wider mr-2">Phone</span><a class="contact-link font-bold" href="tel:'+b.tel+'">'+esc(b.phone)+'</a></div>'+
+        '<div><span class="text-[#a49c94] text-xs uppercase tracking-wider mr-2">WhatsApp</span><a class="contact-link font-bold" target="_blank" rel="noopener" href="https://wa.me/'+(b.key==='dha'?DB.settings.waDha:DB.settings.waGulberg)+'">'+esc(b.waLabel)+'</a></div>'+
       '</div>'+
-      '<div class="flex flex-wrap gap-3 relative">'+
+      '<div class="branch-actions flex flex-wrap gap-3 relative">'+
         '<button onclick="openBooking(null,\''+b.key+'\')" class="btn btn-wa px-6 py-3 text-sm">'+icon('calendar','w-4 h-4')+'Book — '+esc(b.label)+'</button>'+
         '<a href="tel:'+b.tel+'" class="btn bg-white text-ink px-6 py-3 text-sm hover:bg-peach">'+icon('phone','w-4 h-4')+'Call Branch</a>'+
       '</div>'+
@@ -605,7 +765,7 @@ function bkDots(){
   return '<div class="flex items-center gap-1.5 mb-6">'+labels.map((l,i)=>{
     const n=i+1,on=BK.step>=n;
     return '<div class="flex-1"><div class="h-1.5 rounded-full transition-all duration-500 '+(on?'bg-coral':'bg-[#f0e6df]')+'"></div>'+
-      '<div class="text-[.65rem] font-bold tracking-wide uppercase mt-1.5 '+(BK.step===n?'text-coral':'text-neutral-400')+'">'+l+'</div></div>';
+      '<div class="bk-label text-[.65rem] font-bold tracking-wide uppercase mt-1.5 '+(BK.step===n?'text-coral':'text-neutral-400')+'">'+l+'</div></div>';
   }).join('')+'</div>';
 }
 function renderBooking(){
@@ -626,8 +786,8 @@ function renderBooking(){
       const ds=dstr(o),d=new Date(ds+'T00:00:00');
       return {ds,dow:o===0?'Today':d.toLocaleDateString('en-GB',{weekday:'short'}),num:d.getDate(),mon:d.toLocaleDateString('en-GB',{month:'short'})};
     });
-    body='<div class="lbl">Choose a day</div><div class="flex gap-2 overflow-x-auto pb-2 -mx-1 px-1">'+days.map(d=>
-      '<button class="opt !w-auto flex-none text-center !px-4 '+(BK.date===d.ds?'sel':'')+'" onclick="bkPick(\'date\',\''+d.ds+'\')">'+
+    body='<div class="lbl">Choose a day</div><div class="date-scroll flex gap-2 overflow-x-auto pb-2 -mx-1 px-1">'+days.map(d=>
+      '<button class="opt date-chip !w-auto flex-none text-center !px-4 '+(BK.date===d.ds?'sel':'')+'" onclick="bkPick(\'date\',\''+d.ds+'\')">'+
         '<span class="block text-[.68rem] font-bold uppercase tracking-wide text-neutral-400">'+d.dow+'</span>'+
         '<span class="disp font-extrabold text-lg block leading-tight">'+d.num+'</span>'+
         '<span class="block text-[.68rem] font-bold uppercase tracking-wide text-neutral-400">'+d.mon+'</span></button>').join('')+'</div>';
@@ -636,7 +796,7 @@ function renderBooking(){
       body+='<div class="lbl mt-5">Available times — '+esc(branchLabel(BK.branch))+'</div>'+
         '<div class="grid grid-cols-3 sm:grid-cols-4 gap-2 stagger">'+SLOTS.map(t=>{
           const isTaken=taken.includes(t);
-          return '<button class="opt !px-2 text-center font-bold text-sm '+(BK.time===t?'sel':'')+'" '+(isTaken?'disabled':'')+
+          return '<button class="opt time-slot !px-2 text-center font-bold text-sm '+(BK.time===t?'sel':'')+'" '+(isTaken?'disabled':'')+
             ' onclick="bkPick(\'time\',\''+t+'\')">'+fmtTime(t)+(isTaken?'<span class="block text-[.62rem] font-bold uppercase tracking-wide text-neutral-400">Booked</span>':'')+'</button>';
         }).join('')+'</div>';
     }
@@ -656,7 +816,7 @@ function renderBooking(){
   openModal(
     modalHead('Book Appointment','Paragon Salon & Studio')+bkDots()+
     '<div class="view-enter" key="'+BK.step+'">'+body+'</div>'+
-    '<div class="flex gap-3 mt-7">'+
+    '<div class="modal-actions flex gap-3 mt-7">'+
       (BK.step>1?'<button class="btn btn-ghost px-6 py-3.5" onclick="bkBack()">Back</button>':'')+
       (BK.step<4
         ?'<button class="btn btn-coral flex-1 justify-center px-6 py-3.5 '+(canNext?'':'opacity-40 pointer-events-none')+'" onclick="bkNext()">Continue '+icon('arrow','w-4.5 h-4.5 w-[18px] h-[18px] arr')+'</button>'
@@ -671,7 +831,7 @@ function bkConfirm(){
   BK.phone=($('bkPhone')||{}).value?$('bkPhone').value.trim():'';
   if(!BK.name||BK.phone.replace(/\D/g,'').length<10){toast('Please add your name and a valid mobile number','info');return;}
   const appt={id:uid(),customer:BK.name,phone:BK.phone,serviceId:BK.serviceId,staffId:null,
-    branch:BK.branch,date:BK.date,time:BK.time,status:'booked'};
+    branch:BK.branch,date:BK.date,time:BK.time,status:'booked',source:'website'};
   DB.appointments.push(appt);
   if(!DB.customers.some(c=>c.phone.replace(/\D/g,'')===BK.phone.replace(/\D/g,'')))
     DB.customers.push({id:uid(),name:BK.name,phone:BK.phone});
@@ -684,12 +844,12 @@ function bkConfirm(){
   openModal(
     '<div class="text-center py-2 view-enter">'+
       '<div class="w-[72px] h-[72px] mx-auto rounded-full bg-[#e7f7ee] text-wa flex items-center justify-center">'+icon('check','w-9 h-9')+'</div>'+
-      '<h3 class="font-extrabold text-2xl tracking-tight mt-5">Booking saved</h3>'+
+      '<h3 class="font-extrabold text-2xl tracking-tight mt-5">Appointment saved</h3>'+
       '<p class="text-neutral-500 mt-2 leading-relaxed max-w-[38ch] mx-auto">'+esc(s?s.name:'')+' at '+esc(branchLabel(BK.branch))+' branch, '+
-        fmtDate(BK.date)+' at '+fmtTime(BK.time)+'. It is already in the salon system.</p>'+
+        fmtDate(BK.date)+' at '+fmtTime(BK.time)+'. Your appointment is saved in the salon system, and the branch will confirm it with you on WhatsApp.</p>'+
       '<a href="'+waLink+'" target="_blank" rel="noopener" class="btn btn-wa px-7 py-4 mt-6 justify-center w-full sm:w-auto">'+
         icon('chat','w-5 h-5')+'Confirm on WhatsApp</a>'+
-      '<div class="mt-4"><button class="text-sm font-semibold text-neutral-500 hover:text-coral transition-colors" onclick="closeModal()">Done</button></div>'+
+      '<div class="mt-2"><button class="tap-link px-4 text-sm font-semibold text-neutral-500 hover:text-coral transition-colors" onclick="closeModal()">Done</button></div>'+
     '</div>');
   toast('Appointment booked — see it in Admin');
 }
@@ -708,6 +868,7 @@ const SECTIONS=[
 let adminSection='dashboard';
 let branchFilter='all';
 let apptFilter='today';
+let sourceFilter='all';
 let custQuery='';
 let billDraft=null;
 
@@ -718,10 +879,14 @@ const statusPill=st=>st==='done'
   ?'<span class="pill bg-[#fdeceb] text-[#c0392b]">No-show</span>'
   :'<span class="pill bg-peach/70 text-coraldeep">'+icon('clock','w-3 h-3')+'Booked</span>';
 const branchPill=k=>'<span class="pill '+(k==='dha'?'bg-ink text-white':'bg-soft text-neutral-600 border border-[#f0e6df]')+'">'+esc(branchLabel(k))+'</span>';
+const SOURCE_META={website:{label:'Website',icon:'globe',cls:'source-website'},walkin:{label:'Walk-in',icon:'user',cls:'source-walkin'},phone:{label:'Phone',icon:'phone',cls:'source-phone'}};
+const sourceOf=a=>(a&&a.source)||'walkin';
+const sourcePill=a=>{const m=SOURCE_META[sourceOf(a)]||SOURCE_META.walkin;return '<span class="pill '+m.cls+'">'+icon(m.icon,'w-3 h-3')+m.label+'</span>';};
 
 function toggleDrawer(open){
   $('sidebar').classList.toggle('-translate-x-full',!open);
   $('drawerOverlay').classList.toggle('hidden',!open);
+  document.body.style.overflow=(open&&window.innerWidth<1024)?'hidden':'';
 }
 function tryPin(e){
   e.preventDefault();
@@ -756,12 +921,13 @@ function moveIndicator(){
   ind.style.height=active.offsetHeight+'px';
   ind.style.transform='translateY('+active.offsetTop+'px)';
 }
-window.addEventListener('resize',moveIndicator);
+window.addEventListener('resize',()=>{moveIndicator();if(window.innerWidth>=1024){$('drawerOverlay').classList.add('hidden');document.body.style.overflow='';}});
 function goSection(key){
   adminSection=key;toggleDrawer(false);
   if(location.hash!=='#admin/'+key)history.replaceState(null,'','#admin/'+key);
   buildSidebar();renderAdmin();
 }
+function openWebsiteBookings(){apptFilter='all';sourceFilter='website';goSection('appointments');}
 function setBranchFilter(bf){
   branchFilter=bf;
   document.querySelectorAll('#branchSeg button').forEach(b=>b.classList.toggle('on',b.dataset.bf===bf));
@@ -784,7 +950,7 @@ function afterAdminRender(){
   moveIndicator();
 }
 function cardWrap(inner,extra){
-  return '<div class="bg-white border border-[#f0e6df] rounded-[24px] p-5 sm:p-6 '+(extra||'')+'">'+inner+'</div>';
+  return '<div class="admin-card bg-white border border-[#f0e6df] rounded-[24px] p-5 sm:p-6 '+(extra||'')+'">'+inner+'</div>';
 }
 function emptyState(ic,title,sub){
   return '<div class="text-center py-12 px-6"><div class="w-14 h-14 mx-auto rounded-2xl bg-soft text-coral flex items-center justify-center">'+icon(ic,'w-7 h-7')+'</div>'+
@@ -798,6 +964,7 @@ function renderDashboard(){
   const todaySales=salesOn(today);
   const todayAppts=DB.appointments.filter(a=>a.date===today&&inBranch(a)).sort((a,b)=>a.time.localeCompare(b.time));
   const weekBills=DB.bills.filter(b=>b.date>=dstr(-6)&&inBranch(b));
+  const websiteUpcoming=DB.appointments.filter(a=>sourceOf(a)==='website'&&a.status==='booked'&&a.date>=today&&inBranch(a));
   const avgBill=weekBills.length?weekBills.reduce((a,b)=>a+b.total,0)/weekBills.length:0;
   const days=[-6,-5,-4,-3,-2,-1,0].map(o=>({ds:dstr(o),val:salesOn(dstr(o)),
     lbl:o===0?'Today':new Date(dstr(o)+'T00:00:00').toLocaleDateString('en-GB',{weekday:'short'})}));
@@ -811,9 +978,16 @@ function renderDashboard(){
   return '<div class="grid grid-cols-2 xl:grid-cols-4 gap-3.5 sm:gap-4 stagger">'+stats.map(s=>
       '<div class="stat-card bg-white border border-[#f0e6df] rounded-[24px] p-5">'+
         '<div class="w-11 h-11 rounded-2xl '+s.tone+' flex items-center justify-center mb-4">'+icon(s.icon,'w-[22px] h-[22px]')+'</div>'+
-        '<div class="disp font-extrabold text-[1.45rem] sm:text-[1.7rem] leading-none" data-count="'+s.val+'" data-prefix="'+s.prefix+'">0</div>'+
+        '<div class="stat-value disp font-extrabold text-[1.45rem] sm:text-[1.7rem] leading-none" data-count="'+s.val+'" data-prefix="'+s.prefix+'">0</div>'+
         '<div class="text-xs font-bold tracking-wide uppercase text-neutral-400 mt-2">'+esc(s.label)+'</div>'+
       '</div>').join('')+'</div>'+
+    '<button onclick="openWebsiteBookings()" class="w-full text-left mt-4 rounded-[24px] bg-ink text-white p-5 sm:p-6 flex items-center gap-4 shadow-pop transition-transform duration-300 hover:-translate-y-0.5 active:scale-[.99]">'+
+      '<span class="w-12 h-12 rounded-2xl bg-coral text-white flex items-center justify-center flex-none">'+icon('globe','w-6 h-6')+'</span>'+
+      '<span class="flex-1 min-w-0"><span class="disp font-extrabold text-lg leading-tight block">New website bookings</span>'+
+      '<span class="text-sm text-[#cfc9c3] block mt-0.5">Upcoming online appointments waiting to be completed</span></span>'+
+      '<span class="disp font-extrabold text-3xl flex-none">'+websiteUpcoming.length+'</span>'+
+      '<span class="hidden sm:inline-flex pill bg-white/10 text-peach border border-white/15 flex-none">View</span>'+
+    '</button>'+
     '<div class="grid lg:grid-cols-5 gap-4 mt-4">'+
       cardWrap('<div class="flex items-center justify-between mb-5"><h3 class="font-extrabold text-lg tracking-tight">Sales — last 7 days</h3>'+
         '<span class="pill bg-soft text-coraldeep">'+rs(days.reduce((a,d)=>a+d.val,0))+' total</span></div>'+
@@ -822,13 +996,13 @@ function renderDashboard(){
           '<div class="bar" data-bar="'+Math.max(3,Math.round(d.val/max*100))+'" title="'+esc(fmtDate(d.ds))+': '+rs(d.val)+'"></div>'+
           '<div class="bar-lbl">'+esc(d.lbl)+'</div></div>').join('')+'</div>','lg:col-span-3')+
       cardWrap('<div class="flex items-center justify-between mb-4"><h3 class="font-extrabold text-lg tracking-tight">Today\'s appointments</h3>'+
-        '<button class="btn btn-ghost px-4 py-2 text-xs" onclick="goSection(\'appointments\')">View all '+icon('arrow','w-3.5 h-3.5 arr')+'</button></div>'+
+        '<button class="btn btn-ghost px-4 py-2 text-xs flex-none" onclick="goSection(\'appointments\')">View all '+icon('arrow','w-3.5 h-3.5 arr')+'</button></div>'+
         (todayAppts.length?'<div class="grid gap-1">'+todayAppts.map(a=>{
           const s=svcById(a.serviceId);
-          return '<div class="row-hover flex items-center gap-3.5 rounded-2xl px-3 py-2.5">'+
-            '<div class="disp font-extrabold text-sm w-[74px] flex-none">'+fmtTime(a.time)+'</div>'+
+          return '<div class="today-row row-hover flex items-center gap-3.5 rounded-2xl px-3 py-2.5">'+
+            '<div class="today-time disp font-extrabold text-sm w-[74px] flex-none">'+fmtTime(a.time)+'</div>'+
             '<div class="min-w-0 flex-1"><div class="font-bold text-sm truncate">'+esc(a.customer)+'</div>'+
-            '<div class="text-xs text-neutral-400 truncate">'+esc(s?s.name:'Service')+' · '+esc(branchLabel(a.branch))+'</div></div>'+
+            '<div class="text-xs text-neutral-400 truncate">'+esc(s?s.name:'Service')+' · '+esc(branchLabel(a.branch))+' · '+esc((SOURCE_META[sourceOf(a)]||SOURCE_META.walkin).label)+'</div></div>'+
             statusPill(a.status)+'</div>';
         }).join('')+'</div>'
         :emptyState('calendar','No appointments today','New online bookings will appear here instantly.')),
@@ -839,20 +1013,36 @@ function renderDashboard(){
 /* ---------- Appointments ---------- */
 function renderAppointments(){
   let list=DB.appointments.filter(inBranch);
+  if(sourceFilter!=='all')list=list.filter(a=>sourceOf(a)===sourceFilter);
   if(apptFilter==='today')list=list.filter(a=>a.date===dstr(0));
   if(apptFilter==='tomorrow')list=list.filter(a=>a.date===dstr(1));
   list=list.slice().sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time));
   const segBtn=(k,l)=>'<button class="'+(apptFilter===k?'on':'')+'" onclick="apptFilter=\''+k+'\';renderAdmin()">'+l+'</button>';
-  return '<div class="flex flex-wrap items-center gap-3 mb-5">'+
-      '<div class="seg">'+segBtn('today','Today')+segBtn('tomorrow','Tomorrow')+segBtn('all','All')+'</div>'+
-      '<span class="pill bg-white border border-[#f0e6df] text-neutral-500">'+list.length+' bookings</span>'+
-      '<button class="btn btn-coral px-5 py-2.5 text-sm ml-auto" onclick="openAddAppointment()">'+icon('plus','w-4 h-4')+'Add Appointment</button>'+
-    '</div>'+
-    cardWrap(list.length?
-      '<div class="overflow-x-auto -mx-5 sm:-mx-6 px-5 sm:px-6"><table class="w-full text-sm min-w-[680px]">'+
+  const actions=a=>a.status==='booked'
+    ?'<button class="btn bg-[#e7f7ee] text-wadeep px-3.5 py-2 text-xs" onclick="setApptStatus(\''+a.id+'\',\'done\')">'+icon('check','w-3.5 h-3.5')+'Done</button>'+
+     '<button class="btn bg-[#fdeceb] text-[#c0392b] px-3.5 py-2 text-xs" onclick="setApptStatus(\''+a.id+'\',\'noshow\')">No-show</button>'
+    :'<button class="btn btn-ghost px-3.5 py-2 text-xs" onclick="setApptStatus(\''+a.id+'\',\'booked\')">Reopen</button>';
+  const mobileCards=list.length?'<div class="grid gap-3 md:hidden stagger">'+list.map(a=>{
+      const s=svcById(a.serviceId),st=staffById(a.staffId);
+      return '<article class="border-[1.5px] border-[#f0e6df] rounded-[20px] p-4 bg-white">'+
+        '<div class="flex items-start justify-between gap-3"><div class="min-w-0">'+
+          '<div class="font-extrabold truncate">'+esc(a.customer)+'</div>'+
+          '<a class="tap-link text-sm font-semibold text-neutral-500" href="tel:'+esc(a.phone.replace(/\s/g,''))+'">'+esc(a.phone)+'</a></div>'+
+          statusPill(a.status)+'</div>'+
+        '<div class="grid gap-1.5 text-sm mt-1">'+
+          '<div class="flex justify-between gap-3"><span class="text-neutral-400 font-semibold">Service</span><b class="text-right">'+esc(s?s.name:'—')+'</b></div>'+
+          '<div class="flex justify-between gap-3"><span class="text-neutral-400 font-semibold">When</span><b class="text-right">'+fmtDate(a.date)+' · '+fmtTime(a.time)+'</b></div>'+
+          '<div class="flex justify-between gap-3"><span class="text-neutral-400 font-semibold">Staff</span><b class="text-right">'+esc(st?st.name:'Any staff')+'</b></div>'+
+        '</div>'+
+        '<div class="flex flex-wrap gap-2 mt-3.5">'+branchPill(a.branch)+sourcePill(a)+'</div>'+
+        '<div class="grid '+(a.status==='booked'?'grid-cols-2':'grid-cols-1')+' gap-2 mt-4 [&_.btn]:justify-center">'+actions(a)+'</div>'+
+      '</article>';
+    }).join('')+'</div>':'';
+  const desktopTable=list.length?
+      '<div class="table-scroll hidden md:block -mx-5 sm:-mx-6 px-5 sm:px-6"><table class="w-full text-sm min-w-[780px]">'+
       '<thead><tr class="text-left text-[.7rem] uppercase tracking-wider text-neutral-400 border-b border-[#f0e6df]">'+
       '<th class="py-3 pr-3 font-bold">Customer</th><th class="py-3 pr-3 font-bold">Service</th><th class="py-3 pr-3 font-bold">When</th>'+
-      '<th class="py-3 pr-3 font-bold">Branch</th><th class="py-3 pr-3 font-bold">Status</th><th class="py-3 font-bold text-right">Actions</th></tr></thead>'+
+      '<th class="py-3 pr-3 font-bold">Branch</th><th class="py-3 pr-3 font-bold">Source</th><th class="py-3 pr-3 font-bold">Status</th><th class="py-3 font-bold text-right">Actions</th></tr></thead>'+
       '<tbody class="stagger">'+list.map(a=>{
         const s=svcById(a.serviceId),st=staffById(a.staffId);
         return '<tr class="row-hover border-b border-[#faf1ea] last:border-0">'+
@@ -860,14 +1050,22 @@ function renderAppointments(){
           '<td class="py-3.5 pr-3"><div class="font-semibold">'+esc(s?s.name:'—')+'</div><div class="text-xs text-neutral-400">'+esc(st?st.name:'Any staff')+'</div></td>'+
           '<td class="py-3.5 pr-3 whitespace-nowrap"><div class="font-semibold">'+fmtDate(a.date)+'</div><div class="text-xs text-neutral-400">'+fmtTime(a.time)+'</div></td>'+
           '<td class="py-3.5 pr-3">'+branchPill(a.branch)+'</td>'+
+          '<td class="py-3.5 pr-3">'+sourcePill(a)+'</td>'+
           '<td class="py-3.5 pr-3">'+statusPill(a.status)+'</td>'+
-          '<td class="py-3.5 text-right whitespace-nowrap">'+
-            (a.status==='booked'
-              ?'<button class="btn bg-[#e7f7ee] text-wadeep px-3.5 py-2 text-xs mr-1.5" onclick="setApptStatus(\''+a.id+'\',\'done\')">'+icon('check','w-3.5 h-3.5')+'Done</button>'+
-               '<button class="btn bg-[#fdeceb] text-[#c0392b] px-3.5 py-2 text-xs" onclick="setApptStatus(\''+a.id+'\',\'noshow\')">No-show</button>'
-              :'<button class="btn btn-ghost px-3.5 py-2 text-xs" onclick="setApptStatus(\''+a.id+'\',\'booked\')">Reopen</button>')+
-          '</td></tr>';
-      }).join('')+'</tbody></table></div>'
+          '<td class="py-3.5 text-right whitespace-nowrap"><span class="inline-flex gap-1.5">'+actions(a)+'</span></td></tr>';
+      }).join('')+'</tbody></table></div>':'';
+  return '<div class="section-controls flex flex-wrap items-center gap-3 mb-5">'+
+      '<div class="seg">'+segBtn('today','Today')+segBtn('tomorrow','Tomorrow')+segBtn('all','All')+'</div>'+
+      '<select class="inp source-filter !w-auto !rounded-full !py-2.5 font-semibold" aria-label="Filter by booking source" onchange="sourceFilter=this.value;renderAdmin()">'+
+        '<option value="all" '+(sourceFilter==='all'?'selected':'')+'>All sources</option>'+
+        '<option value="website" '+(sourceFilter==='website'?'selected':'')+'>Website</option>'+
+        '<option value="walkin" '+(sourceFilter==='walkin'?'selected':'')+'>Walk-in</option>'+
+        '<option value="phone" '+(sourceFilter==='phone'?'selected':'')+'>Phone</option>'+
+      '</select>'+
+      '<span class="pill bg-white border border-[#f0e6df] text-neutral-500">'+list.length+' bookings</span>'+
+      '<button class="btn btn-coral primary-action px-5 py-2.5 text-sm ml-auto" onclick="openAddAppointment()">'+icon('plus','w-4 h-4')+'Add Appointment</button>'+
+    '</div>'+
+    cardWrap(list.length?mobileCards+desktopTable
       :emptyState('calendar','No appointments here','Try another filter, or add an appointment.'));
 }
 function setApptStatus(id,status){
@@ -884,7 +1082,8 @@ function openAddAppointment(){
         '<div><label class="lbl">Customer name</label><input id="aaName" class="inp" required placeholder="Full name"></div>'+
         '<div><label class="lbl">Phone</label><input id="aaPhone" class="inp" inputmode="tel" required placeholder="03xx xxxxxxx"></div>'+
       '</div>'+
-      '<div><label class="lbl">Service</label><select id="aaService" class="inp">'+svcOpts+'</select></div>'+
+      '<div class="grid sm:grid-cols-2 gap-4"><div><label class="lbl">Service</label><select id="aaService" class="inp">'+svcOpts+'</select></div>'+
+      '<div><label class="lbl">Booking source</label><select id="aaSource" class="inp"><option value="walkin">Walk-in</option><option value="phone">Phone</option></select></div></div>'+
       '<div class="grid sm:grid-cols-2 gap-4">'+
         '<div><label class="lbl">Branch</label><select id="aaBranch" class="inp"><option value="gulberg">Gulberg — MM Alam Road</option><option value="dha">DHA — Phase V</option></select></div>'+
         '<div><label class="lbl">Staff</label><select id="aaStaff" class="inp">'+staffOpts+'</select></div>'+
@@ -893,7 +1092,7 @@ function openAddAppointment(){
         '<div><label class="lbl">Date</label><input id="aaDate" type="date" class="inp" required value="'+dstr(0)+'" min="'+dstr(0)+'"></div>'+
         '<div><label class="lbl">Time</label><select id="aaTime" class="inp">'+SLOTS.map(t=>'<option value="'+t+'">'+fmtTime(t)+'</option>').join('')+'</select></div>'+
       '</div>'+
-      '<button type="submit" class="btn btn-coral justify-center px-6 py-3.5 mt-1">'+icon('plus','w-4.5 h-4.5 w-[18px] h-[18px]')+'Save Appointment</button>'+
+      '<div class="modal-actions flex"><button type="submit" class="btn btn-coral flex-1 justify-center px-6 py-3.5">'+icon('plus','w-4.5 h-4.5 w-[18px] h-[18px]')+'Save Appointment</button></div>'+
     '</form>');
 }
 function saveAppointment(e){
@@ -901,10 +1100,10 @@ function saveAppointment(e){
   const name=$('aaName').value.trim(),phone=$('aaPhone').value.trim();
   DB.appointments.push({id:uid(),customer:name,phone,serviceId:$('aaService').value,
     staffId:$('aaStaff').value||null,branch:$('aaBranch').value,date:$('aaDate').value,
-    time:$('aaTime').value,status:'booked'});
+    time:$('aaTime').value,status:'booked',source:$('aaSource').value});
   if(!DB.customers.some(c=>c.phone.replace(/\D/g,'')===phone.replace(/\D/g,'')))
     DB.customers.push({id:uid(),name,phone});
-  saveDB();closeModal();apptFilter='all';renderAdmin();
+  saveDB();closeModal();apptFilter='all';sourceFilter='all';renderAdmin();
   toast('Appointment added for '+name,'calendar');
   return false;
 }
@@ -939,16 +1138,16 @@ function renderBilling(){
       '<div class="lbl mt-6">Services</div>'+
       '<div class="grid gap-2">'+DB.services.map(s=>{
         const q=d.qty[s.id]||0;
-        return '<div class="flex items-center gap-3 border-[1.5px] rounded-2xl px-4 py-3 transition-colors '+(q?'border-peach2 bg-soft':'border-[#f0e6df]')+'">'+
+        return '<div class="bill-service-row flex items-center gap-3 border-[1.5px] rounded-2xl px-4 py-3 transition-colors '+(q?'border-peach2 bg-soft':'border-[#f0e6df]')+'">'+
           '<div class="flex-1 min-w-0"><div class="font-bold text-sm truncate">'+esc(s.name)+'</div>'+
           '<div class="text-xs text-neutral-400 font-semibold">'+rs(s.price)+'</div></div>'+
           '<button class="qty-btn" onclick="billQty(\''+s.id+'\',-1)" aria-label="Remove one">'+icon('x','w-3.5 h-3.5')+'</button>'+
-          '<div class="disp font-extrabold w-6 text-center">'+q+'</div>'+
+          '<div class="qty-count disp font-extrabold w-6 text-center">'+q+'</div>'+
           '<button class="qty-btn !bg-ink !text-white !border-ink" onclick="billQty(\''+s.id+'\',1)" aria-label="Add one">'+icon('plus','w-4 h-4')+'</button>'+
         '</div>';}).join('')+'</div>'+
       '<div class="grid sm:grid-cols-2 gap-4 mt-6">'+
         '<div><label class="lbl">Discount %</label><input id="blDiscount" type="number" min="0" max="90" class="inp" value="'+d.discount+'" oninput="billDraft.discount=this.value;refreshBillSummary()"></div>'+
-        '<div><label class="lbl">Payment method</label><div class="seg w-full">'+
+        '<div><label class="lbl">Payment method</label><div class="seg payment-seg w-full">'+
           ['Cash','Card'].map(p=>'<button type="button" class="flex-1 '+(d.payment===p?'on':'')+'" onclick="billDraft.payment=\''+p+'\';renderAdmin()">'+p+'</button>').join('')+
         '</div></div>'+
       '</div>'+
@@ -1017,7 +1216,7 @@ function showReceipt(id){
       '</div>'+
       '<div class="text-center text-xs text-neutral-400 mt-5">Customer: '+esc(b.customer||'Walk-in')+(st?' · Served by '+esc(st.name):'')+'<br>Thank you for visiting Paragon.</div>'+
     '</div>'+
-    '<button class="btn btn-ink w-full justify-center px-6 py-3.5 mt-5" onclick="closeModal()">Close</button>');
+    '<div class="modal-actions flex"><button class="btn btn-ink flex-1 justify-center px-6 py-3.5" onclick="closeModal()">Close</button></div>');
 }
 
 /* ---------- Customers ---------- */
@@ -1029,17 +1228,20 @@ function custStats(c){
 function renderCustomers(){
   const q=custQuery.trim().toLowerCase();
   const list=DB.customers.filter(c=>!q||c.name.toLowerCase().includes(q)||c.phone.includes(q));
-  return '<div class="flex flex-wrap items-center gap-3 mb-5">'+
-      '<div class="relative flex-1 min-w-[220px] max-w-sm">'+
-        '<span class="absolute left-4 top-1/2 -translate-y-1/2 text-neutral-400">'+icon('search','w-[18px] h-[18px]')+'</span>'+
-        '<input class="inp !pl-11 !rounded-full" placeholder="Search name or phone" value="'+esc(custQuery)+'" '+
-          'oninput="custQuery=this.value;renderAdmin();var i=document.querySelector(\'#adminContent input\');i.focus();i.setSelectionRange(i.value.length,i.value.length)">'+
-      '</div>'+
-      '<span class="pill bg-white border border-[#f0e6df] text-neutral-500">'+list.length+' customers</span>'+
-      '<button class="btn btn-coral px-5 py-2.5 text-sm ml-auto" onclick="openAddCustomer()">'+icon('plus','w-4 h-4')+'Add Customer</button>'+
-    '</div>'+
-    cardWrap(list.length?
-      '<div class="overflow-x-auto -mx-5 sm:-mx-6 px-5 sm:px-6"><table class="w-full text-sm min-w-[560px]">'+
+  const mobileCards=list.length?'<div class="grid gap-3 md:hidden stagger">'+list.map(c=>{
+      const st=custStats(c);
+      const initials=c.name.split(' ').map(w=>w[0]).slice(0,2).join('').toUpperCase();
+      return '<article class="border-[1.5px] border-[#f0e6df] rounded-[20px] p-4 bg-white">'+
+        '<div class="flex items-center gap-3"><span class="w-11 h-11 rounded-full bg-gradient-to-br from-peach to-peach2 text-coraldeep disp font-extrabold text-sm flex items-center justify-center flex-none">'+esc(initials)+'</span>'+
+        '<div class="min-w-0 flex-1"><div class="font-extrabold truncate">'+esc(c.name)+'</div>'+
+        '<a class="tap-link text-sm font-semibold text-neutral-500" href="tel:'+esc(c.phone.replace(/\s/g,''))+'">'+esc(c.phone)+'</a></div></div>'+
+        '<div class="grid grid-cols-2 gap-3 mt-3">'+
+          '<div class="bg-soft rounded-2xl p-3.5"><div class="text-[.65rem] font-bold uppercase tracking-wider text-neutral-400">Visits</div><div class="disp font-extrabold text-lg mt-0.5">'+st.visits+'</div></div>'+
+          '<div class="bg-[#e7f7ee] rounded-2xl p-3.5"><div class="text-[.65rem] font-bold uppercase tracking-wider text-neutral-400">Total spent</div><div class="disp font-extrabold text-lg mt-0.5 text-wadeep">'+rs(st.spent)+'</div></div>'+
+        '</div></article>';
+    }).join('')+'</div>':'';
+  const desktopTable=list.length?
+      '<div class="table-scroll hidden md:block -mx-5 sm:-mx-6 px-5 sm:px-6"><table class="w-full text-sm min-w-[560px]">'+
       '<thead><tr class="text-left text-[.7rem] uppercase tracking-wider text-neutral-400 border-b border-[#f0e6df]">'+
       '<th class="py-3 pr-3 font-bold">Customer</th><th class="py-3 pr-3 font-bold">Phone</th>'+
       '<th class="py-3 pr-3 font-bold">Visits</th><th class="py-3 font-bold text-right">Total Spent</th></tr></thead>'+
@@ -1053,7 +1255,17 @@ function renderCustomers(){
           '<td class="py-3.5 pr-3 text-neutral-600 font-semibold whitespace-nowrap">'+esc(c.phone)+'</td>'+
           '<td class="py-3.5 pr-3"><span class="pill bg-soft text-coraldeep">'+st.visits+' visits</span></td>'+
           '<td class="py-3.5 text-right disp font-extrabold whitespace-nowrap">'+rs(st.spent)+'</td></tr>';
-      }).join('')+'</tbody></table></div>'
+      }).join('')+'</tbody></table></div>':'';
+  return '<div class="section-controls flex flex-wrap items-center gap-3 mb-5">'+
+      '<div class="customer-search relative flex-1 min-w-[220px] max-w-sm">'+
+        '<span class="absolute left-4 top-1/2 -translate-y-1/2 text-neutral-400">'+icon('search','w-[18px] h-[18px]')+'</span>'+
+        '<input class="inp !pl-11 !rounded-full" placeholder="Search name or phone" value="'+esc(custQuery)+'" '+
+          'oninput="custQuery=this.value;renderAdmin();var i=document.querySelector(\'#adminContent input\');i.focus();i.setSelectionRange(i.value.length,i.value.length)">'+
+      '</div>'+
+      '<span class="pill bg-white border border-[#f0e6df] text-neutral-500">'+list.length+' customers</span>'+
+      '<button class="btn btn-coral primary-action px-5 py-2.5 text-sm ml-auto" onclick="openAddCustomer()">'+icon('plus','w-4 h-4')+'Add Customer</button>'+
+    '</div>'+
+    cardWrap(list.length?mobileCards+desktopTable
       :emptyState('users','No customers found','Try a different search, or add a customer.'));
 }
 function openAddCustomer(){
@@ -1061,7 +1273,7 @@ function openAddCustomer(){
     '<form onsubmit="return saveCustomer(event)" class="grid gap-4">'+
       '<div><label class="lbl">Full name</label><input id="cuName" class="inp" required placeholder="Customer name"></div>'+
       '<div><label class="lbl">Phone / WhatsApp</label><input id="cuPhone" class="inp" inputmode="tel" required placeholder="03xx xxxxxxx"></div>'+
-      '<button type="submit" class="btn btn-coral justify-center px-6 py-3.5 mt-1">'+icon('plus','w-[18px] h-[18px]')+'Save Customer</button>'+
+      '<div class="modal-actions flex"><button type="submit" class="btn btn-coral flex-1 justify-center px-6 py-3.5">'+icon('plus','w-[18px] h-[18px]')+'Save Customer</button></div>'+
     '</form>');
 }
 function saveCustomer(e){
@@ -1099,9 +1311,9 @@ function renderStaff(){
 
 /* ---------- Services (admin) ---------- */
 function renderServicesAdmin(){
-  return '<div class="flex flex-wrap items-center gap-3 mb-5">'+
+  return '<div class="section-controls flex flex-wrap items-center gap-3 mb-5">'+
       '<span class="pill bg-white border border-[#f0e6df] text-neutral-500">'+DB.services.length+' services · prices are sample data</span>'+
-      '<button class="btn btn-coral px-5 py-2.5 text-sm ml-auto" onclick="openServiceModal()">'+icon('plus','w-4 h-4')+'Add Service</button>'+
+      '<button class="btn btn-coral primary-action px-5 py-2.5 text-sm ml-auto" onclick="openServiceModal()">'+icon('plus','w-4 h-4')+'Add Service</button>'+
     '</div>'+
     cardWrap('<div class="grid gap-1 stagger">'+DB.services.map((s,i)=>
       '<div class="row-hover flex items-center gap-4 rounded-2xl px-3 py-3.5">'+
@@ -1122,7 +1334,7 @@ function openServiceModal(id){
         '<div><label class="lbl">Duration (min)</label><input id="svDur" type="number" min="5" step="5" class="inp" required value="'+(s?s.dur:45)+'"></div>'+
       '</div>'+
       '<div><label class="lbl">Description</label><textarea id="svDesc" class="inp" rows="2" placeholder="Shown on the booking page">'+esc(s?(s.desc||''):'')+'</textarea></div>'+
-      '<button type="submit" class="btn btn-coral justify-center px-6 py-3.5 mt-1">'+icon('check','w-[18px] h-[18px]')+(s?'Save Changes':'Add Service')+'</button>'+
+      '<div class="modal-actions flex"><button type="submit" class="btn btn-coral flex-1 justify-center px-6 py-3.5">'+icon('check','w-[18px] h-[18px]')+(s?'Save Changes':'Add Service')+'</button></div>'+
     '</form>');
 }
 function saveService(e,id){
@@ -1153,13 +1365,13 @@ function renderReports(){
     cardWrap('<div class="flex items-center justify-between mb-5"><h3 class="font-extrabold text-lg tracking-tight">Sales — last 7 days</h3>'+
       '<span class="pill bg-soft text-coraldeep">'+rs(days.reduce((a,d)=>a+d.val,0))+'</span></div>'+
       '<div class="bar-wrap" style="height:190px">'+days.map(d=>
-        '<div class="bar-col"><div class="bar-val">'+rs(d.val)+'</div>'+
+        '<div class="bar-col"><div class="bar-val" title="'+rs(d.val)+'">'+(d.val?Math.round(d.val/1000)+'k':'0')+'</div>'+
         '<div class="bar" data-bar="'+Math.max(3,Math.round(d.val/max*100))+'"></div>'+
         '<div class="bar-lbl">'+esc(d.lbl)+'</div></div>').join('')+'</div>','lg:col-span-3')+
     '<div class="grid gap-4 lg:col-span-2">'+
       cardWrap('<h3 class="font-extrabold text-lg tracking-tight mb-4">Top services by revenue</h3>'+
         (top.length?'<div class="grid gap-4 stagger">'+top.map(([name,val],i)=>
-          '<div><div class="flex justify-between text-sm mb-1.5"><span class="font-bold">'+(i+1)+'. '+esc(name)+'</span><b>'+rs(val)+'</b></div>'+
+          '<div><div class="report-top-row flex justify-between text-sm mb-1.5"><span class="font-bold">'+(i+1)+'. '+esc(name)+'</span><b>'+rs(val)+'</b></div>'+
           '<div class="h-2.5 rounded-full bg-[#f4ece5] overflow-hidden"><div class="split-a h-full rounded-full" data-split="'+Math.round(val/topMax*100)+'" style="width:0"></div></div></div>'
         ).join('')+'</div>'
         :emptyState('chart','No sales yet','Bills you save will build this report.')))+
@@ -1187,7 +1399,7 @@ function renderSettings(){
           '<p class="text-xs text-neutral-400 mt-1.5">Country code + number, digits only. Shown as '+esc(BRANCHES.gulberg.waLabel)+'.</p></div>'+
         '<div><label class="lbl">DHA WhatsApp number</label><input id="setWaD" class="inp" inputmode="tel" value="'+esc(s.waDha)+'">'+
           '<p class="text-xs text-neutral-400 mt-1.5">Country code + number, digits only. Shown as '+esc(BRANCHES.dha.waLabel)+'.</p></div>'+
-        '<button type="submit" class="btn btn-coral justify-center px-6 py-3.5 mt-1">'+icon('check','w-[18px] h-[18px]')+'Save Settings</button>'+
+        '<button type="submit" class="btn btn-coral justify-center px-6 py-3.5 mt-1 min-h-[52px]">'+icon('check','w-[18px] h-[18px]')+'Save Settings</button>'+
       '</form>')+
     cardWrap('<h3 class="font-extrabold text-lg tracking-tight mb-1">Demo data</h3>'+
       '<p class="text-sm text-neutral-400 leading-relaxed mb-5">This demo stores sample data in this browser only (localStorage). '+
@@ -1214,7 +1426,7 @@ function saveSettings(e){
 }
 function resetDemo(){
   openModal(modalHead('Reset demo data?','All bookings, bills and edits in this browser will be replaced with fresh sample data.')+
-    '<div class="flex gap-3"><button class="btn btn-ghost flex-1 justify-center px-6 py-3.5" onclick="closeModal()">Cancel</button>'+
+    '<div class="modal-actions flex gap-3"><button class="btn btn-ghost flex-1 justify-center px-6 py-3.5" onclick="closeModal()">Cancel</button>'+
     '<button class="btn bg-[#c0392b] text-white flex-1 justify-center px-6 py-3.5" onclick="doReset()">'+icon('trash','w-[18px] h-[18px]')+'Yes, Reset</button></div>');
 }
 function doReset(){
@@ -1227,6 +1439,7 @@ function doReset(){
 /* ================= ROUTING / INIT ================= */
 function route(){
   const hash=location.hash||'';
+  if(window.innerWidth<1024)toggleDrawer(false);
   if(hash.startsWith('#admin')){
     const sec=hash.split('/')[1];
     if(sec&&SECTIONS.some(s=>s.key===sec))adminSection=sec;
