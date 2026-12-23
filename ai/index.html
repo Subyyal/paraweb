@@ -169,7 +169,7 @@ footer{color:var(--muted);font-size:14px;text-align:center;padding:26px 0 8px}
     <button class="btn ghost small" id="restart1">Restart sentence</button>
   </div>
   <p>That is the whole secret of ChatGPT-style models: <b class="hl">next-word guessing, billions of times, trained on huge text</b>. Good guessing looks like understanding.</p>
-  <p>Like your calculator pages: input goes in, a ranked list comes out. Here the list is words with percents.</p>
+  <p>Input goes in, a ranked list comes out. Here the list is words with percents.</p>
   <div class="quiz" data-quiz="m1"></div>
 </section>
 
@@ -238,13 +238,13 @@ footer{color:var(--muted);font-size:14px;text-align:center;padding:26px 0 8px}
   <p>AI alone can guess wrong with full confidence. <b class="hl">RAG</b> fixes that: first <b>search your documents</b>, then answer using what was found, with a source.</p>
   <p>RAG = Retrieval-Augmented Generation. Plain words: <b class="hl">find, then write</b>.</p>
   <div class="card hot">
-    <h3 style="margin-top:0">Try it: ask the clinic documents</h3>
+    <h3 style="margin-top:0">Try it: ask the company documents</h3>
     <div class="row" id="ragQ"></div>
     <div id="ragSteps" style="margin-top:14px"></div>
     <div id="ragDocs"></div>
     <div class="answer" id="ragAnswer"></div>
   </div>
-  <p>You know this pattern: your sites search a database, then show the result. RAG is the same, except the "search" uses embeddings (Module 2) so it matches meaning, and the AI writes the final sentence.</p>
+  <p>The pattern: search a database, then show the result. RAG is the same, except the "search" uses embeddings (Module 2) so it matches meaning, and the AI writes the final sentence.</p>
   <div class="quiz" data-quiz="m5"></div>
 </section>
 
@@ -264,7 +264,7 @@ footer{color:var(--muted);font-size:14px;text-align:center;padding:26px 0 8px}
   <div class="graphbox"><svg id="graphSvg" viewBox="0 0 360 330" role="img" aria-label="LangGraph flow"></svg></div>
   <button class="btn" id="graphBtn" style="margin-top:12px">Walk a ticket through the graph</button>
   <p class="big" id="graphOut" style="margin-top:10px"></p>
-  <h3>Your help-desk demo, same shape</h3>
+  <h3>Help-desk example, same shape</h3>
   <p>Ticket comes in → classify (password? network? device?) → route to specialist → risky action waits for <b class="hl">human approval</b> → resolve → log everything. That is exactly the graph above. You already built this logic once. LangGraph is the standard frame for it.</p>
   <div class="card">
     <h3 style="margin-top:0">Try it: one ticket</h3>
@@ -278,7 +278,7 @@ footer{color:var(--muted);font-size:14px;text-align:center;padding:26px 0 8px}
   <div class="quiz" data-quiz="m6"></div>
   <div class="card hot" id="finishCard" style="display:none">
     <h3 style="margin-top:0">You finished all 6 modules</h3>
-    <p>Tokens → embeddings → probability → attention → RAG → agents. That is the full chain, in plain words. Next step when you are ready: rebuild your help-desk demo with LangGraph, one node at a time.</p>
+    <p>Tokens → embeddings → probability → attention → RAG → agents. That is the full chain, in plain words. Next step: build a help-desk agent with LangGraph, one node at a time.</p>
   </div>
 </section>
 
@@ -404,13 +404,13 @@ const NEXT={
  "I need to book a cleaning":[["tomorrow",40],["today",28],["please",18],[".",8]],
  "I need to book a checkup":[["tomorrow",44],["today",26],["please",16],[".",8]],
  "I need to book a taxi":[["now",46],["tomorrow",24],["please",18],[".",7]],
- "The price of the house is":[["rising",34],["falling",26],["high",20],["stable",12]],
- "The price of the house is rising":[["fast",36],["slowly",28],["again",18],[".",12]],
- "The price of the house is falling":[["fast",34],["slowly",30],["again",16],[".",12]],
- "The price of the house is high":[["today",32],["now",28],[".",22],["here",10]],
- "The price of the house is stable":[["now",38],["today",28],[".",20],["here",8]],
+ "The weather today is":[["sunny",34],["rainy",26],["cold",20],["warm",12]],
+ "The weather today is sunny":[["fast",36],["slowly",28],["again",18],[".",12]],
+ "The weather today is rainy":[["fast",34],["slowly",30],["again",16],[".",12]],
+ "The weather today is cold":[["today",32],["now",28],[".",22],["here",10]],
+ "The weather today is warm":[["now",38],["today",28],[".",20],["here",8]],
 };
-const SEEDS=["The cat sat on the","I need to book a","The price of the house is"];
+const SEEDS=["The cat sat on the","I need to book a","The weather today is"];
 let sent=SEEDS[0];
 function tokenize(s){return s.replace(/([.,!?])/g," $1").split(/\s+/).filter(Boolean)}
 function paintSent(){
@@ -436,7 +436,7 @@ const WORDS=[
  ["cat",70,70],["dog",105,95],["puppy",130,70],["kitten",55,105],
  ["king",255,60],["queen",300,95],["man",230,110],["woman",275,140],
  ["doctor",80,215],["nurse",120,240],["clinic",55,255],["patient",150,215],
- ["house",265,230],["roof",305,205],["wall",235,260],["price",300,265],
+ ["school",265,230],["teacher",305,205],["student",235,260],["book",300,265],
 ];
 const W=Object.fromEntries(WORDS.map(([w,x,y])=>[w,[x,y]]));
 let mapSel="cat", vecPoint=null;
@@ -516,12 +516,12 @@ paintAtt("it");
 
 /* ---------- module 5: RAG ---------- */
 const RAG=[
- {q:"What are clinic hours?",docs:[["Clinic hours: Mon–Sat, 3 PM to 9 PM.",94],["Smile Trio offer: PKR 18,000, book by 31 Dec.",41],["Parking is available near the building.",18]],
-  a:"The clinic is open Monday to Saturday, 3 PM to 9 PM.",src:"Source: Clinic hours document (94% match)"},
- {q:"How much is cleaning?",docs:[["Cleaning and polish: PKR 4,000. Scaling included.",91],["Smile Trio offer: PKR 18,000, book by 31 Dec.",52],["Clinic hours: Mon–Sat, 3 PM to 9 PM.",22]],
-  a:"Cleaning and polish costs PKR 4,000, scaling included.",src:"Source: Price list document (91% match)"},
- {q:"Can I book on WhatsApp?",docs:[["Book on WhatsApp or call the clinic number.",89],["Clinic hours: Mon–Sat, 3 PM to 9 PM.",35],["Parking is available near the building.",15]],
-  a:"Yes — you can book on WhatsApp or call the clinic.",src:"Source: Booking document (89% match)"},
+ {q:"What are office hours?",docs:[["Office hours: Mon–Sat, 9 AM to 6 PM.",94],["Holiday offer: 20% off, book by 31 Dec.",41],["Parking is available near the building.",18]],
+  a:"The office is open Monday to Saturday, 9 AM to 6 PM.",src:"Source: Office hours document (94% match)"},
+ {q:"How much is the basic plan?",docs:[["Basic plan: $20 per month. Support included.",91],["Holiday offer: 20% off, book by 31 Dec.",52],["Office hours: Mon–Sat, 9 AM to 6 PM.",22]],
+  a:"The basic plan costs $20 per month, support included.",src:"Source: Price list document (91% match)"},
+ {q:"Can I book online?",docs:[["Book online or call the office number.",89],["Office hours: Mon–Sat, 9 AM to 6 PM.",35],["Parking is available near the building.",15]],
+  a:"Yes — you can book online or call the office.",src:"Source: Booking document (89% match)"},
 ];
 $("#ragQ").innerHTML=RAG.map((r,i)=>`<button class="chip" data-i="${i}">${r.q}</button>`).join("");
 $$("#ragQ .chip").forEach(c=>c.onclick=()=>{
