@@ -127,6 +127,8 @@ nav{position:fixed;left:0;right:0;bottom:0;z-index:30;background:rgba(13,22,40,.
 .navbtn.fin .done-dot{background:var(--lime)}
 footer{color:var(--muted);font-size:14px;text-align:center;padding:26px 0 8px}
 @media(min-width:640px){h2{font-size:36px}body{font-size:18px}.navbtn{font-size:12px}}
+.recap{border:1px dashed var(--accent);border-radius:14px;padding:12px 14px;margin:14px 0;background:rgba(56,225,198,.06)}
+.recap b{color:var(--accent)}
 </style>
 </head>
 <body>
@@ -177,6 +179,7 @@ footer{color:var(--muted);font-size:14px;text-align:center;padding:26px 0 8px}
 <section class="page" id="page-m2">
   <div class="eyebrow">Module 2 of 6</div>
   <h2>Embeddings: words get addresses</h2>
+  <div class="recap"><b>Remember:</b> Module 1 — AI predicts the next word with probabilities. Now: how does it know word meanings?</div>
   <p>Every word is stored as a list of numbers. That list is its <b class="hl">address</b> on a map. This is called an <b class="hl">embedding</b>.</p>
   <p>Words with near meaning get near addresses. <b>Cat</b> lives near <b>dog</b>. <b>King</b> lives near <b>queen</b>. Far words, far addresses.</p>
   <div class="card hot">
@@ -199,6 +202,7 @@ footer{color:var(--muted);font-size:14px;text-align:center;padding:26px 0 8px}
 <section class="page" id="page-m3">
   <div class="eyebrow">Module 3 of 6</div>
   <h2>Probability and temperature</h2>
+  <div class="recap"><b>Remember:</b> Module 1 — every next word has a probability %. Temperature controls how strictly AI follows those %.</div>
   <p>Remember the next-word percents? <b class="hl">Temperature</b> controls how brave the pick is.</p>
   <p><b>Low temperature:</b> always pick the top word. Safe, boring, same answer every time.<br>
   <b>High temperature:</b> lower words get a real chance. Creative, surprising, sometimes wrong.</p>
@@ -219,15 +223,21 @@ footer{color:var(--muted);font-size:14px;text-align:center;padding:26px 0 8px}
 <section class="page" id="page-m4">
   <div class="eyebrow">Module 4 of 6</div>
   <h2>Attention: which words matter?</h2>
-  <p>To guess the next word, AI must know which earlier words matter <b class="hl">right now</b>. That looking-back is called <b class="hl">attention</b>.</p>
-  <p>Example: "The animal didn't cross the street because <b>it</b> was too tired." What is "it"? The animal. Attention is how the model connects them.</p>
+  <div class="recap"><b>Remember:</b> Module 1 — AI predicts next word. To predict well, it must first understand this sentence. Attention is that understanding step.</div>
+  <p>Think of a <b class="hl">spotlight</b>. When AI reads a sentence, each word shines its spotlight on the earlier words it needs most. Bright = important for this word. Dark = ignore.</p>
+  <p>Why? Because words like <b>it, she, there, bank</b> have no meaning alone. Their meaning comes from other words in the sentence.</p>
   <div class="card hot">
-    <h3 style="margin-top:0">Try it: tap a word</h3>
-    <p class="muted">Brighter = this word is looking there more.</p>
-    <div class="awords" id="attBox"></div>
-    <p class="big" id="attOut">Tap "it" first.</p>
+    <h3 style="margin-top:0">Try it: pick an example, tap the bold word</h3>
+    <div class="chips" id="attExamples"></div>
+    <div class="awords" id="attBox" style="margin-top:14px"></div>
+    <p class="big" id="attOut"></p>
+    <p class="muted" id="attWhy"></p>
   </div>
-  <p>Every word looks at other words with different strength. Many attention heads run at once — one tracks who, one tracks where, one tracks time. That is the "Transformer" idea inside modern AI.</p>
+  <p><b>Example 1 — who?</b> "it" must find who it means: the animal.</p>
+  <p><b>Example 2 — who?</b> "she" must find the person: Maria, not the trophy.</p>
+  <p><b>Example 3 — which meaning?</b> "bank" can mean money place or river side. "river" in the sentence decides.</p>
+  <p><b>Example 4 — what thing?</b> "it" must find the thing: the password, not the user.</p>
+  <p>Many spotlights run at once — one tracks <b>who</b>, one tracks <b>where</b>, one tracks <b>time</b>. That is the "Transformer" idea inside modern AI.</p>
   <div class="quiz" data-quiz="m4"></div>
 </section>
 
@@ -235,6 +245,7 @@ footer{color:var(--muted);font-size:14px;text-align:center;padding:26px 0 8px}
 <section class="page" id="page-m5">
   <div class="eyebrow">Module 5 of 6</div>
   <h2>RAG: search first, then answer</h2>
+  <div class="recap"><b>Remember:</b> Embedding (Module 2) = words/sentences become number addresses. Near address = near meaning. RAG uses this: your question becomes an address, documents with nearest addresses are found.</div>
   <p>AI alone can guess wrong with full confidence. <b class="hl">RAG</b> fixes that: first <b>search your documents</b>, then answer using what was found, with a source.</p>
   <p>RAG = Retrieval-Augmented Generation. Plain words: <b class="hl">find, then write</b>.</p>
   <div class="card hot">
@@ -252,6 +263,7 @@ footer{color:var(--muted);font-size:14px;text-align:center;padding:26px 0 8px}
 <section class="page" id="page-m6">
   <div class="eyebrow">Module 6 of 6</div>
   <h2>Agents, LangGraph, help desk</h2>
+  <div class="recap"><b>Remember:</b> Embedding = meaning as numbers (Module 2). Attention = which words matter (Module 4). RAG = search documents first (Module 5). An agent adds one thing: it can <b>act</b> using tools.</div>
   <p>A chatbot only talks. An <b class="hl">agent</b> can act: it picks a tool, uses it, reads the result, and decides the next step. Loop until done.</p>
   <div class="card hot">
     <h3 style="margin-top:0">Try it: run the agent loop</h3>
@@ -491,28 +503,35 @@ $("#sampleBtn").onclick=()=>{
 };
 
 /* ---------- module 4: attention ---------- */
-const SENT=["The","animal","didn't","cross","the","street","because","it","was","too","tired"];
-const ATT={
- "it":{animal:72,tired:12,street:6,cross:5,because:5},
- "animal":{cross:34,street:26,tired:20,The:8,"didn't":12},
- "cross":{animal:38,street:34,"didn't":16,because:12},
- "tired":{animal:44,it:28,too:16,was:12},
- "street":{cross:40,animal:24,the:18,because:18},
-};
-function paintAtt(focus){
-  const weights=ATT[focus]||{};
-  $("#attBox").innerHTML=SENT.map(w=>{
-    const p=weights[w]||0;
+const ATT_EX=[
+ {label:"1. Who is 'it'?",sent:["The","animal","didn't","cross","the","street","because","it","was","too","tired"],focus:"it",
+  weights:{animal:72,tired:12,street:6,cross:5,because:5},
+  why:"'it' shines 72% on 'animal'. So 'it was tired' means the animal was tired — not the street. Without attention, AI cannot know who 'it' is."},
+ {label:"2. Who is 'she'?",sent:["Maria","won","the","trophy","because","she","practised","every","day"],focus:"she",
+  weights:{Maria:78,practised:10,trophy:7,because:5},
+  why:"'she' shines 78% on 'Maria'. A trophy cannot practise. Attention connects the pronoun to the person."},
+ {label:"3. Which 'bank'?",sent:["We","sat","on","the","bank","of","the","river","at","sunset"],focus:"bank",
+  weights:{river:64,sat:14,sunset:12,of:10},
+  why:"'bank' shines 64% on 'river'. So this bank is the river side, not a money bank. Same word, meaning decided by neighbours."},
+ {label:"4. What is 'it'?",sent:["The","user","forgot","the","password","so","the","system","reset","it"],focus:"it",
+  weights:{password:76,forgot:10,reset:9,user:5},
+  why:"'it' shines 76% on 'password'. The system reset the password — not the user. This is how AI reads support tickets correctly."},
+];
+let attIdx=0;
+function paintAtt(){
+  const ex=ATT_EX[attIdx];
+  $("#attExamples").innerHTML=ATT_EX.map((e,i)=>`<button class="chip ${i===attIdx?"sel":""}" data-i="${i}">${e.label}</button>`).join("");
+  $$("#attExamples .chip").forEach(c=>c.onclick=()=>{attIdx=+c.dataset.i;paintAtt();});
+  $("#attBox").innerHTML=ex.sent.map(w=>{
+    const p=ex.weights[w]||0;
     const bg=p?`background:rgba(56,225,198,${0.12+p/110});border-color:var(--accent)`:"";
-    return `<button class="aword ${w===focus?"focus":""}" data-w="${w}" style="${bg}">${w}${p?` <small>${p}%</small>`:""}</button>`;
+    return `<span class="aword ${w===ex.focus?"focus":""}" style="${bg}">${w}${p?` <small>${p}%</small>`:""}</span>`;
   }).join("");
-  $$("#attBox .aword").forEach(b=>b.onclick=()=>paintAtt(b.dataset.w));
-  const top=Object.entries(weights).sort((a,b)=>b[1]-a[1])[0];
-  $("#attOut").innerHTML=top
-    ?`"<b class="hl">${focus}</b>" looks most at "<b class="hl">${top[0]}</b>" (${top[1]}%). ${focus==="it"?"So 'it' means the animal, not the street.":""}`
-    :`"<b class="hl">${focus}</b>" — try "it", "animal", "cross", "tired" for clear links.`;
+  const top=Object.entries(ex.weights).sort((a,b)=>b[1]-a[1])[0];
+  $("#attOut").innerHTML=`"<b class="hl">${ex.focus}</b>" looks most at "<b class="hl">${top[0]}</b>" (${top[1]}%).`;
+  $("#attWhy").textContent=ex.why;
 }
-paintAtt("it");
+paintAtt();
 
 /* ---------- module 5: RAG ---------- */
 const RAG=[
@@ -527,7 +546,7 @@ $("#ragQ").innerHTML=RAG.map((r,i)=>`<button class="chip" data-i="${i}">${r.q}</
 $$("#ragQ .chip").forEach(c=>c.onclick=()=>{
   $$("#ragQ .chip").forEach(x=>x.classList.remove("sel"));c.classList.add("sel");
   const r=RAG[+c.dataset.i];
-  const steps=["Question becomes an embedding (Module 2)","Search documents by meaning","Best matches come back with scores","AI writes answer using only those documents"];
+  const steps=["Question becomes an embedding — meaning turned into number address (Module 2 recap above)","Search documents by meaning","Best matches come back with scores","AI writes answer using only those documents"];
   $("#ragSteps").innerHTML=steps.map((s,i)=>`<div class="step" id="rs${i}"><span class="dot">${i+1}</span><span><span class="st">${s}</span></span></div>`).join("");
   $("#ragDocs").innerHTML=""; $("#ragAnswer").className="answer"; $("#ragAnswer").innerHTML="";
   steps.forEach((_,i)=>setTimeout(()=>{
