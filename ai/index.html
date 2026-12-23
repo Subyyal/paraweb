@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>How AI Works — Interactive Demo</title>
+<meta name="description" content="Learn tokens, embeddings, probability, attention, RAG and agents by tapping, not reading.">
+<style>
+:root{
+  --bg:#0b1220; --panel:#111c30; --panel2:#16233c; --line:#24365a;
+  --text:#eef3ff; --muted:#a9b8d6; --accent:#38e1c6; --accent2:#7cc4ff;
+  --lime:#c6f16d; --amber:#ffc46b; --pink:#ff8fb3; --radius:18px;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:17px;line-height:1.55;padding-bottom:96px;overflow-x:hidden}
+.wrap{max-width:760px;margin:0 auto;padding:0 16px}
+header{position:sticky;top:0;z-index:20;background:rgba(11,18,32,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.head{display:flex;align-items:center;gap:12px;padding:14px 0 10px}
+.logo{width:42px;height:42px;flex:0 0 42px;border-radius:12px;background:linear-gradient(135deg,var(--accent),var(--accent2));display:grid;place-items:center}
+.logo svg{width:26px;height:26px}
+h1{font-size:22px;line-height:1.15;letter-spacing:-.02em}
+.sub{color:var(--muted);font-size:13.5px}
+.progress{height:8px;background:var(--panel2);border-radius:99px;overflow:hidden;margin:4px 0 14px}
+.progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--lime));border-radius:99px;transition:width .4s}
+.page{display:none;padding:22px 0 10px;animation:fade .25s ease}
+.page.on{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.eyebrow{color:var(--accent);font-weight:700;font-size:13px;letter-spacing:.12em;text-transform:uppercase}
+h2{font-size:30px;line-height:1.15;letter-spacing:-.02em;margin:6px 0 10px}
+h3{font-size:20px;margin:22px 0 8px}
+p{color:#d7e1f5;margin:8px 0}
+.muted{color:var(--muted)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:18px;margin:16px 0}
+.card.hot{border-color:var(--accent);background:linear-gradient(160deg,#12283a,#111c30)}
+.big{font-size:19px}
+b.hl{color:var(--lime)}
+.note{border-left:4px solid var(--amber);background:#1d2436;border-radius:0 12px 12px 0;padding:12px 14px;margin:14px 0;font-size:15.5px;color:#ffe2b0}
+button{font:inherit;cursor:pointer;border:0}
+.btn{background:var(--accent);color:#06251f;font-weight:800;border-radius:14px;padding:14px 20px;font-size:17px;width:100%}
+.btn:active{transform:scale(.985)}
+.btn.ghost{background:var(--panel2);color:var(--text);border:1px solid var(--line)}
+.btn.small{width:auto;padding:10px 16px;font-size:15px;border-radius:12px}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.chip{background:var(--panel2);border:1px solid var(--line);color:var(--text);border-radius:99px;padding:9px 15px;font-size:15px;font-weight:600}
+.chip.sel{background:var(--accent);color:#06251f;border-color:var(--accent)}
+.modlist{display:grid;gap:12px;margin:18px 0}
+.mod{display:flex;gap:14px;align-items:center;text-align:left;width:100%;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:16px;color:var(--text)}
+.mod .num{width:46px;height:46px;flex:0 0 46px;border-radius:14px;background:var(--panel2);display:grid;place-items:center;font-weight:800;font-size:19px;color:var(--accent2)}
+.mod.done .num{background:var(--accent);color:#06251f}
+.mod .t{font-weight:800;font-size:18px;line-height:1.25}
+.mod .d{color:var(--muted);font-size:14.5px}
+.mod .tick{margin-left:auto;color:var(--accent);font-weight:800;font-size:14px;white-space:nowrap}
+/* tokens */
+.tokens{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0}
+.tok{padding:7px 11px;border-radius:10px;font-weight:700;font-size:16px;border:1px solid var(--line);background:var(--panel2)}
+.tok:nth-child(4n+1){color:var(--accent)} .tok:nth-child(4n+2){color:var(--accent2)}
+.tok:nth-child(4n+3){color:var(--lime)} .tok:nth-child(4n){color:var(--amber)}
+.sentence{font-size:21px;font-weight:700;line-height:1.45;background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:16px;min-height:64px}
+.sentence .cursor{color:var(--accent);animation:blink 1s infinite}
+@keyframes blink{50%{opacity:0}}
+.cand{display:block;width:100%;text-align:left;background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:9px 0;color:var(--text)}
+.cand .top{display:flex;justify-content:space-between;font-weight:800;font-size:17px}
+.bar{height:10px;background:#0b1220;border-radius:99px;margin-top:8px;overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--accent2),var(--accent));border-radius:99px;transition:width .35s}
+.cand:active{border-color:var(--accent)}
+/* map */
+.mapbox{background:#0d1730;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+.mapbox svg{width:100%;height:auto;display:block}
+.pt{cursor:pointer}
+.pt circle{fill:var(--panel2);stroke:var(--accent2);stroke-width:1.6}
+.pt text{fill:var(--text);font-size:13px;font-weight:700}
+.pt.sel circle{fill:var(--accent);stroke:var(--lime)}
+.pt.sel text{fill:#06251f}
+.near{display:flex;justify-content:space-between;padding:10px 4px;border-bottom:1px solid var(--line);font-size:16px}
+.near:last-child{border-bottom:0}
+.coords{font-family:ui-monospace,Menlo,monospace;color:var(--accent);font-size:15px;word-break:break-all}
+/* slider */
+input[type=range]{width:100%;height:44px;accent-color:var(--accent)}
+.tempval{font-size:34px;font-weight:800;color:var(--accent)}
+/* attention */
+.awords{display:flex;flex-wrap:wrap;gap:7px;margin:14px 0}
+.aword{padding:10px 13px;border-radius:12px;background:var(--panel2);border:1px solid var(--line);color:var(--text);font-weight:700;font-size:16px;transition:background .25s}
+.aword.focus{outline:2px solid var(--lime);outline-offset:1px}
+/* flow */
+.step{display:flex;gap:13px;margin:14px 0;opacity:.35;transition:opacity .3s}
+.step.on{opacity:1}
+.step .dot{width:38px;height:38px;flex:0 0 38px;border-radius:50%;background:var(--panel2);border:2px solid var(--line);display:grid;place-items:center;font-weight:800;color:var(--muted)}
+.step.on .dot{background:var(--accent);color:#06251f;border-color:var(--accent)}
+.step .st{font-weight:800}
+.step .sd{color:var(--muted);font-size:15.5px}
+.doc{background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:13px 15px;margin:9px 0;font-size:15.5px}
+.doc .score{float:right;color:var(--accent);font-weight:800}
+.doc.hit{border-color:var(--accent)}
+.answer{background:#12312b;border:1px solid var(--accent);border-radius:14px;padding:15px;margin:12px 0;display:none}
+.answer.on{display:block}
+.src{color:var(--lime);font-size:14px;font-weight:700;margin-top:8px}
+/* graph */
+.graphbox{background:#0d1730;border:1px solid var(--line);border-radius:var(--radius);padding:10px;overflow:hidden}
+.graphbox svg{width:100%;height:auto;display:block}
+.node rect{fill:var(--panel2);stroke:var(--accent2);stroke-width:1.6;rx:12}
+.node text{fill:var(--text);font-size:13.5px;font-weight:800;text-anchor:middle}
+.node.lit rect{fill:var(--accent);stroke:var(--lime)}
+.node.lit text{fill:#06251f}
+.edge{stroke:#3d5686;stroke-width:2;fill:none;marker-end:url(#arr)}
+.edge.lit{stroke:var(--lime)}
+.elabel{fill:var(--muted);font-size:11.5px;font-weight:700}
+/* quiz */
+.quiz{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:18px;margin:20px 0}
+.quiz h3{margin-top:0}
+.q{margin:18px 0}
+.q .qt{font-weight:800;font-size:17.5px;margin-bottom:10px}
+.opt{display:block;width:100%;text-align:left;background:var(--panel2);border:1px solid var(--line);color:var(--text);border-radius:13px;padding:13px 15px;margin:8px 0;font-size:16px}
+.opt.right{border-color:var(--accent);background:#12312b}
+.opt.wrong{border-color:var(--pink);background:#33202b}
+.feed{display:none;border-radius:12px;padding:12px 14px;margin-top:10px;font-size:15.5px}
+.feed.on{display:block}
+.feed.good{background:#12312b;color:#b9f4e4}
+.feed.bad{background:#33202b;color:#ffd3e0}
+/* bottom nav */
+nav{position:fixed;left:0;right:0;bottom:0;z-index:30;background:rgba(13,22,40,.97);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+.navin{max-width:760px;margin:0 auto;display:flex}
+.navbtn{flex:1;background:none;color:var(--muted);padding:9px 1px 8px;font-size:10.5px;font-weight:700;display:flex;flex-direction:column;align-items:center;gap:3px;min-width:0}
+.navbtn svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.navbtn.on{color:var(--accent)}
+.navbtn .done-dot{width:6px;height:6px;border-radius:50%;background:transparent}
+.navbtn.fin .done-dot{background:var(--lime)}
+footer{color:var(--muted);font-size:14px;text-align:center;padding:26px 0 8px}
+@media(min-width:640px){h2{font-size:36px}body{font-size:18px}.navbtn{font-size:12px}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="head">
+    <div class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="#06251f" stroke-width="2.2" stroke-linecap="round"><circle cx="5" cy="12" r="2.4"/><circle cx="19" cy="6" r="2.4"/><circle cx="19" cy="18" r="2.4"/><path d="M7.2 10.8 16.8 7.2M7.2 13.2l9.6 3.6"/></svg></div>
+    <div><h1>How AI Works</h1><div class="sub">Tap. Try. Understand. No server needed.</div></div>
+  </div>
+  <div class="progress"><i id="progbar"></i></div>
+</div></header>
+
+<main class="wrap">
+
+<!-- HOME -->
+<section class="page" id="page-home">
+  <div class="eyebrow">Start here</div>
+  <h2>AI is not magic.<br>It is matching + probability.</h2>
+  <p class="big">You already built systems with databases, search and approvals. AI uses the same ideas, with numbers.</p>
+  <p>Six short modules. Each one: plain words, one thing to tap, three check questions. Your progress saves on this phone.</p>
+  <div class="modlist" id="modlist"></div>
+  <div class="note"><b>Honest note:</b> the numbers in this demo are simplified teaching numbers, made small so you can see them. Real models use billions of numbers. The ideas are the same.</div>
+  <button class="btn ghost" id="resetBtn">Reset my progress</button>
+  <footer>Works offline after first load. Progress stays in your browser.</footer>
+</section>
+
+<!-- 1 TOKENS -->
+<section class="page" id="page-m1">
+  <div class="eyebrow">Module 1 of 6</div>
+  <h2>How AI matches words</h2>
+  <p>AI does not read letters like you. It cuts text into pieces called <b class="hl">tokens</b>. One token is often a word, sometimes part of a word.</p>
+  <p>Then it does one job, again and again: <b class="hl">guess the next token</b>. It gives every possible next word a probability — a percent chance.</p>
+  <div class="card hot">
+    <h3 style="margin-top:0">Try it: build a sentence</h3>
+    <p class="muted">Tap a starting sentence, then tap the next word you like. Watch the percents change.</p>
+    <div class="row" id="seedRow"></div>
+    <div class="tokens" id="tokenRow"></div>
+    <div class="sentence" id="sentBox"></div>
+    <h3>Next word candidates</h3>
+    <div id="candBox"></div>
+    <button class="btn ghost small" id="restart1">Restart sentence</button>
+  </div>
+  <p>That is the whole secret of ChatGPT-style models: <b class="hl">next-word guessing, billions of times, trained on huge text</b>. Good guessing looks like understanding.</p>
+  <p>Like your calculator pages: input goes in, a ranked list comes out. Here the list is words with percents.</p>
+  <div class="quiz" data-quiz="m1"></div>
+</section>
+
+<!-- 2 EMBEDDINGS -->
+<section class="page" id="page-m2">
+  <div class="eyebrow">Module 2 of 6</div>
+  <h2>Embeddings: words get addresses</h2>
+  <p>Every word is stored as a list of numbers. That list is its <b class="hl">address</b> on a map. This is called an <b class="hl">embedding</b>.</p>
+  <p>Words with near meaning get near addresses. <b>Cat</b> lives near <b>dog</b>. <b>King</b> lives near <b>queen</b>. Far words, far addresses.</p>
+  <div class="card hot">
+    <h3 style="margin-top:0">Try it: tap a word on the map</h3>
+    <div class="mapbox"><svg id="mapSvg" viewBox="0 0 360 300" role="img" aria-label="Word map"></svg></div>
+    <div id="nearBox" style="margin-top:10px"></div>
+  </div>
+  <div class="card">
+    <h3 style="margin-top:0">The famous trick</h3>
+    <p class="big"><b>king − man + woman = queen</b></p>
+    <p>Addresses can do maths. Take king's address, remove "man", add "woman", and you land next to queen. Meaning became direction on the map.</p>
+    <button class="btn" id="vecBtn">Show it on the map</button>
+    <p class="coords" id="vecOut" style="margin-top:12px"></p>
+  </div>
+  <p>Real models: not 2 numbers per word, but <b class="hl">hundreds or thousands</b>. Same idea, bigger map. This is also how search finds "similar meaning", not just same spelling.</p>
+  <div class="quiz" data-quiz="m2"></div>
+</section>
+
+<!-- 3 TEMPERATURE -->
+<section class="page" id="page-m3">
+  <div class="eyebrow">Module 3 of 6</div>
+  <h2>Probability and temperature</h2>
+  <p>Remember the next-word percents? <b class="hl">Temperature</b> controls how brave the pick is.</p>
+  <p><b>Low temperature:</b> always pick the top word. Safe, boring, same answer every time.<br>
+  <b>High temperature:</b> lower words get a real chance. Creative, surprising, sometimes wrong.</p>
+  <div class="card hot">
+    <h3 style="margin-top:0">Try it: "The cat sat on the ___"</h3>
+    <div style="display:flex;align-items:baseline;gap:12px"><span class="tempval" id="tempVal">0.7</span><span class="muted" id="tempWord">balanced</span></div>
+    <input type="range" id="tempSlider" min="0" max="2" step="0.1" value="0.7" aria-label="Temperature">
+    <div class="row" style="justify-content:space-between"><span class="muted">0 = safe</span><span class="muted">2 = wild</span></div>
+    <div id="tempBox" style="margin-top:8px"></div>
+    <button class="btn" id="sampleBtn">Pick one word (sample)</button>
+    <p class="big" id="sampleOut" style="margin-top:12px"></p>
+  </div>
+  <p>For facts and code, teams use low temperature. For stories and ideas, higher. Same model, different bravery setting.</p>
+  <div class="quiz" data-quiz="m3"></div>
+</section>
+
+<!-- 4 ATTENTION -->
+<section class="page" id="page-m4">
+  <div class="eyebrow">Module 4 of 6</div>
+  <h2>Attention: which words matter?</h2>
+  <p>To guess the next word, AI must know which earlier words matter <b class="hl">right now</b>. That looking-back is called <b class="hl">attention</b>.</p>
+  <p>Example: "The animal didn't cross the street because <b>it</b> was too tired." What is "it"? The animal. Attention is how the model connects them.</p>
+  <div class="card hot">
+    <h3 style="margin-top:0">Try it: tap a word</h3>
+    <p class="muted">Brighter = this word is looking there more.</p>
+    <div class="awords" id="attBox"></div>
+    <p class="big" id="attOut">Tap "it" first.</p>
+  </div>
+  <p>Every word looks at other words with different strength. Many attention heads run at once — one tracks who, one tracks where, one tracks time. That is the "Transformer" idea inside modern AI.</p>
+  <div class="quiz" data-quiz="m4"></div>
+</section>
+
+<!-- 5 RAG -->
+<section class="page" id="page-m5">
+  <div class="eyebrow">Module 5 of 6</div>
+  <h2>RAG: search first, then answer</h2>
+  <p>AI alone can guess wrong with full confidence. <b class="hl">RAG</b> fixes that: first <b>search your documents</b>, then answer using what was found, with a source.</p>
+  <p>RAG = Retrieval-Augmented Generation. Plain words: <b class="hl">find, then write</b>.</p>
+  <div class="card hot">
+    <h3 style="margin-top:0">Try it: ask the clinic documents</h3>
+    <div class="row" id="ragQ"></div>
+    <div id="ragSteps" style="margin-top:14px"></div>
+    <div id="ragDocs"></div>
+    <div class="answer" id="ragAnswer"></div>
+  </div>
+  <p>You know this pattern: your sites search a database, then show the result. RAG is the same, except the "search" uses embeddings (Module 2) so it matches meaning, and the AI writes the final sentence.</p>
+  <div class="quiz" data-quiz="m5"></div>
+</section>
+
+<!-- 6 AGENTS -->
+<section class="page" id="page-m6">
+  <div class="eyebrow">Module 6 of 6</div>
+  <h2>Agents, LangGraph, help desk</h2>
+  <p>A chatbot only talks. An <b class="hl">agent</b> can act: it picks a tool, uses it, reads the result, and decides the next step. Loop until done.</p>
+  <div class="card hot">
+    <h3 style="margin-top:0">Try it: run the agent loop</h3>
+    <p class="muted">Task: "Book a cleaning for Ahmed tomorrow morning."</p>
+    <div id="agentSteps"></div>
+    <button class="btn" id="agentBtn">Run next step</button>
+  </div>
+  <h3>LangGraph: the map of steps</h3>
+  <p><b class="hl">LangGraph</b> draws the agent as boxes (<b>nodes</b>) and arrows (<b>edges</b>). Each box does one job. Arrows can branch: safe path, or human approval path. State — the shared notebook — travels box to box.</p>
+  <div class="graphbox"><svg id="graphSvg" viewBox="0 0 360 330" role="img" aria-label="LangGraph flow"></svg></div>
+  <button class="btn" id="graphBtn" style="margin-top:12px">Walk a ticket through the graph</button>
+  <p class="big" id="graphOut" style="margin-top:10px"></p>
+  <h3>Your help-desk demo, same shape</h3>
+  <p>Ticket comes in → classify (password? network? device?) → route to specialist → risky action waits for <b class="hl">human approval</b> → resolve → log everything. That is exactly the graph above. You already built this logic once. LangGraph is the standard frame for it.</p>
+  <div class="card">
+    <h3 style="margin-top:0">Try it: one ticket</h3>
+    <p class="big">"I forgot my password and I am locked out."</p>
+    <div id="hdSteps"></div>
+    <div class="row">
+      <button class="btn small" id="hdBtn">Next step</button>
+      <button class="btn ghost small" id="hdReset">Restart</button>
+    </div>
+  </div>
+  <div class="quiz" data-quiz="m6"></div>
+  <div class="card hot" id="finishCard" style="display:none">
+    <h3 style="margin-top:0">You finished all 6 modules</h3>
+    <p>Tokens → embeddings → probability → attention → RAG → agents. That is the full chain, in plain words. Next step when you are ready: rebuild your help-desk demo with LangGraph, one node at a time.</p>
+  </div>
+</section>
+
+</main>
+
+<nav><div class="navin" id="navin"></div></nav>
+
+<script>
+"use strict";
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+
+/* ---------- progress ---------- */
+const MODULES=[
+ {id:"m1",nav:"Words",title:"How AI matches words",desc:"Tokens and next-word guessing"},
+ {id:"m2",nav:"Map",title:"Embeddings: word addresses",desc:"Near words, near meaning"},
+ {id:"m3",nav:"Chance",title:"Probability and temperature",desc:"Safe pick or brave pick"},
+ {id:"m4",nav:"Focus",title:"Attention",desc:"Which words matter now"},
+ {id:"m5",nav:"RAG",title:"RAG: search, then answer",desc:"Answers with sources"},
+ {id:"m6",nav:"Agents",title:"Agents and LangGraph",desc:"Tools, nodes, help desk"},
+];
+let progress={};
+try{progress=JSON.parse(localStorage.getItem("aihow-progress")||"{}")}catch(e){progress={}}
+function save(){try{localStorage.setItem("aihow-progress",JSON.stringify(progress))}catch(e){}}
+function doneCount(){return MODULES.filter(m=>progress[m.id]).length}
+function paintProgress(){
+  $("#progbar").style.width=(doneCount()/MODULES.length*100)+"%";
+  $("#modlist").innerHTML=MODULES.map((m,i)=>`
+    <button class="mod ${progress[m.id]?"done":""}" data-go="${m.id}">
+      <span class="num">${progress[m.id]?"✓":i+1}</span>
+      <span><span class="t">${m.title}</span><br><span class="d">${m.desc}</span></span>
+      <span class="tick">${progress[m.id]?"Done":"Start"}</span>
+    </button>`).join("");
+  $$("#modlist [data-go]").forEach(b=>b.onclick=()=>go(b.dataset.go));
+  $$(".navbtn[data-go]").forEach(b=>b.classList.toggle("fin",!!progress[b.dataset.go]));
+  $("#finishCard").style.display=doneCount()===MODULES.length?"block":"none";
+}
+$("#resetBtn").onclick=()=>{progress={};save();paintProgress();go("home")};
+
+/* ---------- nav ---------- */
+const ICONS={
+ home:'<path d="M4 11 12 4l8 7"/><path d="M6 10v9h12v-9"/>',
+ m1:'<path d="M5 6h14M5 12h9M5 18h12"/>',
+ m2:'<circle cx="6" cy="18" r="2.2"/><circle cx="17" cy="7" r="2.2"/><circle cx="18" cy="17" r="2.2"/><path d="M8 16.5 15 9M8.2 18h7.6"/>',
+ m3:'<path d="M4 20V10M10 20V4M16 20v-8M21 20H3"/>',
+ m4:'<circle cx="12" cy="12" r="3.2"/><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/>',
+ m5:'<circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 5.5 5.5"/>',
+ m6:'<rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/><path d="M11 7.5h6a2 2 0 0 1 2 2V13M13 16.5H7a2 2 0 0 1-2-2V11"/>',
+};
+$("#navin").innerHTML=[{id:"home",nav:"Home"},...MODULES].map(m=>`
+ <button class="navbtn" data-go="${m.id}"><svg viewBox="0 0 24 24">${ICONS[m.id]}</svg>${m.nav}<span class="done-dot"></span></button>`).join("");
+function go(id){
+  $$(".page").forEach(p=>p.classList.toggle("on",p.id==="page-"+id));
+  $$(".navbtn").forEach(b=>b.classList.toggle("on",b.dataset.go===id));
+  window.scrollTo({top:0});
+}
+$$(".navbtn").forEach(b=>b.onclick=()=>go(b.dataset.go));
+
+/* ---------- quizzes ---------- */
+const QUIZ={
+ m1:[
+  {q:"What is a token?",o:["A coin you pay per word","A piece of text the model reads","A password for the AI"],a:1,why:"A token is a piece of text — often a word, sometimes part of one. The model reads and writes tokens."},
+  {q:"What does a language model do, again and again?",o:["Searches Google","Guesses the next token with percents","Copies from a database"],a:1,why:"One job repeated: guess the next token, with a probability for each candidate."},
+  {q:"The top candidate shows 62%. That means…",o:["It is always correct","The model thinks it is the most likely next word","62 people voted for it"],a:1,why:"62% is the model's belief, not a guarantee. Likely is not the same as true."},
+ ],
+ m2:[
+  {q:"An embedding is…",o:["A list of numbers = the word's address","A picture of the word","A hidden message"],a:0,why:"Numbers as an address. Near addresses mean near meaning."},
+  {q:"Which pair should sit closest on the map?",o:["Cat and dog","Cat and invoice","Dog and cement"],a:0,why:"Cat and dog share meaning space — animals, pets. The others live far away."},
+  {q:"king − man + woman lands near queen. This shows…",o:["The model memorised a list","Meaning works like direction in number space","Queens are stronger than kings"],a:1,why:"Directions on the map carry meaning. That is why address maths works."},
+ ],
+ m3:[
+  {q:"Temperature 0 means the model…",o:["Stops working","Picks the top word every time","Picks random words"],a:1,why:"Low temperature = greedy pick. Safe and repeatable. Good for facts and code."},
+  {q:"For a creative story, you would use…",o:["Higher temperature","Temperature 0","No temperature"],a:0,why:"Higher temperature gives lower words a chance — more surprise, more risk."},
+  {q:"High temperature risk is…",o:["Slower answers","Confident but wrong words","Bigger bills only"],a:1,why:"Brave picks can be wrong picks. Creativity and error come together."},
+ ],
+ m4:[
+  {q:"Attention answers which question?",o:["How loud is the text?","Which earlier words matter right now?","Who wrote this?"],a:1,why:"Attention weighs earlier words by importance for the current step."},
+  {q:"In the animal sentence, 'it' mostly looks at…",o:["street","animal","tired"],a:1,why:"'It' connects back to 'animal'. That link is attention doing its job."},
+  {q:"Many attention heads means…",o:["Many models fighting","Different heads track different links at once","Slower typing"],a:1,why:"One head tracks who, another where, another time — in parallel."},
+ ],
+ m5:[
+  {q:"RAG in plain words is…",o:["Find documents first, then write the answer","A faster chatbot","Training a new model"],a:0,why:"Retrieval first, generation second. Find, then write."},
+  {q:"Why add RAG to a chatbot?",o:["To make it funny","Answers use your documents, with sources","To remove the need for documents"],a:1,why:"Grounded answers: your data, your source shown. Less confident guessing."},
+  {q:"RAG search matches by…",o:["Exact spelling only","Meaning, using embeddings","File size"],a:1,why:"Embedding search finds near meaning, not just same words."},
+ ],
+ m6:[
+  {q:"An agent is different from a chatbot because it…",o:["Talks more","Uses tools and loops until done","Has a bigger screen"],a:1,why:"Pick tool, use it, read result, decide next step. That loop is the agent."},
+  {q:"In LangGraph, a node is…",o:["One box doing one job","A server in Lahore","A type of cable"],a:0,why:"Nodes are steps. Edges are arrows. State is the shared notebook."},
+  {q:"Risky action, like resetting a password, should…",o:["Run silently","Wait for human approval","Never be done"],a:1,why:"Human-in-the-loop: the graph pauses, a person approves, then it continues."},
+ ],
+};
+$$("[data-quiz]").forEach(box=>{
+  const id=box.dataset.quiz, qs=QUIZ[id];
+  let correct=new Set();
+  box.innerHTML="<h3>Check yourself</h3><p class='muted'>Wrong is fine. Read why, tap again.</p>"+
+   qs.map((item,qi)=>`<div class="q"><div class="qt">${qi+1}. ${item.q}</div>`+
+     item.o.map((o,oi)=>`<button class="opt" data-q="${qi}" data-o="${oi}">${o}</button>`).join("")+
+     `<div class="feed" id="feed-${id}-${qi}"></div></div>`).join("");
+  box.querySelectorAll(".opt").forEach(btn=>btn.onclick=()=>{
+    const qi=+btn.dataset.q, oi=+btn.dataset.o, item=qs[qi], feed=box.querySelector("#feed-"+id+"-"+qi);
+    if(oi===item.a){
+      btn.classList.add("right"); btn.classList.remove("wrong");
+      feed.className="feed on good"; feed.textContent="Correct. "+item.why;
+      correct.add(qi);
+      if(correct.size===qs.length && !progress[id]){progress[id]=true;save();paintProgress();
+        feed.textContent+="  Module complete — saved on this phone.";}
+    }else{
+      btn.classList.add("wrong");
+      feed.className="feed on bad"; feed.textContent="Not quite. Hint: "+item.why+" Try again.";
+    }
+  });
+});
+
+/* ---------- module 1: tokens ---------- */
+const NEXT={
+ "The cat sat on the":[["mat",46],["floor",22],["sofa",15],["roof",9],["moon",3]],
+ "The cat sat on the mat":[["and",38],[".",30],["quietly",14],["sleeping",10]],
+ "The cat sat on the floor":[["and",40],[".",28],["near",16],["watching",8]],
+ "The cat sat on the sofa":[["and",36],[".",30],["beside",18],["sleeping",9]],
+ "The cat sat on the roof":[["and",34],["watching",24],[".",20],["waiting",12]],
+ "The cat sat on the moon":[["and",30],["smiling",26],[".",18],["dreaming",14]],
+ "I need to book a":[["appointment",44],["cleaning",26],["checkup",18],["taxi",7]],
+ "I need to book a appointment":[["tomorrow",42],["today",30],["please",16],[".",8]],
+ "I need to book a cleaning":[["tomorrow",40],["today",28],["please",18],[".",8]],
+ "I need to book a checkup":[["tomorrow",44],["today",26],["please",16],[".",8]],
+ "I need to book a taxi":[["now",46],["tomorrow",24],["please",18],[".",7]],
+ "The price of the house is":[["rising",34],["falling",26],["high",20],["stable",12]],
+ "The price of the house is rising":[["fast",36],["slowly",28],["again",18],[".",12]],
+ "The price of the house is falling":[["fast",34],["slowly",30],["again",16],[".",12]],
+ "The price of the house is high":[["today",32],["now",28],[".",22],["here",10]],
+ "The price of the house is stable":[["now",38],["today",28],[".",20],["here",8]],
+};
+const SEEDS=["The cat sat on the","I need to book a","The price of the house is"];
+let sent=SEEDS[0];
+function tokenize(s){return s.replace(/([.,!?])/g," $1").split(/\s+/).filter(Boolean)}
+function paintSent(){
+  $("#tokenRow").innerHTML=tokenize(sent).map(t=>`<span class="tok">${t}</span>`).join("");
+  $("#sentBox").innerHTML=sent.replace(/ \./g,".")+' <span class="cursor">▍</span>';
+  const cands=NEXT[sent];
+  $("#candBox").innerHTML=cands?cands.map(([w,p])=>`
+    <button class="cand" data-w="${w}"><span class="top"><span>${w}</span><span>${p}%</span></span>
+    <span class="bar"><i style="width:${p}%"></i></span></button>`).join("")
+    :`<p class="big">Sentence complete. Notice: every step was only a guess with percents.</p>`;
+  $$("#candBox .cand").forEach(b=>b.onclick=()=>{sent+=" "+b.dataset.w;paintSent()});
+}
+$("#seedRow").innerHTML=SEEDS.map((s,i)=>`<button class="chip ${i===0?"sel":""}" data-seed="${s}">${s}…</button>`).join("");
+$$("#seedRow .chip").forEach(c=>c.onclick=()=>{
+  $$("#seedRow .chip").forEach(x=>x.classList.remove("sel"));c.classList.add("sel");
+  sent=c.dataset.seed;paintSent();
+});
+$("#restart1").onclick=()=>{sent=$("#seedRow .chip.sel").dataset.seed;paintSent()};
+paintSent();
+
+/* ---------- module 2: embeddings ---------- */
+const WORDS=[
+ ["cat",70,70],["dog",105,95],["puppy",130,70],["kitten",55,105],
+ ["king",255,60],["queen",300,95],["man",230,110],["woman",275,140],
+ ["doctor",80,215],["nurse",120,240],["clinic",55,255],["patient",150,215],
+ ["house",265,230],["roof",305,205],["wall",235,260],["price",300,265],
+];
+const W=Object.fromEntries(WORDS.map(([w,x,y])=>[w,[x,y]]));
+let mapSel="cat", vecPoint=null;
+function paintMap(){
+  const lines=vecPoint?`<line x1="${W.king[0]}" y1="${W.king[1]}" x2="${vecPoint[0]}" y2="${vecPoint[1]}" stroke="#c6f16d" stroke-width="2.5" stroke-dasharray="5 4"/>
+    <circle cx="${vecPoint[0]}" cy="${vecPoint[1]}" r="9" fill="none" stroke="#c6f16d" stroke-width="2.5"/>`:"";
+  $("#mapSvg").innerHTML=`
+   ${[60,120,180,240,300].map(x=>`<line x1="${x}" y1="0" x2="${x}" y2="300" stroke="#1b2c4d"/>`).join("")}
+   ${[60,120,180,240].map(y=>`<line x1="0" y1="${y}" x2="360" y2="${y}" stroke="#1b2c4d"/>`).join("")}
+   ${lines}
+   ${WORDS.map(([w,x,y])=>`<g class="pt ${w===mapSel?"sel":""}" data-w="${w}">
+     <circle cx="${x}" cy="${y}" r="17"/><text x="${x}" y="${y+4}" text-anchor="middle" font-size="${w.length>6?10.5:12.5}">${w}</text></g>`).join("")}`;
+  $$("#mapSvg .pt").forEach(g=>g.onclick=()=>{mapSel=g.dataset.w;paintMap()});
+  const [sx,sy]=W[mapSel];
+  const near=WORDS.filter(([w])=>w!==mapSel)
+    .map(([w,x,y])=>[w,Math.round(Math.hypot(x-sx,y-sy))])
+    .sort((a,b)=>a[1]-b[1]).slice(0,4);
+  $("#nearBox").innerHTML=`<p><b class="hl">${mapSel}</b> <span class="coords">address ≈ [${(sx/50).toFixed(1)}, ${(sy/50).toFixed(1)}]</span></p>
+   <p class="muted">Nearest neighbours = nearest meaning:</p>`+
+   near.map(([w,d])=>`<div class="near"><span>${w}</span><span class="muted">distance ${d}</span></div>`).join("");
+}
+paintMap();
+$("#vecBtn").onclick=()=>{
+  vecPoint=[W.king[0]-W.man[0]+W.woman[0], W.king[1]-W.man[1]+W.woman[1]];
+  mapSel="queen";paintMap();
+  $("#vecOut").textContent=`king [${W.king}] − man [${W.man}] + woman [${W.woman}] = [${vecPoint}] → lands on queen [${W.queen}]`;
+  document.querySelector("#page-m2 .mapbox").scrollIntoView({behavior:"smooth",block:"center"});
+};
+
+/* ---------- module 3: temperature ---------- */
+const LOGITS=[["mat",3.2],["floor",2.4],["sofa",1.9],["roof",1.2],["moon",0.1]];
+function tempDist(t){
+  const tt=Math.max(t,0.05);
+  const ex=LOGITS.map(([w,l])=>[w,Math.exp(l/tt)]);
+  const sum=ex.reduce((s,[,v])=>s+v,0);
+  return ex.map(([w,v])=>[w,v/sum*100]);
+}
+function paintTemp(){
+  const t=parseFloat($("#tempSlider").value);
+  $("#tempVal").textContent=t.toFixed(1);
+  $("#tempWord").textContent=t<0.3?"safe — top word almost always":t<0.9?"balanced":t<1.5?"creative":"wild — moon gets a chance";
+  $("#tempBox").innerHTML=tempDist(t).map(([w,p])=>`
+   <div class="cand" style="cursor:default"><span class="top"><span>${w}</span><span>${p<0.1?"<0.1":p.toFixed(1)}%</span></span>
+   <span class="bar"><i style="width:${Math.max(p,1)}%"></i></span></div>`).join("");
+}
+$("#tempSlider").oninput=paintTemp; paintTemp();
+$("#sampleBtn").onclick=()=>{
+  const t=parseFloat($("#tempSlider").value), dist=tempDist(t);
+  let r=Math.random()*100, pick=dist[dist.length-1][0];
+  for(const [w,p] of dist){if(r<p){pick=w;break}r-=p}
+  $("#sampleOut").innerHTML=`Picked: <b class="hl">${pick}</b> — "The cat sat on the ${pick}." Tap again, watch it change${t<0.3?" (at low temperature, it almost never does)":""}.`;
+};
+
+/* ---------- module 4: attention ---------- */
+const SENT=["The","animal","didn't","cross","the","street","because","it","was","too","tired"];
+const ATT={
+ "it":{animal:72,tired:12,street:6,cross:5,because:5},
+ "animal":{cross:34,street:26,tired:20,The:8,"didn't":12},
+ "cross":{animal:38,street:34,"didn't":16,because:12},
+ "tired":{animal:44,it:28,too:16,was:12},
+ "street":{cross:40,animal:24,the:18,because:18},
+};
+function paintAtt(focus){
+  const weights=ATT[focus]||{};
+  $("#attBox").innerHTML=SENT.map(w=>{
+    const p=weights[w]||0;
+    const bg=p?`background:rgba(56,225,198,${0.12+p/110});border-color:var(--accent)`:"";
+    return `<button class="aword ${w===focus?"focus":""}" data-w="${w}" style="${bg}">${w}${p?` <small>${p}%</small>`:""}</button>`;
+  }).join("");
+  $$("#attBox .aword").forEach(b=>b.onclick=()=>paintAtt(b.dataset.w));
+  const top=Object.entries(weights).sort((a,b)=>b[1]-a[1])[0];
+  $("#attOut").innerHTML=top
+    ?`"<b class="hl">${focus}</b>" looks most at "<b class="hl">${top[0]}</b>" (${top[1]}%). ${focus==="it"?"So 'it' means the animal, not the street.":""}`
+    :`"<b class="hl">${focus}</b>" — try "it", "animal", "cross", "tired" for clear links.`;
+}
+paintAtt("it");
+
+/* ---------- module 5: RAG ---------- */
+const RAG=[
+ {q:"What are clinic hours?",docs:[["Clinic hours: Mon–Sat, 3 PM to 9 PM.",94],["Smile Trio offer: PKR 18,000, book by 31 Dec.",41],["Parking is available near the building.",18]],
+  a:"The clinic is open Monday to Saturday, 3 PM to 9 PM.",src:"Source: Clinic hours document (94% match)"},
+ {q:"How much is cleaning?",docs:[["Cleaning and polish: PKR 4,000. Scaling included.",91],["Smile Trio offer: PKR 18,000, book by 31 Dec.",52],["Clinic hours: Mon–Sat, 3 PM to 9 PM.",22]],
+  a:"Cleaning and polish costs PKR 4,000, scaling included.",src:"Source: Price list document (91% match)"},
+ {q:"Can I book on WhatsApp?",docs:[["Book on WhatsApp or call the clinic number.",89],["Clinic hours: Mon–Sat, 3 PM to 9 PM.",35],["Parking is available near the building.",15]],
+  a:"Yes — you can book on WhatsApp or call the clinic.",src:"Source: Booking document (89% match)"},
+];
+$("#ragQ").innerHTML=RAG.map((r,i)=>`<button class="chip" data-i="${i}">${r.q}</button>`).join("");
+$$("#ragQ .chip").forEach(c=>c.onclick=()=>{
+  $$("#ragQ .chip").forEach(x=>x.classList.remove("sel"));c.classList.add("sel");
+  const r=RAG[+c.dataset.i];
+  const steps=["Question becomes an embedding (Module 2)","Search documents by meaning","Best matches come back with scores","AI writes answer using only those documents"];
+  $("#ragSteps").innerHTML=steps.map((s,i)=>`<div class="step" id="rs${i}"><span class="dot">${i+1}</span><span><span class="st">${s}</span></span></div>`).join("");
+  $("#ragDocs").innerHTML=""; $("#ragAnswer").className="answer"; $("#ragAnswer").innerHTML="";
+  steps.forEach((_,i)=>setTimeout(()=>{
+    $("#rs"+i).classList.add("on");
+    if(i===2)$("#ragDocs").innerHTML=r.docs.map(([d,s],di)=>`<div class="doc ${di===0?"hit":""}"><span class="score">${s}%</span>${d}</div>`).join("");
+    if(i===3){const a=$("#ragAnswer");a.className="answer on";a.innerHTML=`<b>Answer:</b> ${r.a}<div class="src">${r.src}</div>`}
+  },450*(i+1)));
+});
+
+/* ---------- module 6: agents ---------- */
+const AGENT=[
+ ["Think","I need Ahmed's record and tomorrow's free slots."],
+ ["Tool: search_patient","Found: Ahmed R., last visit 6 months ago."],
+ ["Tool: check_slots","Tomorrow morning free: 10:00, 11:30."],
+ ["Think","Pick 10:00, earliest. Book it."],
+ ["Tool: book_appointment","Booked: Ahmed, tomorrow 10:00, cleaning."],
+ ["Reply","Done. Confirmation sent on WhatsApp."],
+];
+let agentI=0;
+function paintAgent(){
+  $("#agentSteps").innerHTML=AGENT.map(([t,d],i)=>`
+   <div class="step ${i<agentI?"on":""}"><span class="dot">${i+1}</span>
+   <span><span class="st">${t}</span><br><span class="sd">${i<agentI?d:"…"}</span></span></div>`).join("");
+  $("#agentBtn").textContent=agentI>=AGENT.length?"Loop finished — tap to restart":"Run next step";
+}
+$("#agentBtn").onclick=()=>{agentI=agentI>=AGENT.length?0:agentI+1;paintAgent()};
+paintAgent();
+
+const NODES=[
+ ["start","Ticket in",180,32],["classify","Classify",180,92],
+ ["route","Route to specialist",180,152],["approve","Human approval",95,222],
+ ["resolve","Resolve + log",265,222],["done","Done",180,292],
+];
+const EDGES=[["start","classify",""],["classify","route",""],["route","approve","risky"],["route","resolve","safe"],["approve","resolve","approved"],["resolve","done",""]];
+const NP=Object.fromEntries(NODES.map(([id,,x,y])=>[id,[x,y]]));
+let graphI=-1;
+function paintGraph(){
+  const lit=NODES[graphI]?NODES[graphI][0]:null;
+  $("#graphSvg").innerHTML=`<defs><marker id="arr" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#7cc4ff"/></marker></defs>`+
+   EDGES.map(([a,b,label])=>{
+     const [x1,y1]=NP[a],[x2,y2]=NP[b];
+     const mx=(x1+x2)/2,my=(y1+y2)/2;
+     const d=y1===y2?`M${x1+74} ${y1} L${x2-76} ${y2}`:`M${x1} ${y1+20} L${x2} ${y2-22}`;
+     return `<path class="edge" d="${d}"/>${label?`<text class="elabel" x="${mx+8}" y="${my}">${label}</text>`:""}`;
+   }).join("")+
+   NODES.map(([id,label,x,y])=>`<g class="node ${id===lit?"lit":""}">
+     <rect x="${x-72}" y="${y-20}" width="144" height="40" rx="12"/><text x="${x}" y="${y+5}">${label}</text></g>`).join("");
+}
+paintGraph();
+const GRAPH_WALK=[
+ "Ticket arrives: 'Password locked.' State notebook starts.",
+ "Classify node: type = identity, risk = medium.",
+ "Route node: goes to Identity specialist. Risky, so approval path.",
+ "Human approval node: graph pauses. Admin taps Approve.",
+ "Resolve node: password reset sent, everything logged.",
+ "Done. State saved — full history of every step.",
+];
+$("#graphBtn").onclick=()=>{
+  graphI=(graphI+1)%NODES.length;paintGraph();
+  $("#graphOut").textContent=GRAPH_WALK[graphI];
+  $("#graphBtn").textContent=graphI===NODES.length-1?"Walk again":"Next node";
+};
+
+const HD=[
+ ["Ticket in","'I forgot my password and I am locked out.'"],
+ ["Classify","Identity problem. Risk: medium — password reset."],
+ ["Route","Identity specialist agent. Not network, not device."],
+ ["Approval","Human approves the reset. Agent cannot do it alone."],
+ ["Resolve","Reset link sent. Ticket closed."],
+ ["Log","Who, what, when, approved by whom — saved for audit."],
+];
+let hdI=0;
+function paintHd(){
+  $("#hdSteps").innerHTML=HD.map(([t,d],i)=>`
+   <div class="step ${i<hdI?"on":""}"><span class="dot">${i+1}</span>
+   <span><span class="st">${t}</span><br><span class="sd">${i<hdI?d:"…"}</span></span></div>`).join("");
+  $("#hdBtn").textContent=hdI>=HD.length?"Finished":"Next step";
+}
+$("#hdBtn").onclick=()=>{if(hdI<HD.length)hdI++;paintHd()};
+$("#hdReset").onclick=()=>{hdI=0;paintHd()};
+paintHd();
+
+paintProgress();
+go(["home",...MODULES.map(m=>m.id)].includes(location.hash.slice(1))?location.hash.slice(1):"home");
+</script>
+</body>
+</html>
