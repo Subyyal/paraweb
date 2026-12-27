@@ -1,636 +1,206 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>How AI Works — Interactive Demo</title>
-<meta name="description" content="Learn tokens, embeddings, probability, attention, RAG and agents by tapping, not reading.">
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI Agents — Only What Is Actually Needed</title><meta name="description" content="Easy step-by-step AI and LangGraph learning with examples, numbers, code and one portfolio demo.">
 <style>
-:root{
-  --bg:#0b1220; --panel:#111c30; --panel2:#16233c; --line:#24365a;
-  --text:#eef3ff; --muted:#a9b8d6; --accent:#38e1c6; --accent2:#7cc4ff;
-  --lime:#c6f16d; --amber:#ffc46b; --pink:#ff8fb3; --radius:18px;
-}
-*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
-html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:17px;line-height:1.55;padding-bottom:96px;overflow-x:hidden}
-.wrap{max-width:760px;margin:0 auto;padding:0 16px}
-header{position:sticky;top:0;z-index:20;background:rgba(11,18,32,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-.head{display:flex;align-items:center;gap:12px;padding:14px 0 10px}
-.logo{width:42px;height:42px;flex:0 0 42px;border-radius:12px;background:linear-gradient(135deg,var(--accent),var(--accent2));display:grid;place-items:center}
-.logo svg{width:26px;height:26px}
-h1{font-size:22px;line-height:1.15;letter-spacing:-.02em}
-.sub{color:var(--muted);font-size:13.5px}
-.progress{height:8px;background:var(--panel2);border-radius:99px;overflow:hidden;margin:4px 0 14px}
-.progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--lime));border-radius:99px;transition:width .4s}
-.page{display:none;padding:22px 0 10px;animation:fade .25s ease}
-.page.on{display:block}
-@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
-.eyebrow{color:var(--accent);font-weight:700;font-size:13px;letter-spacing:.12em;text-transform:uppercase}
-h2{font-size:30px;line-height:1.15;letter-spacing:-.02em;margin:6px 0 10px}
-h3{font-size:20px;margin:22px 0 8px}
-p{color:#d7e1f5;margin:8px 0}
-.muted{color:var(--muted)}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:18px;margin:16px 0}
-.card.hot{border-color:var(--accent);background:linear-gradient(160deg,#12283a,#111c30)}
-.big{font-size:19px}
-b.hl{color:var(--lime)}
-.note{border-left:4px solid var(--amber);background:#1d2436;border-radius:0 12px 12px 0;padding:12px 14px;margin:14px 0;font-size:15.5px;color:#ffe2b0}
-button{font:inherit;cursor:pointer;border:0}
-.btn{background:var(--accent);color:#06251f;font-weight:800;border-radius:14px;padding:14px 20px;font-size:17px;width:100%}
-.btn:active{transform:scale(.985)}
-.btn.ghost{background:var(--panel2);color:var(--text);border:1px solid var(--line)}
-.btn.small{width:auto;padding:10px 16px;font-size:15px;border-radius:12px}
-.row{display:flex;gap:10px;flex-wrap:wrap}
-.chip{background:var(--panel2);border:1px solid var(--line);color:var(--text);border-radius:99px;padding:9px 15px;font-size:15px;font-weight:600}
-.chip.sel{background:var(--accent);color:#06251f;border-color:var(--accent)}
-.modlist{display:grid;gap:12px;margin:18px 0}
-.mod{display:flex;gap:14px;align-items:center;text-align:left;width:100%;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:16px;color:var(--text)}
-.mod .num{width:46px;height:46px;flex:0 0 46px;border-radius:14px;background:var(--panel2);display:grid;place-items:center;font-weight:800;font-size:19px;color:var(--accent2)}
-.mod.done .num{background:var(--accent);color:#06251f}
-.mod .t{font-weight:800;font-size:18px;line-height:1.25}
-.mod .d{color:var(--muted);font-size:14.5px}
-.mod .tick{margin-left:auto;color:var(--accent);font-weight:800;font-size:14px;white-space:nowrap}
-/* tokens */
-.tokens{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0}
-.tok{padding:7px 11px;border-radius:10px;font-weight:700;font-size:16px;border:1px solid var(--line);background:var(--panel2)}
-.tok:nth-child(4n+1){color:var(--accent)} .tok:nth-child(4n+2){color:var(--accent2)}
-.tok:nth-child(4n+3){color:var(--lime)} .tok:nth-child(4n){color:var(--amber)}
-.sentence{font-size:21px;font-weight:700;line-height:1.45;background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:16px;min-height:64px}
-.sentence .cursor{color:var(--accent);animation:blink 1s infinite}
-@keyframes blink{50%{opacity:0}}
-.cand{display:block;width:100%;text-align:left;background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:9px 0;color:var(--text)}
-.cand .top{display:flex;justify-content:space-between;font-weight:800;font-size:17px}
-.bar{height:10px;background:#0b1220;border-radius:99px;margin-top:8px;overflow:hidden}
-.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--accent2),var(--accent));border-radius:99px;transition:width .35s}
-.cand:active{border-color:var(--accent)}
-/* map */
-.mapbox{background:#0d1730;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
-.mapbox svg{width:100%;height:auto;display:block}
-.pt{cursor:pointer}
-.pt circle{fill:var(--panel2);stroke:var(--accent2);stroke-width:1.6}
-.pt text{fill:var(--text);font-size:13px;font-weight:700}
-.pt.sel circle{fill:var(--accent);stroke:var(--lime)}
-.pt.sel text{fill:#06251f}
-.near{display:flex;justify-content:space-between;padding:10px 4px;border-bottom:1px solid var(--line);font-size:16px}
-.near:last-child{border-bottom:0}
-.coords{font-family:ui-monospace,Menlo,monospace;color:var(--accent);font-size:15px;word-break:break-all}
-/* slider */
-input[type=range]{width:100%;height:44px;accent-color:var(--accent)}
-.tempval{font-size:34px;font-weight:800;color:var(--accent)}
-/* attention */
-.awords{display:flex;flex-wrap:wrap;gap:7px;margin:14px 0}
-.aword{padding:10px 13px;border-radius:12px;background:var(--panel2);border:1px solid var(--line);color:var(--text);font-weight:700;font-size:16px;transition:background .25s}
-.aword.focus{outline:2px solid var(--lime);outline-offset:1px}
-/* flow */
-.step{display:flex;gap:13px;margin:14px 0;opacity:.35;transition:opacity .3s}
-.step.on{opacity:1}
-.step .dot{width:38px;height:38px;flex:0 0 38px;border-radius:50%;background:var(--panel2);border:2px solid var(--line);display:grid;place-items:center;font-weight:800;color:var(--muted)}
-.step.on .dot{background:var(--accent);color:#06251f;border-color:var(--accent)}
-.step .st{font-weight:800}
-.step .sd{color:var(--muted);font-size:15.5px}
-.doc{background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:13px 15px;margin:9px 0;font-size:15.5px}
-.doc .score{float:right;color:var(--accent);font-weight:800}
-.doc.hit{border-color:var(--accent)}
-.answer{background:#12312b;border:1px solid var(--accent);border-radius:14px;padding:15px;margin:12px 0;display:none}
-.answer.on{display:block}
-.src{color:var(--lime);font-size:14px;font-weight:700;margin-top:8px}
-/* graph */
-.graphbox{background:#0d1730;border:1px solid var(--line);border-radius:var(--radius);padding:10px;overflow:hidden}
-.graphbox svg{width:100%;height:auto;display:block}
-.node rect{fill:var(--panel2);stroke:var(--accent2);stroke-width:1.6;rx:12}
-.node text{fill:var(--text);font-size:13.5px;font-weight:800;text-anchor:middle}
-.node.lit rect{fill:var(--accent);stroke:var(--lime)}
-.node.lit text{fill:#06251f}
-.edge{stroke:#3d5686;stroke-width:2;fill:none;marker-end:url(#arr)}
-.edge.lit{stroke:var(--lime)}
-.elabel{fill:var(--muted);font-size:11.5px;font-weight:700}
-/* quiz */
-.quiz{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:18px;margin:20px 0}
-.quiz h3{margin-top:0}
-.q{margin:18px 0}
-.q .qt{font-weight:800;font-size:17.5px;margin-bottom:10px}
-.opt{display:block;width:100%;text-align:left;background:var(--panel2);border:1px solid var(--line);color:var(--text);border-radius:13px;padding:13px 15px;margin:8px 0;font-size:16px}
-.opt.right{border-color:var(--accent);background:#12312b}
-.opt.wrong{border-color:var(--pink);background:#33202b}
-.feed{display:none;border-radius:12px;padding:12px 14px;margin-top:10px;font-size:15.5px}
-.feed.on{display:block}
-.feed.good{background:#12312b;color:#b9f4e4}
-.feed.bad{background:#33202b;color:#ffd3e0}
-/* bottom nav */
-nav{position:fixed;left:0;right:0;bottom:0;z-index:30;background:rgba(13,22,40,.97);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
-.navin{max-width:760px;margin:0 auto;display:flex}
-.navbtn{flex:1;background:none;color:var(--muted);padding:9px 1px 8px;font-size:10.5px;font-weight:700;display:flex;flex-direction:column;align-items:center;gap:3px;min-width:0}
-.navbtn svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
-.navbtn.on{color:var(--accent)}
-.navbtn .done-dot{width:6px;height:6px;border-radius:50%;background:transparent}
-.navbtn.fin .done-dot{background:var(--lime)}
-footer{color:var(--muted);font-size:14px;text-align:center;padding:26px 0 8px}
-@media(min-width:640px){h2{font-size:36px}body{font-size:18px}.navbtn{font-size:12px}}
-.recap{border:1px dashed var(--accent);border-radius:14px;padding:12px 14px;margin:14px 0;background:rgba(56,225,198,.06)}
-.recap b{color:var(--accent)}
-</style>
-</head>
-<body>
-<header><div class="wrap">
-  <div class="head">
-    <div class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="#06251f" stroke-width="2.2" stroke-linecap="round"><circle cx="5" cy="12" r="2.4"/><circle cx="19" cy="6" r="2.4"/><circle cx="19" cy="18" r="2.4"/><path d="M7.2 10.8 16.8 7.2M7.2 13.2l9.6 3.6"/></svg></div>
-    <div><h1>How AI Works</h1><div class="sub">Tap. Try. Understand. No server needed.</div></div>
-  </div>
-  <div class="progress"><i id="progbar"></i></div>
-</div></header>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#0b1220;color:#e8eefc;line-height:1.55}
+a{color:#7dd3fc}header{padding:28px 18px 10px;max-width:860px;margin:auto}h1{font-size:clamp(28px,6vw,44px);line-height:1.1;margin:8px 0}h2{font-size:26px;margin:6px 0 10px}h3{margin:18px 0 6px;color:#bae6fd}
+main{max-width:860px;margin:auto;padding:12px 16px 70px}.card{background:#121c31;border:1px solid #24365c;border-radius:18px;padding:20px;margin:18px 0}
+.remember{background:#172a4a;border-left:5px solid #38bdf8;padding:12px 14px;border-radius:10px}.example{background:#13251c;border:1px solid #245c3d;padding:14px;border-radius:12px;margin:12px 0}
+.warn{background:#2b1d12;border:1px solid #7c4a1e;padding:12px;border-radius:12px}.boss{background:#24163d;border:1px solid #5b3ea8;padding:12px;border-radius:12px}
+code,pre{font-family:ui-monospace,Consolas,monospace}pre{background:#070d18;border:1px solid #24365c;border-radius:12px;padding:14px;overflow:auto;font-size:13px;line-height:1.45;color:#dbeafe}
+.bar{height:12px;background:#1e293b;border-radius:99px;overflow:hidden}.fill{height:100%;background:linear-gradient(90deg,#38bdf8,#34d399);border-radius:99px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.pill{display:inline-block;padding:4px 10px;border:1px solid #33507f;border-radius:99px;font-size:13px;color:#bae6fd}
+button{background:#0ea5e9;color:#fff;border:0;border-radius:12px;padding:11px 15px;font-weight:700;cursor:pointer}button.alt{background:#1e3a5f}button:active{transform:scale(.98)}
+.quiz button{display:block;width:100%;text-align:left;margin:8px 0;background:#1e3a5f}.quiz button.right{background:#166534}.quiz button.wrong{background:#7f1d1d}
+table{width:100%;border-collapse:collapse;margin:10px 0}td,th{border:1px solid #2b4168;padding:9px;text-align:left}th{background:#172a4a}
+nav{display:flex;gap:8px;overflow:auto;padding:10px 0}nav a{white-space:nowrap;text-decoration:none;background:#16263f;padding:8px 12px;border-radius:99px}
+.small{color:#a8b8d8;font-size:14px}.big{font-size:20px}.step{border-left:3px solid #334155;padding-left:14px;margin:12px 0}.done{color:#86efac;font-weight:700}
+input[type=range]{width:100%}@media(max-width:560px){.card{padding:16px}pre{font-size:12px}}
+</style></head><body>
+<header><span class="pill">January path · AI + LangGraph only</span>
+<h1>Easy to learn.<br>Only what is actually needed.</h1>
+<p class="big">Goal: build <b>one real agent demo</b> you can show in an interview — honestly, with proof.</p>
+<p>No deep-learning maths. No research. No 100 tools. Just: Python needed → LLM → prompts → RAG → tools → LangGraph → checks → demo.</p>
+<div class="example"><b>Example end result:</b> “I built a help-desk agent. It reads a ticket, searches help docs, checks account status with a tool, asks a human before a risky reset, logs every step, and passes 18 of 20 test cases.”<br><b>That sentence is experience.</b></div>
+<div class="row"><b>Progress</b><span id="progText">0 / 9 chapters</span></div><div class="bar"><div class="fill" id="progFill" style="width:0%"></div></div>
+<nav><a href="#c0">0 Map</a><a href="#c1">1 Python</a><a href="#c2">2 LLM</a><a href="#c3">3 Prompt</a><a href="#c4">4 RAG</a><a href="#c5">5 Tools</a><a href="#c6">6 LangGraph</a><a href="#c7">7 Checks</a><a href="#c8">8 Demo</a></nav>
+<p class="small">How to use: one chapter a day is enough. Read example → do mission → answer check → tick done. Progress saves on this phone.</p></header>
+<main>
 
-<main class="wrap">
+<section class="card" id="c0"><span class="pill">Chapter 0</span><h2>The map — 5 layers</h2>
+<p class="remember"><b>Remember:</b> nothing before this. Start here every time you forget.</p>
+<table><tr><th>Layer</th><th>Plain meaning</th><th>Example</th></tr>
+<tr><td>1 Model</td><td>Brain that predicts text</td><td>“Cat sat on the ___” → mat 62%</td></tr>
+<tr><td>2 Data</td><td>Your documents, searched first</td><td>Help doc: “Reset link expires in 15 min”</td></tr>
+<tr><td>3 Agent</td><td>Model + tools + loop</td><td>Check account → decide → act → verify</td></tr>
+<tr><td>4 Product</td><td>Screen, login, approval, logs</td><td>Human clicks Approve before reset</td></tr>
+<tr><td>5 Checks</td><td>Tests proving it works</td><td>20 tickets, 18 correct = 90%</td></tr></table>
+<div class="example"><b>Worked journey:</b> User: “Locked out.” → Agent searches doc (15-min rule) → tool says account locked = true, failed tries = 5 → risky reset needs human → human approves → reset sent → log saved. <b>Numbers:</b> 1 ticket, 3 tools, 1 approval, 6 log lines, 40 seconds.</div>
+<p><b>Not needed now:</b> training models, deep-learning maths, fine-tuning, research papers. Companies mostly need people who <b>build reliable systems on top of models</b>.</p>
+<div class="boss"><b>Interview line:</b> “I build agent systems: model, data, tools, approval, and evaluation — not just prompts.”</div>
+<div class="quiz" data-q="What makes an agent different from a chatbot?" data-a="It can use tools and act in a loop" data-o="It writes longer answers|It can use tools and act in a loop|It has a nicer screen"></div>
+<button onclick="done(0,this)">Mission done: I can say the 5 layers</button></section>
 
-<!-- HOME -->
-<section class="page" id="page-home">
-  <div class="eyebrow">Start here</div>
-  <h2>AI is not magic.<br>It is matching + probability.</h2>
-  <p class="big">You already built systems with databases, search and approvals. AI uses the same ideas, with numbers.</p>
-  <p>Six short modules. Each one: plain words, one thing to tap, three check questions. Your progress saves on this phone.</p>
-  <div class="modlist" id="modlist"></div>
-  <div class="note"><b>Honest note:</b> the numbers in this demo are simplified teaching numbers, made small so you can see them. Real models use billions of numbers. The ideas are the same.</div>
-  <button class="btn ghost" id="resetBtn">Reset my progress</button>
-  <footer>Works offline after first load. Progress stays in your browser.</footer>
-</section>
+<section class="card" id="c1"><span class="pill">Chapter 1</span><h2>Python — only the needed parts</h2>
+<p class="remember"><b>Remember:</b> Chapter 0 — agent = model + data + tools + approval + checks. Python is the glue holding them.</p>
+<p>You need 6 things: variables, lists/dicts, functions, if/loop, JSON, API calls. Example with numbers moving:</p>
+<pre>ticket = {"user": "Ahmed", "problem": "locked out", "tries": 5}
 
-<!-- 1 TOKENS -->
-<section class="page" id="page-m1">
-  <div class="eyebrow">Module 1 of 6</div>
-  <h2>How AI matches words</h2>
-  <p>AI does not read letters like you. It cuts text into pieces called <b class="hl">tokens</b>. One token is often a word, sometimes part of a word.</p>
-  <p>Then it does one job, again and again: <b class="hl">guess the next token</b>. It gives every possible next word a probability — a percent chance.</p>
-  <div class="card hot">
-    <h3 style="margin-top:0">Try it: build a sentence</h3>
-    <p class="muted">Tap a starting sentence, then tap the next word you like. Watch the percents change.</p>
-    <div class="row" id="seedRow"></div>
-    <div class="tokens" id="tokenRow"></div>
-    <div class="sentence" id="sentBox"></div>
-    <h3>Next word candidates</h3>
-    <div id="candBox"></div>
-    <button class="btn ghost small" id="restart1">Restart sentence</button>
-  </div>
-  <p>That is the whole secret of ChatGPT-style models: <b class="hl">next-word guessing, billions of times, trained on huge text</b>. Good guessing looks like understanding.</p>
-  <p>Input goes in, a ranked list comes out. Here the list is words with percents.</p>
-  <div class="quiz" data-quiz="m1"></div>
-</section>
+def priority(t):
+    if t["tries"] &gt;= 5:
+        return "high"
+    return "normal"
 
-<!-- 2 EMBEDDINGS -->
-<section class="page" id="page-m2">
-  <div class="eyebrow">Module 2 of 6</div>
-  <h2>Embeddings: words get addresses</h2>
-  <div class="recap"><b>Remember:</b> Module 1 — AI predicts the next word with probabilities. Now: how does it know word meanings?</div>
-  <p>Every word is stored as a list of numbers. That list is its <b class="hl">address</b> on a map. This is called an <b class="hl">embedding</b>.</p>
-  <p>Words with near meaning get near addresses. <b>Cat</b> lives near <b>dog</b>. <b>King</b> lives near <b>queen</b>. Far words, far addresses.</p>
-  <div class="card hot">
-    <h3 style="margin-top:0">Try it: tap a word on the map</h3>
-    <div class="mapbox"><svg id="mapSvg" viewBox="0 0 360 300" role="img" aria-label="Word map"></svg></div>
-    <div id="nearBox" style="margin-top:10px"></div>
-  </div>
-  <div class="card">
-    <h3 style="margin-top:0">The famous trick</h3>
-    <p class="big"><b>king − man + woman = queen</b></p>
-    <p>Addresses can do maths. Take king's address, remove "man", add "woman", and you land next to queen. Meaning became direction on the map.</p>
-    <button class="btn" id="vecBtn">Show it on the map</button>
-    <p class="coords" id="vecOut" style="margin-top:12px"></p>
-  </div>
-  <p>Real models: not 2 numbers per word, but <b class="hl">hundreds or thousands</b>. Same idea, bigger map. This is also how search finds "similar meaning", not just same spelling.</p>
-  <div class="quiz" data-quiz="m2"></div>
-</section>
+print(priority(ticket))   # high
+# tries 5 -&gt; high | tries 2 -&gt; normal</pre>
+<div class="example"><b>Real example:</b> 100 tickets arrive. Python loops: 70 password, 20 network, 10 device. Count them, sort by priority, send each to the right queue. That loop is already automation — AI comes later.</div>
+<pre>import json
+tickets = [{"type":"password"},{"type":"network"},{"type":"password"}]
+counts = {}
+for t in tickets:
+    counts[t["type"]] = counts.get(t["type"], 0) + 1
+print(json.dumps(counts))  # {"password": 2, "network": 1}</pre>
+<p><b>Skip for now:</b> classes deep dive, decorators, async mastery. Learn them when a real bug asks.</p>
+<div class="boss"><b>Interview line:</b> “I use Python for APIs, JSON, and workflow logic around the model.”</div>
+<div class="quiz" data-q="tries = 2. What does priority() return?" data-a="normal" data-o="high|normal|error"></div>
+<button onclick="done(1,this)">Mission done: I ran the ticket code</button></section>
 
-<!-- 3 TEMPERATURE -->
-<section class="page" id="page-m3">
-  <div class="eyebrow">Module 3 of 6</div>
-  <h2>Probability and temperature</h2>
-  <div class="recap"><b>Remember:</b> Module 1 — every next word has a probability %. Temperature controls how strictly AI follows those %.</div>
-  <p>Remember the next-word percents? <b class="hl">Temperature</b> controls how brave the pick is.</p>
-  <p><b>Low temperature:</b> always pick the top word. Safe, boring, same answer every time.<br>
-  <b>High temperature:</b> lower words get a real chance. Creative, surprising, sometimes wrong.</p>
-  <div class="card hot">
-    <h3 style="margin-top:0">Try it: "The cat sat on the ___"</h3>
-    <div style="display:flex;align-items:baseline;gap:12px"><span class="tempval" id="tempVal">0.7</span><span class="muted" id="tempWord">balanced</span></div>
-    <input type="range" id="tempSlider" min="0" max="2" step="0.1" value="0.7" aria-label="Temperature">
-    <div class="row" style="justify-content:space-between"><span class="muted">0 = safe</span><span class="muted">2 = wild</span></div>
-    <div id="tempBox" style="margin-top:8px"></div>
-    <button class="btn" id="sampleBtn">Pick one word (sample)</button>
-    <p class="big" id="sampleOut" style="margin-top:12px"></p>
-  </div>
-  <p>For facts and code, teams use low temperature. For stories and ideas, higher. Same model, different bravery setting.</p>
-  <div class="quiz" data-quiz="m3"></div>
-</section>
+<section class="card" id="c2"><span class="pill">Chapter 2</span><h2>LLM — next-word guessing with percents</h2>
+<p class="remember"><b>Remember:</b> Python = glue (Ch.1). Now the brain Python will call.</p>
+<p>An LLM cuts text into <b>tokens</b> (word pieces), then guesses the next token with probabilities.</p>
+<div class="example"><b>Example:</b> “The cat sat on the ___”<br>mat <b>62%</b> · floor <b>18%</b> · roof <b>9%</b> · moon <b>0.1%</b><br>Pick “mat”, repeat. Thousands of picks = one answer. Good guessing looks like understanding.</div>
+<p><b>Temperature</b> = bravery. Low (0–0.3): safe, same answer — use for facts/code/classify. High (0.8–1.2): creative — stories/ideas.</p>
+<label>Try temperature: <b id="tempVal">0.2</b></label><input type="range" min="0" max="2" step="0.1" value="0.2" oninput="temp(this.value)"><p id="tempOut" class="example">0.2 → picks mat almost every time. Good for ticket classify.</p>
+<pre># Calling a model is just an API call
+reply = client.chat(
+  model="small-fast-model",
+  messages=[{"role":"user","content":"Classify: locked out"}],
+  temperature=0.2)
+print(reply)  # {"type": "password", "confidence": 0.94}</pre>
+<div class="warn"><b>Honest limit:</b> model can be 94% confident and still wrong. That is why Chapters 4 and 7 exist: search first, then test.</div>
+<div class="boss"><b>Interview line:</b> “Low temperature for classification and extraction; higher only for drafting.”</div>
+<div class="quiz" data-q="Classify 1,000 tickets. Best temperature?" data-a="0.2 — safe and repeatable" data-o="0.2 — safe and repeatable|1.8 — wild and creative"></div>
+<button onclick="done(2,this)">Mission done: I can explain tokens + temperature</button></section>
 
-<!-- 4 ATTENTION -->
-<section class="page" id="page-m4">
-  <div class="eyebrow">Module 4 of 6</div>
-  <h2>Attention: which words matter?</h2>
-  <div class="recap"><b>Remember:</b> Module 1 — AI predicts next word. To predict well, it must first understand this sentence. Attention is that understanding step.</div>
-  <p>Think of a <b class="hl">spotlight</b>. When AI reads a sentence, each word shines its spotlight on the earlier words it needs most. Bright = important for this word. Dark = ignore.</p>
-  <p>Why? Because words like <b>it, she, there, bank</b> have no meaning alone. Their meaning comes from other words in the sentence.</p>
-  <div class="card hot">
-    <h3 style="margin-top:0">Try it: pick an example, tap the bold word</h3>
-    <div class="chips" id="attExamples"></div>
-    <div class="awords" id="attBox" style="margin-top:14px"></div>
-    <p class="big" id="attOut"></p>
-    <p class="muted" id="attWhy"></p>
-  </div>
-  <p><b>Example 1 — who?</b> "it" must find who it means: the animal.</p>
-  <p><b>Example 2 — who?</b> "she" must find the person: Maria, not the trophy.</p>
-  <p><b>Example 3 — which meaning?</b> "bank" can mean money place or river side. "river" in the sentence decides.</p>
-  <p><b>Example 4 — what thing?</b> "it" must find the thing: the password, not the user.</p>
-  <p>Many spotlights run at once — one tracks <b>who</b>, one tracks <b>where</b>, one tracks <b>time</b>. That is the "Transformer" idea inside modern AI.</p>
-  <div class="quiz" data-quiz="m4"></div>
-</section>
+<section class="card" id="c3"><span class="pill">Chapter 3</span><h2>Prompts &amp; context — give clear orders</h2>
+<p class="remember"><b>Remember:</b> LLM guesses next word (Ch.2). A good prompt makes the right guess likely.</p>
+<div class="example"><b>Weak:</b> “Help with this ticket.” → long generic essay.<br><b>Strong:</b> role + task + rules + output shape + example.</div>
+<pre>SYSTEM: You classify help-desk tickets.
+Rules: choose ONE type: password, network, device, other.
+Reply ONLY JSON. No extra text.
+Example: "wifi dead" -&gt; {"type":"network","confidence":0.91}
 
-<!-- 5 RAG -->
-<section class="page" id="page-m5">
-  <div class="eyebrow">Module 5 of 6</div>
-  <h2>RAG: search first, then answer</h2>
-  <div class="recap"><b>Remember:</b> Embedding (Module 2) = words/sentences become number addresses. Near address = near meaning. RAG uses this: your question becomes an address, documents with nearest addresses are found.</div>
-  <p>AI alone can guess wrong with full confidence. <b class="hl">RAG</b> fixes that: first <b>search your documents</b>, then answer using what was found, with a source.</p>
-  <p>RAG = Retrieval-Augmented Generation. Plain words: <b class="hl">find, then write</b>.</p>
-  <div class="card hot">
-    <h3 style="margin-top:0">Try it: ask the company documents</h3>
-    <div class="row" id="ragQ"></div>
-    <div id="ragSteps" style="margin-top:14px"></div>
-    <div id="ragDocs"></div>
-    <div class="answer" id="ragAnswer"></div>
-  </div>
-  <p>The pattern: search a database, then show the result. RAG is the same, except the "search" uses embeddings (Module 2) so it matches meaning, and the AI writes the final sentence.</p>
-  <div class="quiz" data-quiz="m5"></div>
-</section>
+USER: "I forgot password, locked out"
+-&gt; {"type":"password","confidence":0.94}</pre>
+<p><b>Context</b> = everything the model can see now: system rules + history + documents + tool results. Context has a size limit (tokens). Example: 200-page manual = too big; send only the 3 relevant pages (Chapter 4).</p>
+<table><tr><th>Part</th><th>Example tokens</th></tr><tr><td>System rules</td><td>120</td></tr><tr><td>Ticket</td><td>35</td></tr><tr><td>3 doc chunks</td><td>900</td></tr><tr><td>Answer</td><td>60</td></tr><tr><td><b>Total / cost driver</b></td><td><b>1,115 tokens</b></td></tr></table>
+<div class="boss"><b>Interview line:</b> “I use structured outputs — JSON with a fixed shape — so code can trust the answer.”</div>
+<div class="quiz" data-q="Why force JSON output?" data-a="Code can read fields safely" data-o="It looks modern|Code can read fields safely|Model becomes smarter"></div>
+<button onclick="done(3,this)">Mission done: I wrote a classify prompt with JSON</button></section>
 
-<!-- 6 AGENTS -->
-<section class="page" id="page-m6">
-  <div class="eyebrow">Module 6 of 6</div>
-  <h2>Agents, LangGraph, help desk</h2>
-  <div class="recap"><b>Remember:</b> Embedding = meaning as numbers (Module 2). Attention = which words matter (Module 4). RAG = search documents first (Module 5). An agent adds one thing: it can <b>act</b> using tools.</div>
-  <p>A chatbot only talks. An <b class="hl">agent</b> can act: it picks a tool, uses it, reads the result, and decides the next step. Loop until done.</p>
-  <div class="card hot">
-    <h3 style="margin-top:0">Try it: run the agent loop</h3>
-    <p class="muted">Task: "Book a cleaning for Ahmed tomorrow morning."</p>
-    <div id="agentSteps"></div>
-    <button class="btn" id="agentBtn">Run next step</button>
-  </div>
-  <h3>LangGraph: the map of steps</h3>
-  <p><b class="hl">LangGraph</b> draws the agent as boxes (<b>nodes</b>) and arrows (<b>edges</b>). Each box does one job. Arrows can branch: safe path, or human approval path. State — the shared notebook — travels box to box.</p>
-  <div class="graphbox"><svg id="graphSvg" viewBox="0 0 360 330" role="img" aria-label="LangGraph flow"></svg></div>
-  <button class="btn" id="graphBtn" style="margin-top:12px">Walk a ticket through the graph</button>
-  <p class="big" id="graphOut" style="margin-top:10px"></p>
-  <h3>Help-desk example, same shape</h3>
-  <p>Ticket comes in → classify (password? network? device?) → route to specialist → risky action waits for <b class="hl">human approval</b> → resolve → log everything. That is exactly the graph above. You already built this logic once. LangGraph is the standard frame for it.</p>
-  <div class="card">
-    <h3 style="margin-top:0">Try it: one ticket</h3>
-    <p class="big">"I forgot my password and I am locked out."</p>
-    <div id="hdSteps"></div>
-    <div class="row">
-      <button class="btn small" id="hdBtn">Next step</button>
-      <button class="btn ghost small" id="hdReset">Restart</button>
-    </div>
-  </div>
-  <div class="quiz" data-quiz="m6"></div>
-  <div class="card hot" id="finishCard" style="display:none">
-    <h3 style="margin-top:0">You finished all 6 modules</h3>
-    <p>Tokens → embeddings → probability → attention → RAG → agents. That is the full chain, in plain words. Next step: build a help-desk agent with LangGraph, one node at a time.</p>
-  </div>
-</section>
+<section class="card" id="c4"><span class="pill">Chapter 4</span><h2>Embeddings &amp; RAG — search first, then answer</h2>
+<p class="remember"><b>Remember:</b> prompt = clear orders (Ch.3). But model alone can guess wrong. RAG gives it your documents first.</p>
+<p><b>Embedding</b> = meaning as numbers, an address on a map. Near address = near meaning.</p>
+<div class="example"><b>Numbers:</b> cat [0.21, 0.84] · dog [0.25, 0.80] → distance small = similar.<br>cat [0.21, 0.84] · invoice [0.93, 0.05] → distance big = different.<br>Real models use hundreds of numbers, same idea. Famous: king − man + woman ≈ queen.</div>
+<p><b>RAG</b> = find, then write. Journey:</p>
+<div class="step">1. Split docs into chunks (~300 words each). 60 pages → ~180 chunks.</div>
+<div class="step">2. Embed every chunk, store addresses.</div>
+<div class="step">3. Question “reset link expired?” → embed question → nearest 3 chunks (scores 0.89, 0.84, 0.61).</div>
+<div class="step">4. Send chunks + question to model → answer with source: “Links expire in 15 minutes [Doc: Passwords, p.2].”</div>
+<pre>chunks = search(question, top_k=3)     # scores: .89 .84 .61
+answer = llm(f"Answer ONLY from docs:\n{chunks}\nQ: {question}")
+# If best score &lt; 0.50 -&gt; say "I don't know", send to human</pre>
+<div class="warn"><b>Guardrail example:</b> best score 0.32 = weak match. Do not guess. Reply “I could not find this” + human handoff. Honest beats confident-wrong.</div>
+<div class="boss"><b>Interview line:</b> “RAG grounds answers in our documents with citations, and low-similarity questions go to a human.”</div>
+<div class="quiz" data-q="Best chunk score is 0.32. Agent should?" data-a="Say not found, hand to human" data-o="Guess confidently|Say not found, hand to human"></div>
+<button onclick="done(4,this)">Mission done: I can draw the RAG journey</button></section>
 
+<section class="card" id="c5"><span class="pill">Chapter 5</span><h2>Tools — hands for the brain</h2>
+<p class="remember"><b>Remember:</b> RAG = search docs (Ch.4). Tools = actions: check, book, send, update.</p>
+<p>A tool is a normal Python function with a clear name, inputs, and output. Model chooses; your code runs it; model reads result.</p>
+<pre>def check_account(user_id: str) -&gt; dict:
+    """Check lock status. Read-only, safe."""
+    return {"locked": True, "failed_tries": 5}
+
+def send_reset(user_id: str) -&gt; dict:
+    """Send password reset. RISKY: needs human approval."""
+    return {"sent": True, "expires_min": 15}</pre>
+<div class="example"><b>Journey:</b> “Locked out” → model calls check_account("ahmed") → {locked:true, tries:5} → model wants send_reset → <b>approval gate</b> → human clicks Approve → reset sent, expires 15 min → log: 4 events.</div>
+<table><tr><th>Tool type</th><th>Example</th><th>Approval?</th></tr>
+<tr><td>Read</td><td>check status, search docs</td><td>No</td></tr>
+<tr><td>Write safe</td><td>add note, create draft</td><td>Usually no</td></tr>
+<tr><td>Write risky</td><td>reset, refund, delete, send email</td><td><b>Yes, always</b></td></tr></table>
+<div class="boss"><b>Interview line:</b> “Read tools run freely; risky write tools wait for human approval. Every call is logged.”</div>
+<div class="quiz" data-q="Refund $200 tool. Approval?" data-a="Yes — risky write" data-o="No — model is smart|Yes — risky write"></div>
+<button onclick="done(5,this)">Mission done: I listed read vs risky tools</button></section>
+
+<section class="card" id="c6"><span class="pill">Chapter 6</span><h2>LangGraph — map of steps</h2>
+<p class="remember"><b>Remember:</b> tools = hands (Ch.5). LangGraph = the map deciding which hand, when, and what if it fails.</p>
+<p><b>Node</b> = one job box. <b>Edge</b> = arrow to next box. <b>State</b> = shared notebook travelling box to box.</p>
+<pre>START -&gt; classify -&gt; search_docs -&gt; check_account
+                                      |
+                          locked? --yes--&gt; human_approval -&gt; send_reset -&gt; log -&gt; END
+                              \--no---&gt; reply_with_steps -------&gt; log -&gt; END</pre>
+<div class="example"><b>State numbers moving:</b> start {ticket:"locked out"} → classify adds {type:"password", conf:0.94} → search adds {doc_score:0.89} → check adds {locked:true, tries:5} → approval adds {approved:true} → final {sent:true, expires:15}. Nothing lost; every step visible.</div>
+<pre>from langgraph.graph import StateGraph, END
+g = StateGraph(State)
+g.add_node("classify", classify)
+g.add_node("approval", human_approval)
+g.add_conditional_edges("check", route,
+    {"risky": "approval", "safe": "reply"})
+g.set_entry_point("classify")
+app = g.compile()   # now run tickets through the map</pre>
+<p><b>Why not one big prompt?</b> Example: 1,000 tickets, step 3 fails on 40. With a map you see exactly which box failed, retry only that box, and prove approval happened. One prompt = black box.</p>
+<button class="alt" onclick="runAgent()">▶ Run example agent</button><pre id="agentOut">Press run: ticket “I am locked out, 5 tries.”</pre>
+<div class="boss"><b>Interview line:</b> “LangGraph gives me explicit state, branching, human-in-the-loop, and per-step logs.”</div>
+<div class="quiz" data-q="State in LangGraph is?" data-a="Shared notebook passed between nodes" data-o="Shared notebook passed between nodes|The model's training data|Screen colour"></div>
+<button onclick="done(6,this)">Mission done: I drew my agent map on paper</button></section>
+
+<section class="card" id="c7"><span class="pill">Chapter 7</span><h2>Evals, logs &amp; guardrails — prove it works</h2>
+<p class="remember"><b>Remember:</b> LangGraph map (Ch.6) runs the agent. Now prove it is right, safely.</p>
+<p><b>Eval</b> = test set with known answers. Build 20 tickets first, then measure.</p>
+<table><tr><th>Test</th><th>Expected</th><th>Got</th><th>Pass?</th></tr>
+<tr><td>“locked out”</td><td>password + approval</td><td>password + approval</td><td>✅</td></tr>
+<tr><td>“wifi dead”</td><td>network</td><td>network</td><td>✅</td></tr>
+<tr><td>“refund please”</td><td>human approval</td><td>auto-refund</td><td>❌ fix gate</td></tr>
+<tr><td colspan="3"><b>Total</b></td><td><b>18/20 = 90%</b></td></tr></table>
+<div class="example"><b>Numbers moving:</b> Week 1: 14/20 = 70%. Fix prompt example → 16/20 = 80%. Add approval gate → 18/20 = 90%. Each fix, re-run all 20. No guessing “feels better”.</div>
+<pre>LOG 10:02:01 ticket=42 classify=password conf=0.94
+LOG 10:02:02 ticket=42 search score=0.89 doc=passwords-p2
+LOG 10:02:03 ticket=42 tool=check_account locked=true tries=5
+LOG 10:02:20 ticket=42 approval=human:yes
+LOG 10:02:21 ticket=42 tool=send_reset expires_min=15</pre>
+<p><b>Guardrails checklist:</b> approval for risky writes · low RAG score → human · max loop steps (e.g. 8) · cost cap per ticket · never show secrets · log every tool call.</p>
+<div class="boss"><b>Interview line:</b> “I evaluate on a fixed test set and track pass rate; risky actions are gated and fully logged.”</div>
+<div class="quiz" data-q="Agent feels better after a change. Proof?" data-a="Re-run the 20 tests, compare %" data-o="Trust the feeling|Re-run the 20 tests, compare %"></div>
+<button onclick="done(7,this)">Mission done: I wrote 20 test tickets</button></section>
+
+<section class="card" id="c8"><span class="pill">Chapter 8 · January demo</span><h2>Build one portfolio demo, step by step</h2>
+<p class="remember"><b>Remember all:</b> Python glue → LLM guesses → prompt orders → RAG searches → tools act → LangGraph maps → evals prove. Now combine.</p>
+<p><b>Project:</b> Help-desk agent. Small, real, finishable in January at your pace.</p>
+<div class="step"><b>Day 1–2:</b> 10 fake help docs (password, wifi, device). Example doc: “Reset link expires in 15 minutes.”</div>
+<div class="step"><b>Day 3:</b> Classify prompt, JSON out. Test 20 tickets, count correct. Target 16/20.</div>
+<div class="step"><b>Day 4:</b> RAG search over docs. Show source + score. Score &lt; 0.50 → human.</div>
+<div class="step"><b>Day 5:</b> Tools: check_account (read), send_reset (risky, approval button).</div>
+<div class="step"><b>Day 6:</b> LangGraph map: classify → search → check → approval → act → log.</div>
+<div class="step"><b>Day 7:</b> Evals page: 20 tests, pass %. Fix worst failure, re-run.</div>
+<div class="step"><b>Day 8:</b> README + 2-minute demo video script: problem → journey → numbers → limits.</div>
+<div class="example"><b>Final proof sentence:</b> “20 test tickets, 18 pass (90%), risky actions need approval, every step logged, unknown questions go to a human.”<br>That is honest experience. Apply after this — when <b>you</b> feel ready.</div>
+<p><b>Weekly rhythm:</b> Mon–Fri one small rep (30–45 min). Weekend rest. Brain stronger step by step 💪</p>
+<div class="boss"><b>Interview line:</b> “Here is my agent demo — let me walk you through one ticket, the approval gate, and the eval results.”</div>
+<div class="quiz" data-q="First demo step?" data-a="10 help docs + 20 test tickets" data-o="Train a model from zero|10 help docs + 20 test tickets|Buy a course"></div>
+<button onclick="done(8,this)">Mission done: demo plan is clear</button></section>
+
+<section class="card"><h2>One-page recap</h2>
+<p>Python glue → LLM guesses with % → prompt gives orders + JSON → embeddings give meaning addresses → RAG searches docs → tools act → LangGraph maps steps + approval → evals prove with % → demo shows proof.</p>
+<p class="small">Simplified teaching numbers. Real systems use bigger models and more data; ideas stay the same. Simulated examples are labelled by their small numbers.</p></section>
 </main>
-
-<nav><div class="navin" id="navin"></div></nav>
-
 <script>
-"use strict";
-const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
-
-/* ---------- progress ---------- */
-const MODULES=[
- {id:"m1",nav:"Words",title:"How AI matches words",desc:"Tokens and next-word guessing"},
- {id:"m2",nav:"Map",title:"Embeddings: word addresses",desc:"Near words, near meaning"},
- {id:"m3",nav:"Chance",title:"Probability and temperature",desc:"Safe pick or brave pick"},
- {id:"m4",nav:"Focus",title:"Attention",desc:"Which words matter now"},
- {id:"m5",nav:"RAG",title:"RAG: search, then answer",desc:"Answers with sources"},
- {id:"m6",nav:"Agents",title:"Agents and LangGraph",desc:"Tools, nodes, help desk"},
-];
-let progress={};
-try{progress=JSON.parse(localStorage.getItem("aihow-progress")||"{}")}catch(e){progress={}}
-function save(){try{localStorage.setItem("aihow-progress",JSON.stringify(progress))}catch(e){}}
-function doneCount(){return MODULES.filter(m=>progress[m.id]).length}
-function paintProgress(){
-  $("#progbar").style.width=(doneCount()/MODULES.length*100)+"%";
-  $("#modlist").innerHTML=MODULES.map((m,i)=>`
-    <button class="mod ${progress[m.id]?"done":""}" data-go="${m.id}">
-      <span class="num">${progress[m.id]?"✓":i+1}</span>
-      <span><span class="t">${m.title}</span><br><span class="d">${m.desc}</span></span>
-      <span class="tick">${progress[m.id]?"Done":"Start"}</span>
-    </button>`).join("");
-  $$("#modlist [data-go]").forEach(b=>b.onclick=()=>go(b.dataset.go));
-  $$(".navbtn[data-go]").forEach(b=>b.classList.toggle("fin",!!progress[b.dataset.go]));
-  $("#finishCard").style.display=doneCount()===MODULES.length?"block":"none";
-}
-$("#resetBtn").onclick=()=>{progress={};save();paintProgress();go("home")};
-
-/* ---------- nav ---------- */
-const ICONS={
- home:'<path d="M4 11 12 4l8 7"/><path d="M6 10v9h12v-9"/>',
- m1:'<path d="M5 6h14M5 12h9M5 18h12"/>',
- m2:'<circle cx="6" cy="18" r="2.2"/><circle cx="17" cy="7" r="2.2"/><circle cx="18" cy="17" r="2.2"/><path d="M8 16.5 15 9M8.2 18h7.6"/>',
- m3:'<path d="M4 20V10M10 20V4M16 20v-8M21 20H3"/>',
- m4:'<circle cx="12" cy="12" r="3.2"/><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/>',
- m5:'<circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 5.5 5.5"/>',
- m6:'<rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/><path d="M11 7.5h6a2 2 0 0 1 2 2V13M13 16.5H7a2 2 0 0 1-2-2V11"/>',
-};
-$("#navin").innerHTML=[{id:"home",nav:"Home"},...MODULES].map(m=>`
- <button class="navbtn" data-go="${m.id}"><svg viewBox="0 0 24 24">${ICONS[m.id]}</svg>${m.nav}<span class="done-dot"></span></button>`).join("");
-function go(id){
-  $$(".page").forEach(p=>p.classList.toggle("on",p.id==="page-"+id));
-  $$(".navbtn").forEach(b=>b.classList.toggle("on",b.dataset.go===id));
-  window.scrollTo({top:0});
-}
-$$(".navbtn").forEach(b=>b.onclick=()=>go(b.dataset.go));
-
-/* ---------- quizzes ---------- */
-const QUIZ={
- m1:[
-  {q:"What is a token?",o:["A coin you pay per word","A piece of text the model reads","A password for the AI"],a:1,why:"A token is a piece of text — often a word, sometimes part of one. The model reads and writes tokens."},
-  {q:"What does a language model do, again and again?",o:["Searches Google","Guesses the next token with percents","Copies from a database"],a:1,why:"One job repeated: guess the next token, with a probability for each candidate."},
-  {q:"The top candidate shows 62%. That means…",o:["It is always correct","The model thinks it is the most likely next word","62 people voted for it"],a:1,why:"62% is the model's belief, not a guarantee. Likely is not the same as true."},
- ],
- m2:[
-  {q:"An embedding is…",o:["A list of numbers = the word's address","A picture of the word","A hidden message"],a:0,why:"Numbers as an address. Near addresses mean near meaning."},
-  {q:"Which pair should sit closest on the map?",o:["Cat and dog","Cat and invoice","Dog and cement"],a:0,why:"Cat and dog share meaning space — animals, pets. The others live far away."},
-  {q:"king − man + woman lands near queen. This shows…",o:["The model memorised a list","Meaning works like direction in number space","Queens are stronger than kings"],a:1,why:"Directions on the map carry meaning. That is why address maths works."},
- ],
- m3:[
-  {q:"Temperature 0 means the model…",o:["Stops working","Picks the top word every time","Picks random words"],a:1,why:"Low temperature = greedy pick. Safe and repeatable. Good for facts and code."},
-  {q:"For a creative story, you would use…",o:["Higher temperature","Temperature 0","No temperature"],a:0,why:"Higher temperature gives lower words a chance — more surprise, more risk."},
-  {q:"High temperature risk is…",o:["Slower answers","Confident but wrong words","Bigger bills only"],a:1,why:"Brave picks can be wrong picks. Creativity and error come together."},
- ],
- m4:[
-  {q:"Attention answers which question?",o:["How loud is the text?","Which earlier words matter right now?","Who wrote this?"],a:1,why:"Attention weighs earlier words by importance for the current step."},
-  {q:"In the animal sentence, 'it' mostly looks at…",o:["street","animal","tired"],a:1,why:"'It' connects back to 'animal'. That link is attention doing its job."},
-  {q:"Many attention heads means…",o:["Many models fighting","Different heads track different links at once","Slower typing"],a:1,why:"One head tracks who, another where, another time — in parallel."},
- ],
- m5:[
-  {q:"RAG in plain words is…",o:["Find documents first, then write the answer","A faster chatbot","Training a new model"],a:0,why:"Retrieval first, generation second. Find, then write."},
-  {q:"Why add RAG to a chatbot?",o:["To make it funny","Answers use your documents, with sources","To remove the need for documents"],a:1,why:"Grounded answers: your data, your source shown. Less confident guessing."},
-  {q:"RAG search matches by…",o:["Exact spelling only","Meaning, using embeddings","File size"],a:1,why:"Embedding search finds near meaning, not just same words."},
- ],
- m6:[
-  {q:"An agent is different from a chatbot because it…",o:["Talks more","Uses tools and loops until done","Has a bigger screen"],a:1,why:"Pick tool, use it, read result, decide next step. That loop is the agent."},
-  {q:"In LangGraph, a node is…",o:["One box doing one job","A server in Lahore","A type of cable"],a:0,why:"Nodes are steps. Edges are arrows. State is the shared notebook."},
-  {q:"Risky action, like resetting a password, should…",o:["Run silently","Wait for human approval","Never be done"],a:1,why:"Human-in-the-loop: the graph pauses, a person approves, then it continues."},
- ],
-};
-$$("[data-quiz]").forEach(box=>{
-  const id=box.dataset.quiz, qs=QUIZ[id];
-  let correct=new Set();
-  box.innerHTML="<h3>Check yourself</h3><p class='muted'>Wrong is fine. Read why, tap again.</p>"+
-   qs.map((item,qi)=>`<div class="q"><div class="qt">${qi+1}. ${item.q}</div>`+
-     item.o.map((o,oi)=>`<button class="opt" data-q="${qi}" data-o="${oi}">${o}</button>`).join("")+
-     `<div class="feed" id="feed-${id}-${qi}"></div></div>`).join("");
-  box.querySelectorAll(".opt").forEach(btn=>btn.onclick=()=>{
-    const qi=+btn.dataset.q, oi=+btn.dataset.o, item=qs[qi], feed=box.querySelector("#feed-"+id+"-"+qi);
-    if(oi===item.a){
-      btn.classList.add("right"); btn.classList.remove("wrong");
-      feed.className="feed on good"; feed.textContent="Correct. "+item.why;
-      correct.add(qi);
-      if(correct.size===qs.length && !progress[id]){progress[id]=true;save();paintProgress();
-        feed.textContent+="  Module complete — saved on this phone.";}
-    }else{
-      btn.classList.add("wrong");
-      feed.className="feed on bad"; feed.textContent="Not quite. Hint: "+item.why+" Try again.";
-    }
-  });
-});
-
-/* ---------- module 1: tokens ---------- */
-const NEXT={
- "The cat sat on the":[["mat",46],["floor",22],["sofa",15],["roof",9],["moon",3]],
- "The cat sat on the mat":[["and",38],[".",30],["quietly",14],["sleeping",10]],
- "The cat sat on the floor":[["and",40],[".",28],["near",16],["watching",8]],
- "The cat sat on the sofa":[["and",36],[".",30],["beside",18],["sleeping",9]],
- "The cat sat on the roof":[["and",34],["watching",24],[".",20],["waiting",12]],
- "The cat sat on the moon":[["and",30],["smiling",26],[".",18],["dreaming",14]],
- "I need to book a":[["appointment",44],["cleaning",26],["checkup",18],["taxi",7]],
- "I need to book a appointment":[["tomorrow",42],["today",30],["please",16],[".",8]],
- "I need to book a cleaning":[["tomorrow",40],["today",28],["please",18],[".",8]],
- "I need to book a checkup":[["tomorrow",44],["today",26],["please",16],[".",8]],
- "I need to book a taxi":[["now",46],["tomorrow",24],["please",18],[".",7]],
- "The weather today is":[["sunny",34],["rainy",26],["cold",20],["warm",12]],
- "The weather today is sunny":[["fast",36],["slowly",28],["again",18],[".",12]],
- "The weather today is rainy":[["fast",34],["slowly",30],["again",16],[".",12]],
- "The weather today is cold":[["today",32],["now",28],[".",22],["here",10]],
- "The weather today is warm":[["now",38],["today",28],[".",20],["here",8]],
-};
-const SEEDS=["The cat sat on the","I need to book a","The weather today is"];
-let sent=SEEDS[0];
-function tokenize(s){return s.replace(/([.,!?])/g," $1").split(/\s+/).filter(Boolean)}
-function paintSent(){
-  $("#tokenRow").innerHTML=tokenize(sent).map(t=>`<span class="tok">${t}</span>`).join("");
-  $("#sentBox").innerHTML=sent.replace(/ \./g,".")+' <span class="cursor">▍</span>';
-  const cands=NEXT[sent];
-  $("#candBox").innerHTML=cands?cands.map(([w,p])=>`
-    <button class="cand" data-w="${w}"><span class="top"><span>${w}</span><span>${p}%</span></span>
-    <span class="bar"><i style="width:${p}%"></i></span></button>`).join("")
-    :`<p class="big">Sentence complete. Notice: every step was only a guess with percents.</p>`;
-  $$("#candBox .cand").forEach(b=>b.onclick=()=>{sent+=" "+b.dataset.w;paintSent()});
-}
-$("#seedRow").innerHTML=SEEDS.map((s,i)=>`<button class="chip ${i===0?"sel":""}" data-seed="${s}">${s}…</button>`).join("");
-$$("#seedRow .chip").forEach(c=>c.onclick=()=>{
-  $$("#seedRow .chip").forEach(x=>x.classList.remove("sel"));c.classList.add("sel");
-  sent=c.dataset.seed;paintSent();
-});
-$("#restart1").onclick=()=>{sent=$("#seedRow .chip.sel").dataset.seed;paintSent()};
-paintSent();
-
-/* ---------- module 2: embeddings ---------- */
-const WORDS=[
- ["cat",70,70],["dog",105,95],["puppy",130,70],["kitten",55,105],
- ["king",255,60],["queen",300,95],["man",230,110],["woman",275,140],
- ["doctor",80,215],["nurse",120,240],["clinic",55,255],["patient",150,215],
- ["school",265,230],["teacher",305,205],["student",235,260],["book",300,265],
-];
-const W=Object.fromEntries(WORDS.map(([w,x,y])=>[w,[x,y]]));
-let mapSel="cat", vecPoint=null;
-function paintMap(){
-  const lines=vecPoint?`<line x1="${W.king[0]}" y1="${W.king[1]}" x2="${vecPoint[0]}" y2="${vecPoint[1]}" stroke="#c6f16d" stroke-width="2.5" stroke-dasharray="5 4"/>
-    <circle cx="${vecPoint[0]}" cy="${vecPoint[1]}" r="9" fill="none" stroke="#c6f16d" stroke-width="2.5"/>`:"";
-  $("#mapSvg").innerHTML=`
-   ${[60,120,180,240,300].map(x=>`<line x1="${x}" y1="0" x2="${x}" y2="300" stroke="#1b2c4d"/>`).join("")}
-   ${[60,120,180,240].map(y=>`<line x1="0" y1="${y}" x2="360" y2="${y}" stroke="#1b2c4d"/>`).join("")}
-   ${lines}
-   ${WORDS.map(([w,x,y])=>`<g class="pt ${w===mapSel?"sel":""}" data-w="${w}">
-     <circle cx="${x}" cy="${y}" r="17"/><text x="${x}" y="${y+4}" text-anchor="middle" font-size="${w.length>6?10.5:12.5}">${w}</text></g>`).join("")}`;
-  $$("#mapSvg .pt").forEach(g=>g.onclick=()=>{mapSel=g.dataset.w;paintMap()});
-  const [sx,sy]=W[mapSel];
-  const near=WORDS.filter(([w])=>w!==mapSel)
-    .map(([w,x,y])=>[w,Math.round(Math.hypot(x-sx,y-sy))])
-    .sort((a,b)=>a[1]-b[1]).slice(0,4);
-  $("#nearBox").innerHTML=`<p><b class="hl">${mapSel}</b> <span class="coords">address ≈ [${(sx/50).toFixed(1)}, ${(sy/50).toFixed(1)}]</span></p>
-   <p class="muted">Nearest neighbours = nearest meaning:</p>`+
-   near.map(([w,d])=>`<div class="near"><span>${w}</span><span class="muted">distance ${d}</span></div>`).join("");
-}
-paintMap();
-$("#vecBtn").onclick=()=>{
-  vecPoint=[W.king[0]-W.man[0]+W.woman[0], W.king[1]-W.man[1]+W.woman[1]];
-  mapSel="queen";paintMap();
-  $("#vecOut").textContent=`king [${W.king}] − man [${W.man}] + woman [${W.woman}] = [${vecPoint}] → lands on queen [${W.queen}]`;
-  document.querySelector("#page-m2 .mapbox").scrollIntoView({behavior:"smooth",block:"center"});
-};
-
-/* ---------- module 3: temperature ---------- */
-const LOGITS=[["mat",3.2],["floor",2.4],["sofa",1.9],["roof",1.2],["moon",0.1]];
-function tempDist(t){
-  const tt=Math.max(t,0.05);
-  const ex=LOGITS.map(([w,l])=>[w,Math.exp(l/tt)]);
-  const sum=ex.reduce((s,[,v])=>s+v,0);
-  return ex.map(([w,v])=>[w,v/sum*100]);
-}
-function paintTemp(){
-  const t=parseFloat($("#tempSlider").value);
-  $("#tempVal").textContent=t.toFixed(1);
-  $("#tempWord").textContent=t<0.3?"safe — top word almost always":t<0.9?"balanced":t<1.5?"creative":"wild — moon gets a chance";
-  $("#tempBox").innerHTML=tempDist(t).map(([w,p])=>`
-   <div class="cand" style="cursor:default"><span class="top"><span>${w}</span><span>${p<0.1?"<0.1":p.toFixed(1)}%</span></span>
-   <span class="bar"><i style="width:${Math.max(p,1)}%"></i></span></div>`).join("");
-}
-$("#tempSlider").oninput=paintTemp; paintTemp();
-$("#sampleBtn").onclick=()=>{
-  const t=parseFloat($("#tempSlider").value), dist=tempDist(t);
-  let r=Math.random()*100, pick=dist[dist.length-1][0];
-  for(const [w,p] of dist){if(r<p){pick=w;break}r-=p}
-  $("#sampleOut").innerHTML=`Picked: <b class="hl">${pick}</b> — "The cat sat on the ${pick}." Tap again, watch it change${t<0.3?" (at low temperature, it almost never does)":""}.`;
-};
-
-/* ---------- module 4: attention ---------- */
-const ATT_EX=[
- {label:"1. Who is 'it'?",sent:["The","animal","didn't","cross","the","street","because","it","was","too","tired"],focus:"it",
-  weights:{animal:72,tired:12,street:6,cross:5,because:5},
-  why:"'it' shines 72% on 'animal'. So 'it was tired' means the animal was tired — not the street. Without attention, AI cannot know who 'it' is."},
- {label:"2. Who is 'she'?",sent:["Maria","won","the","trophy","because","she","practised","every","day"],focus:"she",
-  weights:{Maria:78,practised:10,trophy:7,because:5},
-  why:"'she' shines 78% on 'Maria'. A trophy cannot practise. Attention connects the pronoun to the person."},
- {label:"3. Which 'bank'?",sent:["We","sat","on","the","bank","of","the","river","at","sunset"],focus:"bank",
-  weights:{river:64,sat:14,sunset:12,of:10},
-  why:"'bank' shines 64% on 'river'. So this bank is the river side, not a money bank. Same word, meaning decided by neighbours."},
- {label:"4. What is 'it'?",sent:["The","user","forgot","the","password","so","the","system","reset","it"],focus:"it",
-  weights:{password:76,forgot:10,reset:9,user:5},
-  why:"'it' shines 76% on 'password'. The system reset the password — not the user. This is how AI reads support tickets correctly."},
-];
-let attIdx=0;
-function paintAtt(){
-  const ex=ATT_EX[attIdx];
-  $("#attExamples").innerHTML=ATT_EX.map((e,i)=>`<button class="chip ${i===attIdx?"sel":""}" data-i="${i}">${e.label}</button>`).join("");
-  $$("#attExamples .chip").forEach(c=>c.onclick=()=>{attIdx=+c.dataset.i;paintAtt();});
-  $("#attBox").innerHTML=ex.sent.map(w=>{
-    const p=ex.weights[w]||0;
-    const bg=p?`background:rgba(56,225,198,${0.12+p/110});border-color:var(--accent)`:"";
-    return `<span class="aword ${w===ex.focus?"focus":""}" style="${bg}">${w}${p?` <small>${p}%</small>`:""}</span>`;
-  }).join("");
-  const top=Object.entries(ex.weights).sort((a,b)=>b[1]-a[1])[0];
-  $("#attOut").innerHTML=`"<b class="hl">${ex.focus}</b>" looks most at "<b class="hl">${top[0]}</b>" (${top[1]}%).`;
-  $("#attWhy").textContent=ex.why;
-}
-paintAtt();
-
-/* ---------- module 5: RAG ---------- */
-const RAG=[
- {q:"What are office hours?",docs:[["Office hours: Mon–Sat, 9 AM to 6 PM.",94],["Holiday offer: 20% off, book by 31 Dec.",41],["Parking is available near the building.",18]],
-  a:"The office is open Monday to Saturday, 9 AM to 6 PM.",src:"Source: Office hours document (94% match)"},
- {q:"How much is the basic plan?",docs:[["Basic plan: $20 per month. Support included.",91],["Holiday offer: 20% off, book by 31 Dec.",52],["Office hours: Mon–Sat, 9 AM to 6 PM.",22]],
-  a:"The basic plan costs $20 per month, support included.",src:"Source: Price list document (91% match)"},
- {q:"Can I book online?",docs:[["Book online or call the office number.",89],["Office hours: Mon–Sat, 9 AM to 6 PM.",35],["Parking is available near the building.",15]],
-  a:"Yes — you can book online or call the office.",src:"Source: Booking document (89% match)"},
-];
-$("#ragQ").innerHTML=RAG.map((r,i)=>`<button class="chip" data-i="${i}">${r.q}</button>`).join("");
-$$("#ragQ .chip").forEach(c=>c.onclick=()=>{
-  $$("#ragQ .chip").forEach(x=>x.classList.remove("sel"));c.classList.add("sel");
-  const r=RAG[+c.dataset.i];
-  const steps=["Question becomes an embedding — meaning turned into number address (Module 2 recap above)","Search documents by meaning","Best matches come back with scores","AI writes answer using only those documents"];
-  $("#ragSteps").innerHTML=steps.map((s,i)=>`<div class="step" id="rs${i}"><span class="dot">${i+1}</span><span><span class="st">${s}</span></span></div>`).join("");
-  $("#ragDocs").innerHTML=""; $("#ragAnswer").className="answer"; $("#ragAnswer").innerHTML="";
-  steps.forEach((_,i)=>setTimeout(()=>{
-    $("#rs"+i).classList.add("on");
-    if(i===2)$("#ragDocs").innerHTML=r.docs.map(([d,s],di)=>`<div class="doc ${di===0?"hit":""}"><span class="score">${s}%</span>${d}</div>`).join("");
-    if(i===3){const a=$("#ragAnswer");a.className="answer on";a.innerHTML=`<b>Answer:</b> ${r.a}<div class="src">${r.src}</div>`}
-  },450*(i+1)));
-});
-
-/* ---------- module 6: agents ---------- */
-const AGENT=[
- ["Think","I need Ahmed's record and tomorrow's free slots."],
- ["Tool: search_patient","Found: Ahmed R., last visit 6 months ago."],
- ["Tool: check_slots","Tomorrow morning free: 10:00, 11:30."],
- ["Think","Pick 10:00, earliest. Book it."],
- ["Tool: book_appointment","Booked: Ahmed, tomorrow 10:00, cleaning."],
- ["Reply","Done. Confirmation sent on WhatsApp."],
-];
-let agentI=0;
-function paintAgent(){
-  $("#agentSteps").innerHTML=AGENT.map(([t,d],i)=>`
-   <div class="step ${i<agentI?"on":""}"><span class="dot">${i+1}</span>
-   <span><span class="st">${t}</span><br><span class="sd">${i<agentI?d:"…"}</span></span></div>`).join("");
-  $("#agentBtn").textContent=agentI>=AGENT.length?"Loop finished — tap to restart":"Run next step";
-}
-$("#agentBtn").onclick=()=>{agentI=agentI>=AGENT.length?0:agentI+1;paintAgent()};
-paintAgent();
-
-const NODES=[
- ["start","Ticket in",180,32],["classify","Classify",180,92],
- ["route","Route to specialist",180,152],["approve","Human approval",95,222],
- ["resolve","Resolve + log",265,222],["done","Done",180,292],
-];
-const EDGES=[["start","classify",""],["classify","route",""],["route","approve","risky"],["route","resolve","safe"],["approve","resolve","approved"],["resolve","done",""]];
-const NP=Object.fromEntries(NODES.map(([id,,x,y])=>[id,[x,y]]));
-let graphI=-1;
-function paintGraph(){
-  const lit=NODES[graphI]?NODES[graphI][0]:null;
-  $("#graphSvg").innerHTML=`<defs><marker id="arr" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#7cc4ff"/></marker></defs>`+
-   EDGES.map(([a,b,label])=>{
-     const [x1,y1]=NP[a],[x2,y2]=NP[b];
-     const mx=(x1+x2)/2,my=(y1+y2)/2;
-     const d=y1===y2?`M${x1+74} ${y1} L${x2-76} ${y2}`:`M${x1} ${y1+20} L${x2} ${y2-22}`;
-     return `<path class="edge" d="${d}"/>${label?`<text class="elabel" x="${mx+8}" y="${my}">${label}</text>`:""}`;
-   }).join("")+
-   NODES.map(([id,label,x,y])=>`<g class="node ${id===lit?"lit":""}">
-     <rect x="${x-72}" y="${y-20}" width="144" height="40" rx="12"/><text x="${x}" y="${y+5}">${label}</text></g>`).join("");
-}
-paintGraph();
-const GRAPH_WALK=[
- "Ticket arrives: 'Password locked.' State notebook starts.",
- "Classify node: type = identity, risk = medium.",
- "Route node: goes to Identity specialist. Risky, so approval path.",
- "Human approval node: graph pauses. Admin taps Approve.",
- "Resolve node: password reset sent, everything logged.",
- "Done. State saved — full history of every step.",
-];
-$("#graphBtn").onclick=()=>{
-  graphI=(graphI+1)%NODES.length;paintGraph();
-  $("#graphOut").textContent=GRAPH_WALK[graphI];
-  $("#graphBtn").textContent=graphI===NODES.length-1?"Walk again":"Next node";
-};
-
-const HD=[
- ["Ticket in","'I forgot my password and I am locked out.'"],
- ["Classify","Identity problem. Risk: medium — password reset."],
- ["Route","Identity specialist agent. Not network, not device."],
- ["Approval","Human approves the reset. Agent cannot do it alone."],
- ["Resolve","Reset link sent. Ticket closed."],
- ["Log","Who, what, when, approved by whom — saved for audit."],
-];
-let hdI=0;
-function paintHd(){
-  $("#hdSteps").innerHTML=HD.map(([t,d],i)=>`
-   <div class="step ${i<hdI?"on":""}"><span class="dot">${i+1}</span>
-   <span><span class="st">${t}</span><br><span class="sd">${i<hdI?d:"…"}</span></span></div>`).join("");
-  $("#hdBtn").textContent=hdI>=HD.length?"Finished":"Next step";
-}
-$("#hdBtn").onclick=()=>{if(hdI<HD.length)hdI++;paintHd()};
-$("#hdReset").onclick=()=>{hdI=0;paintHd()};
-paintHd();
-
-paintProgress();
-go(["home",...MODULES.map(m=>m.id)].includes(location.hash.slice(1))?location.hash.slice(1):"home");
-</script>
-</body>
-</html>
+let doneSet=new Set(JSON.parse(localStorage.getItem('aiDone')||'[]'));
+function paint(){document.getElementById('progText').textContent=doneSet.size+' / 9 chapters';document.getElementById('progFill').style.width=(doneSet.size/9*100)+'%'}
+function done(n,btn){doneSet.add(n);localStorage.setItem('aiDone',JSON.stringify([...doneSet]));btn.textContent='✓ Done — chapter '+(n)+' complete';btn.classList.add('alt');paint()}
+paint();
+document.querySelectorAll('.quiz').forEach(q=>{let opts=q.dataset.o.split('|');q.innerHTML='<h3>Check</h3><p>'+q.dataset.q+'</p>'+opts.map(o=>'<button onclick="ans(this,\''+q.dataset.a.replace(/'/g,"")+'\')">'+o+'</button>').join('')+'<p class="fb"></p>'});
+function ans(b,a){let ok=b.textContent===a;b.className=ok?'right':'wrong';b.parentElement.querySelector('.fb').innerHTML=ok?'<span class="done">Correct. Brain stronger 💪</span>':'Not yet — re-read the example above, try again.'}
+function temp(v){document.getElementById('tempVal').textContent=v;let o=document.getElementById('tempOut');o.textContent=v<0.4?v+' → picks mat almost every time. Good for classify/facts.':v<1?v+' → mat mostly, floor sometimes. Balanced drafting.':v+' → roof/moon can appear. Creative, risky for facts.'}
+function runAgent(){let lines=['1 classify → password, confidence 0.94','2 search_docs → score 0.89, "expires in 15 min"','3 check_account → locked=true, tries=5','4 route → risky, human approval needed','5 approval → YES (human clicked)','6 send_reset → sent, expires 15 min','7 log → 6 events saved. Done in 40s.'];let el=document.getElementById('agentOut');el.textContent='';lines.forEach((l,i)=>setTimeout(()=>el.textContent+=l+'\n',i*450))}
+</script></body></html>
