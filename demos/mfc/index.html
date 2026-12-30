@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MFC — Mehar Fast Food Corner | Dil Wala Burger, Chichawatni</title>
+<meta name="description" content="MFC Mehar Fast Food Corner, Chak 7/11-L Chichawatni. Dil Wala Burger, shami burger, chicken burger, shawarma. Demo website.">
+<style>
+:root{--red:#e4002b;--red-d:#b00020;--ink:#202124;--mut:#6b7280;--bg:#fff8f2;--card:#fff;--line:#f1e2d8;--gold:#ffb300;--green:#128c4a}
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',system-ui,-apple-system,Roboto,Arial,sans-serif}
+body{background:var(--bg);color:var(--ink);padding-bottom:86px}
+a{color:inherit;text-decoration:none}
+.stripes{display:flex;height:26px}
+.stripes i{flex:1;background:var(--red)}
+.stripes i:nth-child(even){background:#fff}
+header{position:sticky;top:0;z-index:50;background:#fff;box-shadow:0 2px 14px rgba(0,0,0,.08)}
+.hbar{max-width:1100px;margin:auto;display:flex;align-items:center;gap:14px;padding:10px 16px}
+.logo{display:flex;align-items:center;gap:10px}
+.logo-badge{background:var(--red);color:#fff;font-weight:900;font-size:26px;letter-spacing:1px;padding:6px 14px;border-radius:12px;transform:skewX(-6deg);box-shadow:0 4px 0 var(--red-d)}
+.logo small{display:block;font-size:11px;color:var(--mut);font-weight:700;letter-spacing:.4px}
+.logo b{font-size:15px}
+.demo-tag{margin-left:auto;background:#fff3cd;color:#8a6d00;border:1px solid #ffe08a;font-size:11px;font-weight:800;padding:4px 10px;border-radius:99px}
+.cart-btn{background:var(--ink);color:#fff;border:0;padding:10px 16px;border-radius:99px;font-weight:800;cursor:pointer;font-size:14px}
+.cart-btn span{background:var(--red);border-radius:99px;padding:1px 8px;margin-left:6px}
+.hero{background:linear-gradient(135deg,var(--red) 0%,var(--red-d) 70%);color:#fff;overflow:hidden;position:relative}
+.hero-in{max-width:1100px;margin:auto;padding:44px 16px 40px;display:grid;grid-template-columns:1.15fr .85fr;gap:24px;align-items:center}
+.hero h1{font-size:clamp(34px,6vw,58px);line-height:1.02;font-weight:900;text-transform:uppercase}
+.hero h1 em{color:var(--gold);font-style:normal}
+.hero p{margin:14px 0 20px;font-size:16px;opacity:.95;max-width:480px}
+.hero .cta{display:flex;gap:10px;flex-wrap:wrap}
+.btn{display:inline-block;padding:13px 24px;border-radius:99px;font-weight:900;font-size:15px;border:0;cursor:pointer}
+.btn-gold{background:var(--gold);color:#3a2400}
+.btn-white{background:#fff;color:var(--red-d)}
+.hero-stats{display:flex;gap:22px;margin-top:26px}
+.hero-stats b{font-size:20px;display:block}
+.hero-stats span{font-size:12px;opacity:.9}
+.burger-art{display:flex;justify-content:center}
+.burger-card{background:#fff;border-radius:28px;padding:26px 20px;text-align:center;color:var(--ink);box-shadow:0 18px 40px rgba(0,0,0,.25);width:min(320px,100%)}
+.burger-card .heart{font-size:13px;font-weight:900;color:var(--red);letter-spacing:2px}
+.burger-card h3{font-size:26px;font-weight:900;margin:4px 0}
+.burger-card p{color:var(--mut);font-size:13px;margin:0 0 12px}
+.price-row{display:flex;justify-content:center;gap:10px;align-items:center}
+.price-row .now{font-size:28px;font-weight:900;color:var(--red)}
+.price-row .was{text-decoration:line-through;color:var(--mut)}
+.warn{max-width:1100px;margin:18px auto 0;padding:0 16px}
+.warn-in{background:#fff;border:2px dashed var(--red);border-radius:16px;padding:14px 16px;display:flex;gap:12px;align-items:flex-start}
+.warn-in b{color:var(--red-d)}
+.warn-in p{font-size:14px;color:#444}
+section{max-width:1100px;margin:auto;padding:34px 16px 6px}
+.sec-head{display:flex;align-items:end;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.sec-head h2{font-size:30px;font-weight:900;text-transform:uppercase}
+.sec-head h2 em{color:var(--red);font-style:normal}
+.sec-head p{color:var(--mut);font-size:14px}
+.cats{display:flex;gap:8px;overflow-x:auto;padding:16px 0 4px;scrollbar-width:none}
+.cats::-webkit-scrollbar{display:none}
+.cat{white-space:nowrap;border:2px solid var(--line);background:#fff;padding:9px 18px;border-radius:99px;font-weight:800;cursor:pointer;font-size:14px}
+.cat.on{background:var(--red);border-color:var(--red);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px;padding:18px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden;display:flex;flex-direction:column}
+.card-art{height:130px;display:flex;align-items:center;justify-content:center;background:repeating-linear-gradient(90deg,#fff 0 34px,#ffe9ec 34px 68px);position:relative}
+.badge{position:absolute;top:10px;left:10px;background:var(--red);color:#fff;font-size:10px;font-weight:900;letter-spacing:1px;padding:4px 9px;border-radius:99px}
+.card-body{padding:14px 16px 16px;display:flex;flex-direction:column;gap:6px;flex:1}
+.card-body h3{font-size:17px;font-weight:900}
+.card-body .urdu{color:var(--mut);font-size:13px}
+.card-body p{font-size:13px;color:#555;flex:1}
+.card-foot{display:flex;align-items:center;justify-content:space-between;margin-top:8px}
+.card-foot .rs{font-size:20px;font-weight:900;color:var(--red)}
+.card-foot .rs small{font-size:11px;color:var(--mut);font-weight:700}
+.add{background:var(--red);color:#fff;border:0;width:42px;height:42px;border-radius:50%;font-size:22px;font-weight:900;cursor:pointer;box-shadow:0 4px 0 var(--red-d)}
+.add:active{transform:translateY(3px);box-shadow:none}
+.qty{display:flex;align-items:center;gap:10px}
+.qty button{width:34px;height:34px;border-radius:50%;border:2px solid var(--red);background:#fff;color:var(--red);font-size:18px;font-weight:900;cursor:pointer}
+.qty b{font-size:16px;min-width:18px;text-align:center}
+.deal{background:var(--ink);color:#fff;border-radius:24px;padding:28px 24px;display:grid;grid-template-columns:1fr auto;gap:18px;align-items:center}
+.deal h3{font-size:26px;font-weight:900;text-transform:uppercase}
+.deal h3 em{color:var(--gold);font-style:normal}
+.deal p{opacity:.85;margin-top:6px;font-size:14px}
+.info{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;padding:18px 0}
+.info-card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:20px}
+.info-card h3{font-size:16px;font-weight:900;margin-bottom:8px;color:var(--red-d)}
+.info-card p{font-size:14px;color:#444;line-height:1.55}
+footer{background:var(--ink);color:#cfd2d6;margin-top:40px}
+.foot{max-width:1100px;margin:auto;padding:34px 16px 26px;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:24px}
+.foot h4{color:#fff;margin-bottom:10px;font-size:15px}
+.foot p,.foot a{font-size:13px;line-height:1.7;display:block}
+.foot .logo-badge{display:inline-block;margin-bottom:10px}
+.copy{border-top:1px solid #333;text-align:center;padding:14px;font-size:12px}
+.bottom-bar{position:fixed;left:0;right:0;bottom:0;z-index:60;background:rgba(255,255,255,.96);backdrop-filter:blur(10px);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(4,1fr);padding-bottom:env(safe-area-inset-bottom)}
+.bottom-bar a,.bottom-bar button{display:flex;flex-direction:column;align-items:center;gap:3px;padding:10px 4px 8px;font-size:12px;font-weight:800;color:#555;background:none;border:0;cursor:pointer}
+.bottom-bar svg{width:22px;height:22px}
+.bottom-bar .wa{color:var(--green)}
+.bottom-bar .red{color:var(--red)}
+.drawer{position:fixed;inset:0;z-index:80;display:none}
+.drawer.open{display:block}
+.drawer .shade{position:absolute;inset:0;background:rgba(0,0,0,.5)}
+.drawer .panel{position:absolute;right:0;top:0;bottom:0;width:min(400px,92vw);background:#fff;display:flex;flex-direction:column}
+.panel-head{background:var(--red);color:#fff;padding:18px;display:flex;justify-content:space-between;align-items:center}
+.panel-head b{font-size:18px}
+.panel-head button{background:#fff;color:var(--red-d);border:0;width:34px;height:34px;border-radius:50%;font-weight:900;cursor:pointer}
+.panel-items{flex:1;overflow-y:auto;padding:16px}
+.ci{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid var(--line)}
+.ci b{font-size:14px;display:block}
+.ci span{font-size:13px;color:var(--mut)}
+.empty{text-align:center;color:var(--mut);padding:40px 10px;font-size:14px}
+.panel-foot{padding:16px;border-top:1px solid var(--line)}
+.total-row{display:flex;justify-content:space-between;font-weight:900;font-size:17px;margin-bottom:12px}
+.wa-btn{display:block;text-align:center;background:var(--green);color:#fff;padding:15px;border-radius:14px;font-weight:900;font-size:16px}
+.wa-btn.off{opacity:.45;pointer-events:none}
+.note{font-size:12px;color:var(--mut);text-align:center;margin-top:10px}
+@media(max-width:760px){.hero-in{grid-template-columns:1fr;padding-top:30px}.deal{grid-template-columns:1fr}.logo small{display:none}}
+</style>
+</head>
+<body>
+<div class="stripes"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<header>
+  <div class="hbar">
+    <a class="logo" href="#">
+      <span class="logo-badge">MFC</span>
+      <span><b>Mehar Fast Food Corner</b><small>CHAK 7/11-L · CHICHAWATNI</small></span>
+    </a>
+    <span class="demo-tag">DEMO</span>
+    <button class="cart-btn" onclick="openCart()">Cart<span id="cartCount">0</span></button>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="hero-in">
+    <div>
+      <h1>Dil Wala <em>Burger</em><br>Ab Online Order</h1>
+      <p>Chichawatni ka mashhoor heart-shaped burger, desi shami, chicken shawarma — garam, fresh, aur seedha WhatsApp par order.</p>
+      <div class="cta">
+        <a class="btn btn-gold" href="#menu">Menu Dekho</a>
+        <a class="btn btn-white" href="#" onclick="openCart();return false">Order Karo</a>
+      </div>
+      <div class="hero-stats">
+        <div><b>1.2M+</b><span>TikTok followers</span></div>
+        <div><b>20M+</b><span>song views</span></div>
+        <div><b>Fresh</b><span>har order par</span></div>
+      </div>
+    </div>
+    <div class="burger-art">
+      <div class="burger-card">
+        <svg width="170" height="140" viewBox="0 0 170 140" role="img" aria-label="Dil Wala Burger">
+          <path d="M25 52 Q85 8 145 52 L145 58 L25 58 Z" fill="#f2a541"/>
+          <path d="M85 30 c-6-10-24-8-24 4 c0 9 12 15 24 24 c12-9 24-15 24-24 c0-12-18-14-24-4z" fill="#e4002b"/>
+          <rect x="20" y="60" width="130" height="10" rx="5" fill="#7ac74f"/>
+          <rect x="24" y="72" width="122" height="14" rx="7" fill="#8a4b1f"/>
+          <path d="M28 88 h114 l-8 14 h-98 Z" fill="#ffd23f"/>
+          <path d="M25 104 h120 q0 18-20 18 h-80 q-20 0-20-18z" fill="#f2a541"/>
+        </svg>
+        <div class="heart">SIGNATURE</div>
+        <h3>Dil Wala Burger</h3>
+        <p>Heart-shaped bun, crispy chicken, desi sauce</p>
+        <div class="price-row"><span class="now">Rs 350</span><span class="was">Rs 450</span></div>
+        <p style="margin-top:6px">Demo price</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="warn">
+  <div class="warn-in">
+    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#e4002b" stroke-width="2.4"><path d="M12 3 L22 20 H2 Z"/><path d="M12 10 v5 M12 18 v.5"/></svg>
+    <p><b>Official MFC sirf yahi hai.</b> Fake websites aur numbers MFC ke naam par menu laga rahe hain. Advance payment kisi online number par na bhejen — order sirf is page ke WhatsApp button se karen.</p>
+  </div>
+</div>
+
+<section id="menu">
+  <div class="sec-head">
+    <div><h2>Hamara <em>Menu</em></h2><p>Sab prices demo hain — asal rate shop par confirm hoga.</p></div>
+  </div>
+  <div class="cats" id="cats"></div>
+  <div class="grid" id="grid"></div>
+</section>
+
+<section>
+  <div class="deal">
+    <div>
+      <h3>Family Deal <em>Rs 1,499</em></h3>
+      <p>2 Dil Wala Burger + 2 Shami Burger + bari fries + 1.5L drink. Demo offer.</p>
+    </div>
+    <button class="btn btn-gold" onclick="addItem('family')">Deal Add Karo</button>
+  </div>
+</section>
+
+<section id="visit">
+  <div class="sec-head"><div><h2>Shop Par <em>Aao</em></h2></div></div>
+  <div class="info">
+    <div class="info-card"><h3>Location</h3><p>MFC — Mehar Fast Food Corner<br>Chak 7/11-L, Chichawatni<br>Sahiwal District, Punjab</p></div>
+    <div class="info-card"><h3>Timing</h3><p>Rozana dopahar se raat der tak.<br>Demo timing — asal timing shop se confirm karen.</p></div>
+    <div class="info-card"><h3>Order</h3><p>Menu se items chunen, cart banayen, WhatsApp par order bhejen. Payment shop par ya delivery par.</p></div>
+  </div>
+</section>
+
+<footer>
+  <div class="foot">
+    <div><span class="logo-badge">MFC</span><p>Mehar Fast Food Corner<br>Chak 7/11-L, Chichawatni, Punjab</p></div>
+    <div><h4>Menu</h4><a href="#menu">Burgers</a><a href="#menu">Shawarma</a><a href="#menu">Fries &amp; Sides</a><a href="#menu">Drinks</a></div>
+    <div><h4>Official</h4><p>TikTok / Instagram: @mfc711l<br>YouTube: @MeharFastFood</p></div>
+    <div><h4>Note</h4><p>Ye demo website hai. Prices aur timing demo hain, asal maloomat shop se confirm karen.</p></div>
+  </div>
+  <div class="copy">MFC — Mehar Fast Food Corner · Demo concept, not the official site yet</div>
+</footer>
+
+<nav class="bottom-bar">
+  <a href="tel:+923000000000"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 4h4l2 5-3 2a13 13 0 0 0 5 5l2-3 5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>Call</a>
+  <button class="wa" onclick="openCart()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a9 9 0 1 1-16.6 4.6L3 21l4.5-1.3A9 9 0 0 1 21 12z"/><path d="M9 9.5c.5 2.5 3 5 5.5 5.5l1-1.5 2.5 1c-.3 1.5-1.5 2.5-3 2.3C9.8 16.3 7.7 14.2 7.2 9c-.2-1.5.8-2.7 2.3-3l1 2.5z" fill="currentColor" stroke="none"/></svg>WhatsApp</button>
+  <a class="red" href="#menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h16"/></svg>Menu</a>
+  <a href="https://www.google.com/maps/search/?api=1&query=Chak+7%2F11-L+Chichawatni" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6-7-11a7 7 0 0 1 14 0c0 5-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>Directions</a>
+</nav>
+
+<div class="drawer" id="drawer">
+  <div class="shade" onclick="closeCart()"></div>
+  <div class="panel">
+    <div class="panel-head"><b>Your Order</b><button onclick="closeCart()">×</button></div>
+    <div class="panel-items" id="cartItems"></div>
+    <div class="panel-foot">
+      <div class="total-row"><span>Total (demo)</span><span id="cartTotal">Rs 0</span></div>
+      <a class="wa-btn off" id="waBtn" href="#" target="_blank" rel="noopener">WhatsApp Par Order Bhejo</a>
+      <p class="note">Demo number hai — asal shop number yahan lagega.</p>
+    </div>
+  </div>
+</div>
+
+<script>
+var MENU=[
+ {id:'dil',cat:'Burgers',name:'Dil Wala Burger',urdu:'دل والا برگر',desc:'Heart-shaped bun, crispy chicken fillet, desi sauce, salad.',price:350,badge:'SIGNATURE'},
+ {id:'shami',cat:'Burgers',name:'Shami Burger',urdu:'شامی برگر',desc:'Desi shami kebab, anda, hari chutney, bun — gali wala asal swaad.',price:180,badge:'DESI'},
+ {id:'anda-shami',cat:'Burgers',name:'Anda Shami Burger',urdu:'انڈا شامی برگر',desc:'Shami kebab ke upar fry anda, pyaz, imli chutney.',price:220},
+ {id:'chicken',cat:'Burgers',name:'Chicken Burger',urdu:'چکن برگر',desc:'Crispy chicken patty, mayo, salad, soft bun.',price:300},
+ {id:'zinger',cat:'Burgers',name:'Zinger Burger',urdu:'زنگر برگر',desc:'Spicy crispy fillet, cheese slice, special sauce.',price:420,badge:'SPICY'},
+ {id:'pizza',cat:'Burgers',name:'Pizza Burger',urdu:'پیزا برگر',desc:'Chicken, cheese, pizza sauce, capsicum — dono swaad ek saath.',price:380},
+ {id:'omelette',cat:'Burgers',name:'Omelette Burger',urdu:'آملیٹ برگر',desc:'Masala omelette, hari mirch, bun — nashta special.',price:150},
+ {id:'shawarma',cat:'Shawarma',name:'Chicken Shawarma',urdu:'چکن شوارما',desc:'Garlic sauce, chicken strips, fries andar, pita wrap.',price:250,badge:'POPULAR'},
+ {id:'shawarma-platter',cat:'Shawarma',name:'Shawarma Platter',urdu:'شوارما پلیٹر',desc:'Khula shawarma, fries, salad, garlic sauce zyada.',price:450},
+ {id:'fries',cat:'Sides',name:'Masala Fries',urdu:'مصالحہ فرائز',desc:'Chatpata masala upar, crispy fries.',price:200},
+ {id:'loaded',cat:'Sides',name:'Loaded Fries',urdu:'لوڈڈ فرائز',desc:'Cheese sauce, chicken chunks, jalapeno.',price:350},
+ {id:'wings',cat:'Sides',name:'Chicken Wings (6)',urdu:'چکن ونگز',desc:'Spicy wings, dip sauce ke saath.',price:400},
+ {id:'drink',cat:'Drinks',name:'Cold Drink 345ml',urdu:'کولڈ ڈرنک',desc:'Thandi bottle, burger ke saath lazmi.',price:80},
+ {id:'drink15',cat:'Drinks',name:'Cold Drink 1.5L',urdu:'کولڈ ڈرنک بڑی',desc:'Family ke liye bari bottle.',price:220},
+ {id:'family',cat:'Deals',name:'Family Deal',urdu:'فیملی ڈیل',desc:'2 Dil Wala + 2 Shami + bari fries + 1.5L drink.',price:1499,badge:'DEAL'}
+];
+var CATS=['All','Burgers','Shawarma','Sides','Drinks','Deals'];
+var cart={},activeCat='All';
+var ART={
+ Burgers:'<svg width="120" height="92" viewBox="0 0 170 140"><path d="M25 52 Q85 8 145 52 L145 58 L25 58 Z" fill="#f2a541"/><rect x="20" y="60" width="130" height="10" rx="5" fill="#7ac74f"/><rect x="24" y="72" width="122" height="14" rx="7" fill="#8a4b1f"/><path d="M28 88 h114 l-8 14 h-98 Z" fill="#ffd23f"/><path d="M25 104 h120 q0 18-20 18 h-80 q-20 0-20-18z" fill="#f2a541"/></svg>',
+ Shawarma:'<svg width="110" height="92" viewBox="0 0 140 120"><path d="M35 15 h70 l-8 90 q-27 10-54 0 Z" fill="#f6d7a8"/><path d="M35 15 h70 l-3 34 h-64 Z" fill="#e8b06a"/><circle cx="58" cy="30" r="8" fill="#8a4b1f"/><circle cx="80" cy="26" r="8" fill="#7ac74f"/><circle cx="70" cy="40" r="8" fill="#e4002b"/></svg>',
+ Sides:'<svg width="110" height="92" viewBox="0 0 140 120"><path d="M30 45 h80 l-10 62 h-60 Z" fill="#e4002b"/><path d="M45 45 l-6-30 M62 45 l-2-34 M80 45 l4-32 M95 45 l10-26" stroke="#ffd23f" stroke-width="11" stroke-linecap="round"/><text x="70" y="86" text-anchor="middle" fill="#fff" font-size="17" font-weight="900">MFC</text></svg>',
+ Drinks:'<svg width="80" height="96" viewBox="0 0 100 130"><rect x="42" y="6" width="16" height="14" rx="3" fill="#202124"/><path d="M40 20 h20 l8 18 v78 q0 10-10 10 h-16 q-10 0-10-10 v-78 Z" fill="#e4002b"/><rect x="32" y="58" width="36" height="34" fill="#fff"/><text x="50" y="80" text-anchor="middle" fill="#e4002b" font-size="15" font-weight="900">MFC</text></svg>',
+ Deals:'<svg width="120" height="92" viewBox="0 0 170 140"><path d="M25 52 Q85 8 145 52 L145 58 L25 58 Z" fill="#f2a541"/><rect x="20" y="60" width="130" height="10" rx="5" fill="#7ac74f"/><rect x="24" y="72" width="122" height="14" rx="7" fill="#8a4b1f"/><path d="M25 104 h120 q0 18-20 18 h-80 q-20 0-20-18z" fill="#f2a541"/><circle cx="140" cy="30" r="22" fill="#ffb300"/><text x="140" y="36" text-anchor="middle" font-size="13" font-weight="900" fill="#3a2400">DEAL</text></svg>'
+};
+function rs(n){return 'Rs '+n.toLocaleString('en-PK')}
+function renderCats(){
+ document.getElementById('cats').innerHTML=CATS.map(function(c){
+  return '<button class="cat'+(c===activeCat?' on':'')+'" onclick="setCat(\''+c+'\')">'+c+'</button>';
+ }).join('');
+}
+function setCat(c){activeCat=c;renderCats();renderMenu()}
+function renderMenu(){
+ var items=MENU.filter(function(m){return activeCat==='All'||m.cat===activeCat});
+ document.getElementById('grid').innerHTML=items.map(function(m){
+  var q=cart[m.id]||0;
+  var ctrl=q===0
+   ? '<button class="add" onclick="addItem(\''+m.id+'\')" aria-label="Add '+m.name+'">+</button>'
+   : '<div class="qty"><button onclick="decItem(\''+m.id+'\')">−</button><b>'+q+'</b><button onclick="addItem(\''+m.id+'\')">+</button></div>';
+  return '<article class="card"><div class="card-art">'+(m.badge?'<span class="badge">'+m.badge+'</span>':'')+(ART[m.cat]||ART.Burgers)+'</div>'
+   +'<div class="card-body"><h3>'+m.name+'</h3><div class="urdu">'+m.urdu+'</div><p>'+m.desc+'</p>'
+   +'<div class="card-foot"><span class="rs">'+rs(m.price)+' <small>demo</small></span>'+ctrl+'</div></div></article>';
+ }).join('');
+}
+function addItem(id){cart[id]=(cart[id]||0)+1;sync()}
+function decItem(id){cart[id]=(cart[id]||0)-1;if(cart[id]<=0)delete cart[id];sync()}
+function sync(){
+ var count=0,total=0,lines=[];
+ MENU.forEach(function(m){var q=cart[m.id]||0;if(q){count+=q;total+=q*m.price;lines.push(q+' x '+m.name+' = '+rs(q*m.price))}});
+ document.getElementById('cartCount').textContent=count;
+ document.getElementById('cartTotal').textContent=rs(total);
+ var box=document.getElementById('cartItems');
+ if(!count){box.innerHTML='<div class="empty">Cart khali hai.<br>Menu se Dil Wala Burger add karen.</div>'}
+ else{
+  box.innerHTML=MENU.filter(function(m){return cart[m.id]}).map(function(m){
+   return '<div class="ci"><div><b>'+m.name+'</b><span>'+rs(m.price)+' demo</span></div>'
+    +'<div class="qty"><button onclick="decItem(\''+m.id+'\')">−</button><b>'+cart[m.id]+'</b><button onclick="addItem(\''+m.id+'\')">+</button></div></div>';
+  }).join('');
+ }
+ var btn=document.getElementById('waBtn');
+ if(count){
+  var msg='Assalam-o-Alaikum MFC! Mera order:\n'+lines.join('\n')+'\nTotal: '+rs(total)+' (demo prices)\nNaam: \nAddress: ';
+  btn.href='https://wa.me/923000000000?text='+encodeURIComponent(msg);
+  btn.classList.remove('off');
+ }else{btn.href='#';btn.classList.add('off')}
+ renderMenu();
+}
+function openCart(){document.getElementById('drawer').classList.add('open')}
+function closeCart(){document.getElementById('drawer').classList.remove('open')}
+renderCats();sync();
+</script>
+</body>
+</html>
