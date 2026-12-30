@@ -1,112 +1,246 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>BringoBunny — Fresh Sabzi, Lahore Rates</title>
-<meta name="description" content="Demo grocery app: fresh vegetables at Lahore Market Committee rates, cart and WhatsApp order.">
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>BringoBunny — Fresh Groceries Delivered</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <style>
-:root{--green:#15803d;--green-d:#14532d;--bg:#f6f8f4;--card:#fff;--ink:#1a2b1a;--mut:#64748b;--line:#e2e8f0;--amber:#f59e0b}
-*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
-body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);padding-bottom:150px}
-.wrap{max-width:560px;margin:0 auto}
-header{background:linear-gradient(135deg,var(--green-d),var(--green));color:#fff;padding:18px 16px 14px;border-radius:0 0 20px 20px}
-.brand{display:flex;align-items:center;gap:10px}
-.logo{width:42px;height:42px;background:#fff;border-radius:12px;display:grid;place-items:center}
-.logo svg{width:26px;height:26px;stroke:var(--green);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-h1{font-size:21px;letter-spacing:-.3px}
-.sub{font-size:12.5px;opacity:.88;margin-top:1px}
-.demo-tag{display:inline-block;background:var(--amber);color:#451a03;font-size:10.5px;font-weight:700;padding:2px 8px;border-radius:99px;margin-left:6px;vertical-align:2px}
-.search{margin-top:14px;position:relative}
-.search svg{position:absolute;left:12px;top:50%;transform:translateY(-50%);width:18px;height:18px;stroke:#94a3b8;fill:none;stroke-width:2;stroke-linecap:round}
-.search input{width:100%;border:0;border-radius:12px;padding:12px 14px 12px 38px;font-size:15px;outline:none;color:var(--ink)}
-.rate-note{font-size:11.5px;opacity:.9;margin-top:10px}
-.cats{display:flex;gap:8px;overflow-x:auto;padding:14px 16px 4px;scrollbar-width:none}
-.cats::-webkit-scrollbar{display:none}
-.cat{flex:0 0 auto;border:1px solid var(--line);background:#fff;padding:8px 14px;border-radius:99px;font-size:13.5px;font-weight:600;color:var(--ink);cursor:pointer}
-.cat.on{background:var(--green);color:#fff;border-color:var(--green)}
-.sec{padding:14px 16px 4px;font-size:16px;font-weight:800}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:12px 16px}
-@media(min-width:480px){.grid{grid-template-columns:1fr 1fr 1fr}}
-.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px;display:flex;flex-direction:column;gap:3px}
-.thumb{height:64px;border-radius:12px;display:grid;place-items:center;margin-bottom:6px}
-.thumb svg{width:34px;height:34px;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
-.name{font-size:14.5px;font-weight:700;line-height:1.25}
-.urdu{font-size:12px;color:var(--mut)}
-.price{font-size:15px;font-weight:800;color:var(--green-d);margin-top:3px}
-.price small{font-size:11.5px;color:var(--mut);font-weight:600}
-.add{margin-top:8px;background:var(--green);color:#fff;border:0;border-radius:10px;padding:10px;font-size:13.5px;font-weight:700;cursor:pointer;width:100%}
-.qty{margin-top:8px;display:flex;align-items:center;justify-content:space-between;background:#f0fdf4;border:1px solid #bbf7d0;border-radius:10px;overflow:hidden}
-.qty button{width:38px;height:38px;border:0;background:transparent;font-size:18px;font-weight:800;color:var(--green-d);cursor:pointer}
-.qty b{font-size:14px}
-.empty{padding:34px 16px;text-align:center;color:var(--mut);font-size:14px}
-footer{padding:18px 16px 8px;font-size:11.5px;color:var(--mut);line-height:1.6}
-footer a{color:var(--green-d)}
-.bar{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);padding:10px 16px calc(10px + env(safe-area-inset-bottom));z-index:20}
-.bar-in{max-width:560px;margin:0 auto}
-.tot{display:flex;justify-content:space-between;font-size:14px;margin-bottom:8px}
-.tot b{font-size:17px}
-.tot span{color:var(--mut)}
-.wa{width:100%;background:#22c55e;color:#fff;border:0;border-radius:12px;padding:14px;font-size:15.5px;font-weight:800;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px}
-.wa:disabled{background:#cbd5e1;cursor:not-allowed}
-.wa svg{width:20px;height:20px;fill:#fff}
-.sheet{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;z-index:30}
-.sheet.open{display:block}
-.panel{position:absolute;left:0;right:0;bottom:0;background:#fff;border-radius:20px 20px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom));max-width:560px;margin:0 auto;max-height:78vh;overflow:auto}
-.panel h2{font-size:17px;margin-bottom:12px}
-.row{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}
-.row small{color:var(--mut);display:block;font-size:12px}
-.mini{display:flex;align-items:center;gap:10px}
-.mini button{width:30px;height:30px;border-radius:8px;border:1px solid var(--line);background:#f8fafc;font-size:16px;font-weight:800;cursor:pointer}
-.close{width:100%;margin-top:14px;padding:12px;border-radius:12px;border:1px solid var(--line);background:#fff;font-weight:700;cursor:pointer}
-</style>
-</head>
-<body>
-<div class="wrap">
+:root{--p1:#3b0764;--p2:#581c87;--p3:#7e22ce;--p4:#9333ea;--p5:#a855f7;--p6:#c084fc;--p7:#e9d5ff;--p8:#f5f3ff;--bg:#f8fafc;--white:#fff;--dark:#0f0a19;--txt:#1e1b4b;--muted:#6b7280;--border:#e5e7eb;--red:#ef4444;--green:#10b981;--amber:#f59e0b;--blue:#3b82f6;--rmd:12px;--rlg:20px;--rxl:28px;--rpill:9999px;--sh1:0 1px 3px rgba(0,0,0,.06);--sh2:0 10px 30px rgba(59,7,100,.1);--sh3:0 25px 50px rgba(59,7,100,.18);--trans:.28s cubic-bezier(.4,0,.2,1)}
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Outfit',sans-serif;-webkit-tap-highlight-color:transparent}
+body{background:var(--bg);color:var(--txt);-webkit-font-smoothing:antialiased}
+button{cursor:pointer}.ic{width:1.15em;height:1.15em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vertical-align:-.18em;flex-shrink:0}input{font-family:'Outfit',sans-serif}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 26px;border:none;border-radius:var(--rpill);font-weight:700;font-size:.92rem;transition:var(--trans)}
+.btn-primary{background:linear-gradient(135deg,var(--p3),var(--p4));color:#fff;box-shadow:0 6px 20px rgba(147,51,234,.35)}
+.btn-white{background:#fff;color:var(--p3);box-shadow:var(--sh2)}
+.btn-ghost{background:rgba(255,255,255,.1);border:1.5px solid rgba(255,255,255,.4);color:#fff}
+header{position:sticky;top:0;z-index:200;background:rgba(255,255,255,.9);backdrop-filter:blur(16px);border-bottom:1px solid rgba(229,231,235,.8);padding:0 5%;display:flex;align-items:center;justify-content:space-between;height:70px;gap:12px}
+.logo{font-size:1.55rem;font-weight:900;color:var(--p3);display:flex;align-items:center;gap:10px;white-space:nowrap}
+.logo .ic{width:1.5em;height:1.5em;color:var(--p2)}
+.demo-tag{background:var(--amber);color:#451a03;font-size:.65rem;font-weight:800;padding:2px 8px;border-radius:99px;letter-spacing:.5px}
+.header-search{display:flex;align-items:center;background:var(--bg);border:2px solid var(--border);border-radius:var(--rpill);padding:0 6px 0 18px;flex:1;max-width:420px;transition:var(--trans)}
+.header-search:focus-within{border-color:var(--p4);box-shadow:0 0 0 4px rgba(168,85,247,.12)}
+.header-search input{border:none;background:transparent;outline:none;font-size:.95rem;width:100%;font-weight:500;color:var(--txt);padding:10px 0;min-width:0}
+.header-search button{background:var(--p3);color:#fff;border:none;border-radius:var(--rpill);padding:8px 16px;font-weight:700;font-size:.85rem}
+.header-actions{display:flex;align-items:center;gap:14px}
+.icon-btn{position:relative;width:44px;height:44px;border-radius:50%;background:var(--bg);border:1.5px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:1.15rem;color:var(--muted);transition:var(--trans)}
+.icon-btn:hover{border-color:var(--p4);color:var(--p3);background:var(--p8)}
+.badge-dot{position:absolute;top:-3px;right:-3px;background:var(--red);color:#fff;font-size:.65rem;font-weight:800;min-width:20px;height:20px;border-radius:99px;display:flex;align-items:center;justify-content:center;border:2px solid #fff;padding:0 4px}
+.admin-btn{font-size:.88rem;font-weight:700;padding:9px 20px;border-radius:var(--rpill);background:var(--p3);color:#fff;border:none;transition:var(--trans);display:inline-flex;align-items:center;gap:8px}
+.admin-btn:hover{background:var(--p2);transform:translateY(-1px)}
+#customer-view{padding-bottom:90px}
+.hero{background:linear-gradient(140deg,var(--p1) 0%,var(--p3) 55%,var(--p5) 100%);padding:64px 5% 80px;color:#fff;position:relative;overflow:hidden}
+.hero::after{content:'';position:absolute;right:-100px;top:-100px;width:600px;height:600px;background:rgba(255,255,255,.04);border-radius:50%}
+.hero-inner{max-width:1200px;margin:0 auto;position:relative;z-index:1}
+.hero h1{font-size:3.2rem;line-height:1.1;font-weight:900;margin-bottom:20px;letter-spacing:-.03em;max-width:640px}
+.hero h1 span{color:var(--p6)}
+.hero p{font-size:1.1rem;opacity:.88;margin-bottom:30px;line-height:1.7;max-width:560px}
+.hero-btns{display:flex;gap:15px;flex-wrap:wrap;margin-bottom:36px}
+.hero-stat-row{display:flex;gap:40px;flex-wrap:wrap}
+.hero-stat{display:flex;flex-direction:column}.hero-stat-num{font-size:1.6rem;font-weight:900}.hero-stat-lbl{font-size:.82rem;opacity:.8;font-weight:600}
+.rate-note{margin-top:22px;font-size:.82rem;opacity:.85}
+.section{max-width:1200px;margin:0 auto;padding:36px 5% 8px}
+.section-head{display:flex;align-items:end;justify-content:space-between;gap:16px;margin-bottom:18px}
+.section-head h2{font-size:1.7rem;font-weight:900;letter-spacing:-.02em}
+.section-head p{color:var(--muted);font-weight:500;margin-top:4px}
+.cats-pills-container{display:flex;gap:10px;overflow-x:auto;padding-bottom:14px;scrollbar-width:none}
+.cats-pills-container::-webkit-scrollbar{display:none}
+.cat-pill{display:inline-flex;align-items:center;gap:8px;padding:8px 18px;background:#fff;border:1.5px solid var(--border);border-radius:var(--rpill);transition:var(--trans);font-weight:700;font-size:.9rem;color:var(--txt);white-space:nowrap;box-shadow:var(--sh1)}
+.cat-pill:hover{border-color:var(--p5);color:var(--p3);background:var(--p8)}
+.cat-pill.active{background:linear-gradient(135deg,var(--p3),var(--p4));color:#fff;border-color:var(--p3);box-shadow:0 4px 12px rgba(147,51,234,.25)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:20px}
+.prod-card{background:#fff;border-radius:var(--rlg);overflow:hidden;box-shadow:var(--sh1);border:1.5px solid var(--border);transition:var(--trans);display:flex;flex-direction:column}
+.prod-card:hover{transform:translateY(-8px);box-shadow:var(--sh3);border-color:var(--p6)}
+.prod-img{height:120px;position:relative;overflow:hidden;display:grid;place-items:center}
+.prod-img .ic.big{width:56px;height:56px}
+.new-badge{position:absolute;top:14px;left:14px;background:var(--green);color:#fff;padding:5px 12px;border-radius:99px;font-size:.72rem;font-weight:800;letter-spacing:.5px}
+.prod-body{padding:16px;display:flex;flex-direction:column;flex:1}
+.prod-name{font-size:1rem;font-weight:800;margin-bottom:4px;line-height:1.2}
+.prod-weight{font-size:.78rem;color:var(--muted);font-weight:500;margin-bottom:10px}
+.prod-rating{display:flex;align-items:center;gap:5px;margin-bottom:6px;color:#f59e0b;font-size:.8rem}
+.prod-rating span{color:var(--muted);font-weight:600}
+.prod-price-row{display:flex;align-items:center;justify-content:space-between;margin-top:auto;padding-top:12px;border-top:1px solid var(--border)}
+.prod-price{font-size:1.2rem;font-weight:900;color:var(--p3)}
+.prod-price small{font-size:.75rem;color:var(--muted);font-weight:600}
+.add-btn{width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,var(--p3),var(--p4));border:none;color:#fff;font-size:1.1rem;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 12px rgba(147,51,234,.4);transition:var(--trans)}
+.add-btn:hover{transform:scale(1.15)}
+.qty{display:flex;align-items:center;gap:8px;background:var(--p8);border:1.5px solid var(--p7);border-radius:var(--rpill);padding:4px 6px;font-weight:800;color:var(--p2)}
+.qty button{width:28px;height:28px;border-radius:50%;border:none;background:var(--p3);color:#fff;font-weight:800}
+footer{background:var(--dark);color:#cbd5e1;padding:48px 5% 110px;margin-top:48px}
+.footer-inner{max-width:1200px;margin:0 auto}
+footer .logo{color:#fff;margin-bottom:14px}footer a{color:var(--p6)}
+.bottom-nav{display:none;position:fixed;bottom:0;width:100%;background:rgba(255,255,255,.96);backdrop-filter:blur(16px);border-top:1px solid var(--border);padding:12px 0 24px;z-index:300;justify-content:space-around}
+.nav-item{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:.7rem;font-weight:700;color:var(--muted);cursor:pointer;transition:var(--trans);position:relative;background:none;border:none;font-family:'Outfit',sans-serif}
+.nav-item .ic{width:24px;height:24px}.nav-item.active{color:var(--p3)}.nav-item.active .ic{transform:translateY(-2px)}
+.cart-overlay{position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:400;opacity:0;pointer-events:none;transition:var(--trans)}
+.cart-overlay.open{opacity:1;pointer-events:all}
+.cart-sidebar{position:fixed;top:0;right:0;width:100%;max-width:420px;height:100dvh;background:#fff;z-index:401;transform:translateX(100%);transition:transform var(--trans);display:flex;flex-direction:column;box-shadow:var(--sh3)}
+.cart-sidebar.open{transform:translateX(0)}
+.cart-header{padding:20px 24px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between}
+.cart-header h3{font-size:1.4rem;font-weight:800}
+.cart-close{background:none;border:none;font-size:1.6rem;color:var(--muted);padding:10px}
+.cart-items{flex:1;overflow-y:auto;padding:16px 24px}
+.cart-row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--border)}
+.cart-row small{display:block;color:var(--muted);font-weight:600}
+.cart-foot{padding:20px 24px;border-top:1px solid var(--border)}
+.cart-total{display:flex;justify-content:space-between;font-size:1.15rem;font-weight:900;margin-bottom:14px}
+.wa-btn{width:100%;background:#25d366;color:#fff}
+.wa-btn:disabled{opacity:.45}
+.empty{text-align:center;color:var(--muted);padding:40px 0;font-weight:600}
+.chat-widget-btn{position:fixed;bottom:24px;right:24px;width:60px;height:60px;border-radius:50%;background:linear-gradient(135deg,var(--p3),var(--p4));color:#fff;border:none;display:flex;align-items:center;justify-content:center;font-size:1.55rem;box-shadow:0 8px 24px rgba(147,51,234,.45);z-index:500;transition:var(--trans)}
+.chat-widget-btn:hover{transform:scale(1.08) rotate(5deg)}
+.chat-window{position:fixed;bottom:96px;right:24px;width:380px;max-width:calc(100vw - 32px);height:500px;max-height:calc(100dvh - 190px);background:#fff;border-radius:var(--rlg);box-shadow:var(--sh3);border:1.5px solid var(--border);display:flex;flex-direction:column;overflow:hidden;z-index:501;opacity:0;transform:translateY(20px) scale(.95);pointer-events:none;transition:var(--trans)}
+.chat-window.open{opacity:1;transform:none;pointer-events:all}
+.chat-head{background:linear-gradient(135deg,var(--p2),var(--p4));color:#fff;padding:18px 20px;display:flex;gap:12px;align-items:center}
+.chat-head .ava{width:42px;height:42px;border-radius:50%;background:rgba(255,255,255,.18);display:grid;place-items:center;font-size:1.3rem}
+.chat-head h3{font-size:1.05rem}.chat-head p{font-size:.78rem;opacity:.85}
+.chat-body{flex:1;overflow-y:auto;padding:16px;background:var(--p8);display:flex;flex-direction:column;gap:10px}
+.msg{max-width:85%;padding:11px 14px;border-radius:18px;font-size:.9rem;line-height:1.5;font-weight:500}
+.msg.bot{background:#fff;border:1.5px solid var(--border);border-bottom-left-radius:6px;align-self:flex-start}
+.msg.me{background:linear-gradient(135deg,var(--p3),var(--p4));color:#fff;border-bottom-right-radius:6px;align-self:flex-end}
+.quick{display:flex;gap:8px;flex-wrap:wrap;padding:10px 14px;background:#fff;border-top:1px solid var(--border)}
+.quick button{border:1.5px solid var(--p7);background:var(--p8);color:var(--p2);border-radius:var(--rpill);padding:7px 13px;font-weight:700;font-size:.8rem}
+.chat-form{display:flex;gap:8px;padding:12px 14px;background:#fff;border-top:1px solid var(--border)}
+.chat-input{flex:1;padding:10px 16px;border:1.5px solid var(--border);border-radius:var(--rpill);font-size:.88rem;outline:none;min-width:0}
+.chat-input:focus{border-color:var(--p4);box-shadow:0 0 0 3px rgba(168,85,247,.1)}
+.chat-send-btn{width:38px;height:38px;border-radius:50%;background:var(--p3);color:#fff;border:none;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+/* ADMIN exact theme */
+#admin-view{display:none;min-height:calc(100vh - 70px);background:#f1f5f9}
+#admin-view.open{display:flex}
+.sidebar{width:270px;background:#fff;border-right:1px solid var(--border);padding:28px 0;display:flex;flex-direction:column;flex-shrink:0;position:sticky;top:70px;height:calc(100vh - 70px);overflow-y:auto}
+.sidebar-brand{padding:0 24px 24px;border-bottom:1px solid var(--border);margin-bottom:16px}
+.sidebar-brand h3{font-size:1.2rem;font-weight:900;color:var(--p2)}
+.sidebar-brand p{font-size:.78rem;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:1px;margin-top:4px}
+.sidebar-label{font-size:.72rem;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:1px;padding:14px 24px 8px}
+.side-item{display:flex;align-items:center;gap:12px;padding:12px 24px;font-weight:700;color:var(--muted);border:none;background:none;width:100%;text-align:left;font-size:.95rem;font-family:'Outfit',sans-serif;transition:var(--trans)}
+.side-item:hover{background:var(--p8);color:var(--p3)}
+.side-item.active{background:var(--p8);color:var(--p3);border-right:3px solid var(--p3)}
+.admin-main{flex:1;padding:32px;min-width:0}
+.admin-top{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:24px;flex-wrap:wrap}
+.admin-top h2{font-size:1.8rem;font-weight:900}
+.admin-top p{color:var(--muted);font-weight:500}
+.role-badge{font-size:.7rem;font-weight:800;background:var(--p8);color:var(--p3);padding:3px 10px;border-radius:99px;text-transform:uppercase}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:18px;margin-bottom:24px}
+.stat-card{background:#fff;border-radius:var(--rlg);padding:24px;border:1.5px solid var(--border);box-shadow:var(--sh1);display:flex;align-items:center;gap:18px}
+.stat-icon{width:52px;height:52px;border-radius:var(--rmd);display:flex;align-items:center;justify-content:center;font-size:1.4rem;flex-shrink:0}
+.stat-icon.purple{background:var(--p8);color:var(--p3)}.stat-icon.green{background:#d1fae5;color:var(--green)}.stat-icon.amber{background:#fef3c7;color:var(--amber)}.stat-icon.blue{background:#dbeafe;color:var(--blue)}
+.stat-card b{font-size:1.5rem;font-weight:900;display:block}.stat-card span{color:var(--muted);font-weight:600;font-size:.85rem}
+.admin-card{background:#fff;border-radius:var(--rlg);border:1.5px solid var(--border);box-shadow:var(--sh1);overflow:hidden;margin-bottom:24px}
+.admin-card-head{padding:20px 24px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.admin-card-head h3{font-size:1.1rem;font-weight:800}
+.table-wrap{overflow-x:auto}table{width:100%;border-collapse:separate;border-spacing:0;min-width:620px}
+thead th{padding:14px 18px;background:#f8fafc;color:var(--muted);font-size:.78rem;font-weight:800;text-transform:uppercase;letter-spacing:1px;border-bottom:1px solid var(--border);white-space:nowrap;text-align:left}
+tbody td{padding:16px 18px;border-bottom:1px solid var(--border);vertical-align:middle;font-weight:500;font-size:.92rem}
+.badge{padding:5px 14px;border-radius:99px;font-size:.75rem;font-weight:800;text-transform:uppercase;letter-spacing:.5px;display:inline-block;white-space:nowrap}
+.badge-pending{background:#fef3c7;color:#d97706}.badge-confirmed{background:#dbeafe;color:#2563eb}.badge-delivering{background:#ede9fe;color:var(--p3)}.badge-delivered{background:#d1fae5;color:#059669}
+.rate-input{width:90px;padding:8px 10px;border:1.5px solid var(--border);border-radius:var(--rmd);font-weight:700;outline:none}
+.rate-input:focus{border-color:var(--p4)}
+.toast{position:fixed;left:50%;bottom:110px;transform:translate(-50%,20px);background:var(--dark);color:#fff;padding:13px 22px;border-radius:var(--rpill);font-weight:700;z-index:600;opacity:0;pointer-events:none;transition:var(--trans);box-shadow:var(--sh3);max-width:90vw;text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:900px){.header-search{display:none}.hero{padding:44px 5% 56px}.hero h1{font-size:2.2rem}.sidebar{display:none}.admin-main{padding:20px 16px 110px}.admin-mobile-tabs{display:flex!important}}
+.admin-mobile-tabs{display:none;gap:8px;overflow-x:auto;margin-bottom:18px;scrollbar-width:none}
+@media(max-width:768px){header{padding:0 14px;gap:8px}.demo-tag{display:none}.logo{font-size:1.15rem}.icon-btn{width:40px;height:40px}.bottom-nav{display:flex;padding-bottom:calc(12px + env(safe-area-inset-bottom,0px))}.chat-widget-btn{bottom:96px;right:16px}.chat-window{bottom:168px;right:16px}.grid{grid-template-columns:repeat(2,1fr);gap:14px}.prod-img{height:92px}.logo{font-size:1.25rem}.admin-btn{padding:8px 14px}footer{padding:40px 16px calc(90px + env(safe-area-inset-bottom,0px))}}
+</style></head><body>
 <header>
-  <div class="brand">
-    <div class="logo"><svg viewBox="0 0 24 24"><path d="M6 3c-1 4 0 7 2 9M18 3c1 4 0 7-2 9"/><circle cx="12" cy="15" r="6"/><circle cx="10" cy="14" r=".5" fill="currentColor"/><circle cx="14" cy="14" r=".5" fill="currentColor"/><path d="M11 17h2"/></svg></div>
-    <div>
-      <h1>BringoBunny<span class="demo-tag">DEMO</span></h1>
-      <div class="sub">Fresh sabzi, ghar baithe order</div>
-    </div>
-  </div>
-  <div class="search">
-    <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-    <input id="q" type="search" placeholder="Search aloo, pyaz, tamatar...">
-  </div>
-  <div class="rate-note">Rates: Lahore Market Committee official list, 29 Dec 2026 (first rate, per kg). Demo prices — check date before ordering.</div>
+ <div class="logo"><svg class="ic" viewBox="0 0 24 24" style=""><path d="M12 21c-5 0-8-3.5-8-9C4 6 8 3 20 3c0 12-3 18-8 18Z M12 21C12 15 14 9 20 3"/></svg>BringoBunny <span class="demo-tag">DEMO</span></div>
+ <div class="header-search"><input id="search" placeholder="Search sabzi... Aloo, Pyaz, Tamatar"><button onclick="render()">Search</button></div>
+ <div class="header-actions">
+  <button class="icon-btn" onclick="openCart()" aria-label="Cart"><svg class="ic" viewBox="0 0 24 24" style=""><path d="M6 8h12l1 13H5L6 8Z M9 8V6a3 3 0 0 1 6 0v2"/></svg><span class="badge-dot" id="cartBadge" style="display:none">0</span></button>
+  <button class="admin-btn" onclick="showAdmin()"><svg class="ic" viewBox="0 0 24 24" style=""><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6l7-3Z M9 12l2 2 4-4"/></svg>Admin</button>
+ </div>
 </header>
 
-<nav class="cats" id="cats"></nav>
-<div class="sec" id="secTitle">All vegetables</div>
-<main class="grid" id="grid"></main>
-<div class="empty" id="empty" hidden>No vegetable found. Try another name.</div>
+<main id="customer-view">
+ <section class="hero"><div class="hero-inner">
+  <h1>Groceries Delivered in <span>30 Minutes</span></h1>
+  <p>Fresh produce, dairy, bakery and more — hand-picked daily and delivered straight to your door. No queues, no hassle.</p>
+  <div class="hero-btns"><button class="btn btn-white" onclick="document.getElementById('shop').scrollIntoView({behavior:'smooth'})"><svg class="ic" viewBox="0 0 24 24" style=""><path d="M5 9h14l-1.5 10h-11L5 9Z M8 9l3.5-5 M16 9L12.5 4"/></svg>Shop Now</button>
+  <button class="btn btn-ghost" onclick="toggleChat(true)"><svg class="ic" viewBox="0 0 24 24" style=""><path d="M4 5h16v11H9l-5 4V5Z M8 9h8 M8 12h5"/></svg>Chat Assistant</button></div>
+  <div class="hero-stat-row">
+   <div class="hero-stat"><span class="hero-stat-num">22</span><span class="hero-stat-lbl">Fresh Vegetables</span></div>
+   <div class="hero-stat"><span class="hero-stat-num">Rs 35+</span><span class="hero-stat-lbl">Rates per kg</span></div>
+   <div class="hero-stat"><span class="hero-stat-num">30 min</span><span class="hero-stat-lbl">Delivery</span></div>
+  </div>
+  <div class="rate-note">Rates: Lahore Market Committee official list, 29 Dec 2026 (first rate, per kg). Demo prices — check date before ordering.</div>
+ </div></section>
 
-<footer>
-  Demo store by Paraweb. Prices from Lahore Market Committee notification dated 29 December 2026, via
-  <a href="https://sachapakistani.com/vegetable-rate-today/" target="_blank" rel="noopener">sachapakistani.com</a>,
-  cross-checked with Lahore mandi rates 30 Dec 2026 on
-  <a href="https://www.saabkuch.pk/mandi-rates/c-lahore" target="_blank" rel="noopener">saabkuch.pk</a>.
-  Market prices change daily; shop rates may differ. WhatsApp button is a placeholder in this demo.
-</footer>
+ <section class="section" id="shop">
+  <div class="section-head"><div><h2>Fresh Vegetables</h2><p>Real Lahore rates, updated daily in admin panel</p></div></div>
+  <div class="cats-pills-container" id="cats"></div>
+  <div class="grid" id="grid"></div>
+ </section>
+ <footer><div class="footer-inner"><div class="logo"><svg class="ic" viewBox="0 0 24 24" style=""><path d="M12 21c-5 0-8-3.5-8-9C4 6 8 3 20 3c0 12-3 18-8 18Z M12 21C12 15 14 9 20 3"/></svg>BringoBunny</div>
+ <p>Demo storefront. Rates source: Lahore Market Committee 29 Dec 2026 via <a href="https://sachapakistani.com/vegetable-rate-today/">sachapakistani.com</a>. Market prices change daily; shop rates may differ. WhatsApp button is a placeholder.</p></div></footer>
+</main>
+
+<section id="admin-view">
+ <aside class="sidebar">
+  <div class="sidebar-brand"><h3>BringoBunny</h3><p>Admin Panel</p></div>
+  <div class="sidebar-label">Main</div>
+  <button class="side-item active" data-tab="dashboard" onclick="adminTab('dashboard',this)"><svg class="ic" viewBox="0 0 24 24" style=""><path d="M4 14a8 8 0 1 1 16 0 M12 14l4-4 M4 18h16"/></svg>Dashboard</button>
+  <button class="side-item" data-tab="orders" onclick="adminTab('orders',this)"><svg class="ic" viewBox="0 0 24 24" style=""><path d="M6 8h12l1 13H5L6 8Z M9 8V6a3 3 0 0 1 6 0v2"/></svg>Orders</button>
+  <button class="side-item" data-tab="products" onclick="adminTab('products',this)"><svg class="ic" viewBox="0 0 24 24" style=""><path d="M12 21c-5 0-8-3.5-8-9C4 6 8 3 20 3c0 12-3 18-8 18Z M12 21C12 15 14 9 20 3"/></svg>Products &amp; Rates</button>
+  <div class="sidebar-label">Store</div>
+  <button class="side-item" onclick="toast('Categories — sample only in demo')"><svg class="ic" viewBox="0 0 24 24" style=""><path d="M12 3l9 5-9 5-9-5 9-5Z M3 13l9 5 9-5"/></svg>Categories</button>
+  <button class="side-item" onclick="toast('Staff — sample only in demo')"><svg class="ic" viewBox="0 0 24 24" style=""><path d="M9 12a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7Z M3 20c.8-3.4 3-4.5 6-4.5s5.2 1.1 6 4.5 M16 5.5a3.5 3.5 0 0 1 0 6.5 M18 15.7c1.6.6 2.6 1.9 3 4.3"/></svg>Staff</button>
+  <button class="side-item" onclick="toast('Settings — sample only in demo')"><svg class="ic" viewBox="0 0 24 24" style=""><path d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/></svg>Settings</button>
+  <div class="sidebar-label">Exit</div>
+  <button class="side-item" onclick="showShop()"><svg class="ic" viewBox="0 0 24 24" style=""><path d="M4 10l1.5-6h13L20 10 M4 10h16v3a2.7 2.7 0 0 1-5.3 0 2.7 2.7 0 0 1-5.4 0A2.7 2.7 0 0 1 4 13v-3Z M6 16v5h12v-5"/></svg>Back to Store</button>
+ </aside>
+ <div class="admin-main">
+  <div class="admin-top"><div><h2 id="adminTitle">Dashboard</h2><p>Sample admin — rates edited here update the shop instantly</p></div>
+  <div><span class="role-badge">Admin</span> <button class="btn btn-primary" style="padding:10px 20px" onclick="showShop()">View Store</button></div></div>
+  <div class="admin-mobile-tabs cats-pills-container">
+   <button class="cat-pill active" onclick="adminTab('dashboard',this)">Dashboard</button>
+   <button class="cat-pill" onclick="adminTab('orders',this)">Orders</button>
+   <button class="cat-pill" onclick="adminTab('products',this)">Products &amp; Rates</button>
+  </div>
+  <div id="tab-dashboard">
+   <div class="stats">
+    <div class="stat-card"><div class="stat-icon purple"><svg class="ic" viewBox="0 0 24 24" style=""><path d="M6 8h12l1 13H5L6 8Z M9 8V6a3 3 0 0 1 6 0v2"/></svg></div><div><b>128</b><span>Orders today (sample)</span></div></div>
+    <div class="stat-card"><div class="stat-icon green"><svg class="ic" viewBox="0 0 24 24" style=""><path d="M3 7h18v10H3z M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z"/></svg></div><div><b>Rs 84,500</b><span>Sales today (sample)</span></div></div>
+    <div class="stat-card"><div class="stat-icon amber"><svg class="ic" viewBox="0 0 24 24" style=""><path d="M12 21c-5 0-8-3.5-8-9C4 6 8 3 20 3c0 12-3 18-8 18Z M12 21C12 15 14 9 20 3"/></svg></div><div><b>22</b><span>Vegetables live</span></div></div>
+    <div class="stat-card"><div class="stat-icon blue"><svg class="ic" viewBox="0 0 24 24" style=""><path d="M2 7h12v9H2z M14 10h4l3 3v3h-7 M6 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4Z M17 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4Z"/></svg></div><div><b>14</b><span>Delivering now</span></div></div>
+   </div>
+   <div class="admin-card"><div class="admin-card-head"><h3>Recent Orders</h3><button class="btn btn-primary" style="padding:9px 18px" onclick="adminTab('orders')">View All</button></div>
+   <div class="table-wrap"><table><thead><tr><th>Order</th><th>Customer</th><th>Items</th><th>Total</th><th>Status</th></tr></thead><tbody id="dashOrders"></tbody></table></div></div>
+  </div>
+  <div id="tab-orders" style="display:none">
+   <div class="admin-card"><div class="admin-card-head"><h3>All Orders (sample)</h3></div>
+   <div class="table-wrap"><table><thead><tr><th>Order</th><th>Customer</th><th>Area</th><th>Items</th><th>Total</th><th>Status</th></tr></thead><tbody id="allOrders"></tbody></table></div></div>
+  </div>
+  <div id="tab-products" style="display:none">
+   <div class="admin-card"><div class="admin-card-head"><h3>Products &amp; Rates — edit rate, shop updates live</h3><span class="badge badge-delivered">Live</span></div>
+   <div class="table-wrap"><table><thead><tr><th>Vegetable</th><th>Urdu</th><th>Category</th><th>Rate Rs/kg</th><th>Status</th></tr></thead><tbody id="rateRows"></tbody></table></div></div>
+  </div>
+ </div>
+</section>
+
+<div class="bottom-nav">
+ <button class="nav-item active" id="nav-home" onclick="showShop();setNav('nav-home');window.scrollTo({top:0,behavior:'smooth'})"><svg class="ic" viewBox="0 0 24 24" style=""><path d="M4 11l8-7 8 7 M6 10v10h12V10"/></svg><span>Home</span></button>
+ <button class="nav-item" id="nav-shop" onclick="showShop();setNav('nav-shop');document.getElementById('shop').scrollIntoView({behavior:'smooth'})"><svg class="ic" viewBox="0 0 24 24" style=""><path d="M5 9h14l-1.5 10h-11L5 9Z M8 9l3.5-5 M16 9L12.5 4"/></svg><span>Shop</span></button>
+ <button class="nav-item" id="nav-cart" onclick="openCart();setNav('nav-cart')"><svg class="ic" viewBox="0 0 24 24" style=""><path d="M6 8h12l1 13H5L6 8Z M9 8V6a3 3 0 0 1 6 0v2"/></svg><span>Cart</span></button>
+ <button class="nav-item" id="nav-profile" onclick="setNav('nav-profile');toast('Profile — sample only in demo')"><svg class="ic" viewBox="0 0 24 24" style=""><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8Z M5 21c1-4 4-5 7-5s6 1 7 5"/></svg><span>Profile</span></button>
+ <button class="nav-item" id="nav-admin" onclick="showAdmin();setNav('nav-admin')"><svg class="ic" viewBox="0 0 24 24" style=""><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6l7-3Z M9 12l2 2 4-4"/></svg><span>Admin</span></button>
 </div>
 
-<div class="bar"><div class="bar-in">
-  <div class="tot"><span id="count">Cart empty</span><span>Total <b id="total">Rs 0</b></span></div>
-  <button class="wa" id="waBtn" disabled>
-    <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.3Z"/></svg>
-    Order on WhatsApp
-  </button>
-  <button class="close" id="viewCart" style="margin-top:8px">View cart</button>
-</div></div>
+<div class="cart-overlay" id="cartOverlay" onclick="closeCart()"></div>
+<aside class="cart-sidebar" id="cartSidebar">
+ <div class="cart-header"><h3><svg class="ic" viewBox="0 0 24 24" style="color:var(--p3)"><path d="M6 8h12l1 13H5L6 8Z M9 8V6a3 3 0 0 1 6 0v2"/></svg> Your Cart</h3><button class="cart-close" onclick="closeCart()">&times;</button></div>
+ <div class="cart-items" id="cartItems"></div>
+ <div class="cart-foot"><div class="cart-total"><span>Total</span><span id="cartTotal">Rs 0</span></div>
+ <button class="btn wa-btn" id="waBtn" onclick="orderWA()"><svg class="ic" viewBox="0 0 24 24" style=""><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3Z M9 9c0 4 2 6 6 6l1-2-3-1-1 1c-1-.5-1.5-1-2-2l1-1-1-3-1 2Z"/></svg>Order on WhatsApp</button></div>
+</aside>
 
-<div class="sheet" id="sheet"><div class="panel">
-  <h2>Your cart</h2>
-  <div id="cartRows"></div>
-  <div class="row"><b>Total</b><b id="cartTotal">Rs 0</b></div>
-  <button class="close" id="closeSheet">Close</button>
-</div></div>
+<button class="chat-widget-btn" onclick="toggleChat()" aria-label="Chat"><svg class="ic" viewBox="0 0 24 24" style=""><path d="M4 5h16v11H9l-5 4V5Z M8 9h8 M8 12h5"/></svg></button>
+<div class="chat-window" id="chatWindow">
+ <div class="chat-head"><div class="ava"><svg class="ic" viewBox="0 0 24 24" style=""><path d="M12 21c-5 0-8-3.5-8-9C4 6 8 3 20 3c0 12-3 18-8 18Z M12 21C12 15 14 9 20 3"/></svg></div><div><h3>Bunny Assistant</h3><p>Sample chatbot — rates, delivery, order</p></div></div>
+ <div class="chat-body" id="chatBody"></div>
+ <div class="quick">
+  <button onclick="askChat('Aaj ke rates?')">Aaj ke rates?</button>
+  <button onclick="askChat('Delivery kitni dair mein?')">Delivery time</button>
+  <button onclick="askChat('Order status?')">Order status</button>
+  <button onclick="askChat('Aloo ka rate?')">Aloo rate</button>
+ </div>
+ <form class="chat-form" onsubmit="sendChat(event)"><input class="chat-input" id="chatInput" placeholder="Type message... Urdu / English"><button class="chat-send-btn" type="submit"><svg class="ic" viewBox="0 0 24 24" style=""><path d="M21 3L10 14 M21 3l-7 18-4-7-7-4 18-7Z"/></svg></button></form>
+</div>
+<div class="toast" id="toast"></div>
 
 <script>
 const ITEMS=[
@@ -134,72 +268,62 @@ const ITEMS=[
  {id:'phalian',name:'Beans',urdu:'Phalian Rawan',price:35,cat:'Seasonal',c:'#f0fdf4',s:'#15803d'}
 ];
 const CATS=['All','Daily','Roots','Leafy','Seasonal'];
-let cat='All',query='';
-const cart={}; // id -> kg
-const $=id=>document.getElementById(id);
-const leaf='<svg viewBox="0 0 24 24" style="stroke:STROKE"><path d="M12 21c-5 0-8-3.5-8-9C4 6 8 3 20 3c0 12-3 18-8 18Z"/><path d="M12 21C12 15 14 9 20 3"/></svg>';
-
-function renderCats(){
-  $('cats').innerHTML=CATS.map(c=>'<button class="cat'+(c===cat?' on':'')+'" data-cat="'+c+'">'+c+'</button>').join('');
-  document.querySelectorAll('.cat').forEach(b=>b.onclick=()=>{cat=b.dataset.cat;render()});
-}
-function visible(){
-  return ITEMS.filter(i=>(cat==='All'||i.cat===cat)&&
-    (i.name+' '+i.urdu).toLowerCase().includes(query));
-}
-function render(){
-  renderCats();
-  $('secTitle').textContent=cat==='All'?'All vegetables':cat+' vegetables';
-  const list=visible();
-  $('empty').hidden=list.length>0;
-  $('grid').innerHTML=list.map(i=>{
-    const q=cart[i.id]||0;
-    const btn=q===0
-      ?'<button class="add" data-add="'+i.id+'">Add 1 kg</button>'
-      :'<div class="qty"><button data-dec="'+i.id+'" aria-label="Remove">−</button><b>'+q+' kg</b><button data-inc="'+i.id+'" aria-label="Add more">+</button></div>';
-    return '<article class="card"><div class="thumb" style="background:'+i.c+'">'+leaf.replace('STROKE',i.s)+'</div>'
-      +'<div class="name">'+i.name+'</div><div class="urdu">'+i.urdu+'</div>'
-      +'<div class="price">Rs '+i.price+' <small>/ kg</small></div>'+btn+'</article>';
-  }).join('');
-  document.querySelectorAll('[data-add]').forEach(b=>b.onclick=()=>{cart[b.dataset.add]=1;render()});
-  document.querySelectorAll('[data-inc]').forEach(b=>b.onclick=()=>{cart[b.dataset.inc]++;render()});
-  document.querySelectorAll('[data-dec]').forEach(b=>b.onclick=()=>{const id=b.dataset.dec;cart[id]--;if(cart[id]<=0)delete cart[id];render()});
-  renderBar();
-}
-function totals(){
-  let n=0,t=0;
-  for(const id in cart){const i=ITEMS.find(x=>x.id===id);n+=cart[id];t+=cart[id]*i.price}
-  return{n,t};
-}
-function renderBar(){
-  const{n,t}=totals();
-  $('count').textContent=n===0?'Cart empty':n+' kg in cart';
-  $('total').textContent='Rs '+t.toLocaleString();
-  $('waBtn').disabled=n===0;
-}
-function renderCart(){
-  const ids=Object.keys(cart);
-  $('cartRows').innerHTML=ids.length?ids.map(id=>{
-    const i=ITEMS.find(x=>x.id===id);
-    return '<div class="row"><div>'+i.name+'<small>Rs '+i.price+' / kg</small></div>'
-      +'<div class="mini"><button data-cdec="'+id+'">−</button><b>'+cart[id]+' kg</b><button data-cinc="'+id+'">+</button></div>'
-      +'<b>Rs '+(cart[id]*i.price).toLocaleString()+'</b></div>';
-  }).join(''):'<div class="empty">Cart empty. Add sabzi first.</div>';
-  $('cartTotal').textContent='Rs '+totals().t.toLocaleString();
-  document.querySelectorAll('[data-cinc]').forEach(b=>b.onclick=()=>{cart[b.dataset.cinc]++;render();renderCart()});
-  document.querySelectorAll('[data-cdec]').forEach(b=>b.onclick=()=>{const id=b.dataset.cdec;cart[id]--;if(cart[id]<=0)delete cart[id];render();renderCart()});
-}
-$('q').addEventListener('input',e=>{query=e.target.value.trim().toLowerCase();render()});
-$('viewCart').onclick=()=>{renderCart();$('sheet').classList.add('open')};
-$('closeSheet').onclick=()=>$('sheet').classList.remove('open');
-$('sheet').addEventListener('click',e=>{if(e.target.id==='sheet')$('sheet').classList.remove('open')});
-$('waBtn').onclick=()=>{
-  const lines=Object.keys(cart).map(id=>{const i=ITEMS.find(x=>x.id===id);return i.name+' ('+i.urdu+') — '+cart[id]+' kg — Rs '+(cart[id]*i.price)});
-  const msg='Assalamualaikum, I want to order:\n'+lines.join('\n')+'\nTotal: Rs '+totals().t+'\n(Demo order from BringoBunny demo)';
-  // Placeholder number for demo — replace with shop WhatsApp number before real use.
-  window.open('https://wa.me/923000000000?text='+encodeURIComponent(msg),'_blank');
-};
+const ORDERS=[
+ ['#BB-1042','Ahmed R.','DHA Phase 5',6,'Rs 1,240','delivering'],
+ ['#BB-1041','Fatima K.','Gulberg',4,'Rs 860','confirmed'],
+ ['#BB-1040','Bilal S.','Model Town',9,'Rs 2,150','pending'],
+ ['#BB-1039','Ayesha M.','Johar Town',3,'Rs 540','delivered'],
+ ['#BB-1038','Usman T.','Cantt',7,'Rs 1,690','delivered']
+];
+let cat='All';const cart={};const $=id=>document.getElementById(id);
+function toast(m){const t=$('toast');t.textContent=m;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2600)}
+function setNav(id){document.querySelectorAll('.nav-item').forEach(n=>n.classList.toggle('active',n.id===id))}
+function renderCats(){$('cats').innerHTML=CATS.map(c=>'<button class="cat-pill'+(c===cat?' active':'')+'" onclick="cat=\''+c+'\';render()">'+c+'</button>').join('')}
+function visible(){const q=($('search').value||'').toLowerCase();return ITEMS.filter(i=>(cat==='All'||i.cat===cat)&&(!q||i.name.toLowerCase().includes(q)||i.urdu.toLowerCase().includes(q)))}
+function render(){renderCats();$('grid').innerHTML=visible().map(i=>{const q=cart[i.id]||0;
+ const btn=q===0?'<button class="add-btn" onclick="add(\''+i.id+'\')" aria-label="Add"><svg class="ic" viewBox="0 0 24 24" style=""><path d="M12 5v14M5 12h14"/></svg></button>'
+ :'<div class="qty"><button onclick="dec(\''+i.id+'\')">−</button>'+q+' kg<button onclick="add(\''+i.id+'\')">+</button></div>';
+ return '<article class="prod-card"><div class="prod-img" style="background:'+i.c+'"><span class="new-badge">FRESH</span><svg class="ic" viewBox="0 0 24 24" style="color:'+i.s+'"><path d="M12 21c-5 0-8-3.5-8-9C4 6 8 3 20 3c0 12-3 18-8 18Z M12 21C12 15 14 9 20 3"/></svg></div><div class="prod-body"><div class="prod-name">'+i.name+'</div><div class="prod-weight">'+i.urdu+' · 1 kg</div><div class="prod-rating"><svg class="ic" viewBox="0 0 24 24" style=""><path d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6L12 16.7 6.6 19.6l1.1-6L3.2 9.4l6.1-.8L12 3Z"/></svg><svg class="ic" viewBox="0 0 24 24" style=""><path d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6L12 16.7 6.6 19.6l1.1-6L3.2 9.4l6.1-.8L12 3Z"/></svg><svg class="ic" viewBox="0 0 24 24" style=""><path d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6L12 16.7 6.6 19.6l1.1-6L3.2 9.4l6.1-.8L12 3Z"/></svg><svg class="ic" viewBox="0 0 24 24" style=""><path d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6L12 16.7 6.6 19.6l1.1-6L3.2 9.4l6.1-.8L12 3Z"/></svg><svg class="ic" viewBox="0 0 24 24" style=""><path d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6L12 16.7 6.6 19.6l1.1-6L3.2 9.4l6.1-.8L12 3Z"/></svg><span>4.8</span></div><div class="prod-price-row"><div class="prod-price">Rs '+i.price+' <small>/ kg</small></div>'+btn+'</div></div></article>'}).join('')||'<div class="empty">No sabzi found</div>';renderCart()}
+function add(id){cart[id]=(cart[id]||0)+1;render()}
+function dec(id){cart[id]--;if(cart[id]<=0)delete cart[id];render()}
+function totals(){let n=0,t=0;for(const id in cart){const i=ITEMS.find(x=>x.id===id);n+=cart[id];t+=cart[id]*i.price}return[n,t]}
+function renderCart(){const[n,t]=totals();const b=$('cartBadge');b.textContent=n;b.style.display=n?'flex':'none';
+ $('cartTotal').textContent='Rs '+t.toLocaleString();$('waBtn').disabled=!n;
+ $('cartItems').innerHTML=Object.keys(cart).map(id=>{const i=ITEMS.find(x=>x.id===id);
+ return '<div class="cart-row"><div><b>'+i.name+'</b><small>Rs '+i.price+' / kg</small></div><div class="qty"><button onclick="dec(\''+id+'\')">−</button>'+cart[id]+' kg<button onclick="add(\''+id+'\')">+</button></div><b>Rs '+(cart[id]*i.price)+'</b></div>'}).join('')||'<div class="empty"><svg class="ic" viewBox="0 0 24 24" style="font-size:2rem;display:block;margin-bottom:10px"><path d="M5 9h14l-1.5 10h-11L5 9Z M8 9l3.5-5 M16 9L12.5 4"/></svg>Cart khaali hai<br>Sabzi add karein</div>'}
+function openCart(){$('cartOverlay').classList.add('open');$('cartSidebar').classList.add('open')}
+function closeCart(){$('cartOverlay').classList.remove('open');$('cartSidebar').classList.remove('open')}
+function orderWA(){const lines=Object.keys(cart).map(id=>{const i=ITEMS.find(x=>x.id===id);return i.name+' '+cart[id]+'kg = Rs '+(cart[id]*i.price)});
+ const msg='Assalam o Alaikum, BringoBunny order:%0A'+encodeURIComponent(lines.join('\n'))+'%0ATotal: Rs '+totals()[1];
+ window.open('https://wa.me/923000000000?text='+msg,'_blank')}
+function showAdmin(){$('customer-view').style.display='none';$('admin-view').classList.add('open');setNav('nav-admin');window.scrollTo(0,0);renderAdmin()}
+function showShop(){$('admin-view').classList.remove('open');$('customer-view').style.display='';setNav('nav-home');window.scrollTo(0,0)}
+function adminTab(tab,el){['dashboard','orders','products'].forEach(t=>$('tab-'+t).style.display=t===tab?'':'none');
+ $('adminTitle').textContent=tab==='dashboard'?'Dashboard':tab==='orders'?'Orders':'Products & Rates';
+ document.querySelectorAll('.side-item[data-tab]').forEach(s=>s.classList.toggle('active',s.dataset.tab===tab));
+ document.querySelectorAll('.admin-mobile-tabs .cat-pill').forEach((s,i)=>s.classList.toggle('active',['dashboard','orders','products'][i]===tab))}
+function orderRow(o,area){return '<tr><td><b>'+o[0]+'</b></td><td>'+o[1]+'</td>'+(area?'<td>'+o[2]+'</td>':'')+'<td>'+o[3]+' items</td><td><b>'+o[4]+'</b></td><td><span class="badge badge-'+o[5]+'">'+o[5]+'</span></td></tr>'}
+function renderAdmin(){$('dashOrders').innerHTML=ORDERS.slice(0,4).map(o=>orderRow(o,false)).join('');
+ $('allOrders').innerHTML=ORDERS.map(o=>orderRow(o,true)).join('');
+ $('rateRows').innerHTML=ITEMS.map(i=>'<tr><td><b>'+i.name+'</b></td><td>'+i.urdu+'</td><td>'+i.cat+'</td><td><input class="rate-input" type="number" min="1" value="'+i.price+'" onchange="editRate(\''+i.id+'\',this.value)"></td><td><span class="badge badge-delivered">In stock</span></td></tr>').join('')}
+function editRate(id,v){const i=ITEMS.find(x=>x.id===id);const n=parseInt(v,10);if(n>0){i.price=n;render();toast(i.name+' rate updated: Rs '+n+'/kg — shop live')}}
+/* Chatbot sample */
+let chatStarted=false;
+function toggleChat(force){const w=$('chatWindow');const open=force===true?true:!w.classList.contains('open');w.classList.toggle('open',open);
+ if(open&&!chatStarted){chatStarted=true;botMsg('Assalam o Alaikum! Main Bunny Assistant hoon. Rates, delivery ya order status — kuch bhi poochein.')}}
+function botMsg(m){$('chatBody').insertAdjacentHTML('beforeend','<div class="msg bot">'+m+'</div>');$('chatBody').scrollTop=99999}
+function meMsg(m){$('chatBody').insertAdjacentHTML('beforeend','<div class="msg me">'+m+'</div>');$('chatBody').scrollTop=99999}
+function reply(q){q=q.toLowerCase();
+ const item=ITEMS.find(i=>i.urdu.toLowerCase().split(' ').concat(i.name.toLowerCase().split(' ')).some(w=>w.length>2&&q.includes(w)));
+ if(item)return item.name+' ('+item.urdu+') aaj Rs '+item.price+'/kg hai. Cart mein add kar dun? Shop se + dabayein.';
+ if(q.includes('rate')||q.includes('price')||q.includes('qemat'))return 'Aaj ke rates (Lahore Market Committee, 29 Dec): Aloo Rs '+ITEMS[0].price+', Pyaz Rs '+ITEMS[1].price+', Tamatar Rs '+ITEMS[2].price+', Gajar Rs 60, Matar Rs 170/kg. Kisi sabzi ka naam likhein, exact rate bata dunga.';
+ if(q.includes('deliver')||q.includes('time')||q.includes('dair'))return 'Delivery aam tor par 30 minute mein ho jati hai. Order WhatsApp par confirm hota hai, cash on delivery available hai.';
+ if(q.includes('status')||q.includes('order'))return 'Sample order #BB-1042 abhi "Delivering" hai — rider raaste mein hai, takreeban 15 minute. Apna order number bhejein to exact status check karun (demo).';
+ if(q.includes('salam')||q.includes('hello')||q.includes('hi'))return 'Wa Alaikum Assalam! Kya chahiye aaj — rates bataun ya order karna hai?';
+ if(q.includes('shukria')||q.includes('thanks'))return 'Khush amdeed! Aur kuch chahiye to bataein.';
+ return 'Samajh gaya. Demo mein main rates, delivery aur order status bata sakta hoon. Try karein: "Aloo ka rate?" ya "Delivery time?"'}
+function askChat(q){toggleChat(true);meMsg(q);setTimeout(()=>botMsg(reply(q)),450)}
+function sendChat(e){e.preventDefault();const v=$('chatInput').value.trim();if(!v)return;$('chatInput').value='';meMsg(v.replace(/</g,'&lt;'));setTimeout(()=>botMsg(reply(v)),450)}
+$('search').addEventListener('input',render);
 render();
-</script>
-</body>
-</html>
+</script></body></html>
